@@ -211,10 +211,13 @@ namespace Lively
                 }
             };
 
-            var appUpdater = Services.GetRequiredService<IAppUpdaterService>();
-            appUpdater.UpdateChecked += AppUpdateChecked;
-            _ = appUpdater.CheckUpdate(30 * 1000);
-            appUpdater.Start();
+            // Upstream GitHub update checks disabled for custom build.
+            // var appUpdater = Services.GetRequiredService<IAppUpdaterService>();
+            // appUpdater.UpdateChecked += AppUpdateChecked;
+            // _ = appUpdater.CheckUpdate(30 * 1000);
+            // appUpdater.Start();
+
+            Services.GetRequiredService<IBingWallpaperCacheService>().Start();
         }
 
         private IServiceProvider ConfigureServices()
@@ -241,6 +244,7 @@ namespace Lively
                 .AddSingleton<AppUpdateServer>()
                 .AddSingleton<IResourceService, ResourceService>()
                 .AddSingleton<IWindowService, WindowService>()
+                .AddSingleton<IBingWallpaperCacheService, BingWallpaperCacheService>()
                 // Transient
                 .AddTransient<AppInitializer>()
                 .AddTransient<LibraryPreviewViewModel>()

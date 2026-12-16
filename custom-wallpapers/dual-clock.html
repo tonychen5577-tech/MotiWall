@@ -91,15 +91,20 @@
     const t = Date.now();
     if (mode === 'bing_daily') {
       return [
+        `cache/bing_0.jpg?t=${t}`,
         `https://bing.biturl.top/?resolution=1920&format=image&index=0&mkt=zh-CN&t=${t}`,
         `https://bingw.jasonzeng.dev/?index=0&t=${t}`
       ];
     }
-    if (mode === 'bing_random') {
-      const idx = Math.floor(Math.random() * 8);
+    if (mode === 'bing_history' || mode === 'bing_random') {
+      const savedIdx = parseInt(localStorage.getItem('lively_bing_idx') || '0', 10);
+      const idx = mode === 'bing_random'
+        ? Math.floor(Math.random() * 8)
+        : (Number.isFinite(savedIdx) ? ((savedIdx % 8) + 8) % 8 : 0);
       return [
+        `cache/bing_${idx}.jpg?t=${t}`,
         `https://bing.biturl.top/?resolution=1920&format=image&index=${idx}&mkt=zh-CN&t=${t}`,
-        `https://bingw.jasonzeng.dev/?index=random&t=${t}`
+        `https://bingw.jasonzeng.dev/?index=${idx}&t=${t}`
       ];
     }
     if (mode === 'picsum') {

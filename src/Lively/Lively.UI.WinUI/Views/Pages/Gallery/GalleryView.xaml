@@ -11,6 +11,7 @@
         <NavigationView
             x:Name="navView"
             IsBackButtonVisible="Collapsed"
+            IsPaneVisible="False"
             IsSettingsVisible="False"
             ItemInvoked="navView_ItemInvoked"
             PaneDisplayMode="LeftCompact">

@@ -48,9 +48,9 @@ namespace Lively.UI.Shared.ViewModels
             appUpdater.UpdateChecked += AppUpdater_UpdateChecked;
             i18n.CultureChanged += I18n_CultureChanged;
 
-            // This is only run once if the main interface is opened before the initial fetchDelay in Core for update check.
-            if (appUpdater.Status == AppUpdateStatus.notchecked)
-                _ = CheckUpdate();
+            // Upstream update check on UI startup disabled.
+            // if (appUpdater.Status == AppUpdateStatus.notchecked)
+            //     _ = CheckUpdate();
            
         }
 

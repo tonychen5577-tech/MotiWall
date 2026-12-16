@@ -40,30 +40,8 @@ namespace Lively.UI.WinUI.Views.Pages.Gallery
         public GalleryView()
         {
             this.InitializeComponent();
-            var gallery = App.Services.GetRequiredService<GalleryClient>();
-            if (gallery.IsLoggedIn)
-            {
-                NavigatePage("library");
-                isAuthenticated = true;
-            }
-            else
-            {
-                NavigatePage("login");
-                //navView.IsPaneVisible = false;
-                navView.Margin = new Thickness(-50, 0, 0, 0);
-                gallery.LoggedIn += (_, _) =>
-                {
-                    isAuthenticated = true;
-                    this.DispatcherQueue.TryEnqueue(async () =>
-                    {
-                        await Task.Delay(2000);
-                        NavigatePage("library");
-                        navView.Margin = new Thickness(0);
-                        //ArgumentException for navView.IsPaneVisible = true
-                        //navView.IsPaneVisible = true;
-                    });
-                };
-            }
+            isAuthenticated = true;
+            NavigatePage("library");
         }
 
         private void navView_ItemInvoked(NavigationView sender, NavigationViewItemInvokedEventArgs args)

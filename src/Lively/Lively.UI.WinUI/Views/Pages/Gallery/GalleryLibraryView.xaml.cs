@@ -26,6 +26,14 @@ namespace Lively.UI.WinUI.Views.Pages.Gallery
             };
         }
 
+        private void SearchBox_QuerySubmitted(AutoSuggestBox sender, AutoSuggestBoxQuerySubmittedEventArgs args)
+        {
+            if (DataContext is GalleryViewModel vm)
+            {
+                vm.SearchCommand.Execute(null);
+            }
+        }
+
         private void ScrollViewer_ViewChanged(object sender, ScrollViewerViewChangedEventArgs e)
         {
             var sv = sender as ScrollViewer;

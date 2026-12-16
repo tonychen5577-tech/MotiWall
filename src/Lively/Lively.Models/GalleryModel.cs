@@ -35,6 +35,12 @@ namespace Lively.Models
         private string image;
 
         [ObservableProperty]
+        private string sourceUrl;
+
+        [ObservableProperty]
+        private string sourceFileName;
+
+        [ObservableProperty]
         private bool isDownloading;
 
         [ObservableProperty]

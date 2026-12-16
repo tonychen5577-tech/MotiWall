@@ -34,12 +34,54 @@
 
     <Grid>
         <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
             <RowDefinition Height="*" />
             <RowDefinition Height="50" />
         </Grid.RowDefinitions>
 
+        <Grid
+            Grid.Row="0"
+            Margin="10,10,10,4"
+            ColumnSpacing="10">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto" />
+                <ColumnDefinition Width="*" MaxWidth="380" />
+                <ColumnDefinition Width="Auto" />
+            </Grid.ColumnDefinitions>
+
+            <ComboBox
+                Grid.Column="0"
+                MinWidth="160"
+                SelectedIndex="{Binding SelectedCategoryIndex, Mode=TwoWay}">
+                <ComboBoxItem Content="Wallhaven 热门" />
+                <ComboBoxItem Content="必应精选" />
+            </ComboBox>
+
+            <AutoSuggestBox
+                x:Name="SearchBox"
+                Grid.Column="1"
+                PlaceholderText="搜索壁纸关键词..."
+                QueryIcon="Find"
+                QuerySubmitted="SearchBox_QuerySubmitted"
+                Text="{Binding SearchQuery, Mode=TwoWay}" />
+
+            <Button
+                Grid.Column="2"
+                Command="{Binding RefreshCommand}"
+                ToolTipService.ToolTip="刷新">
+                <FontIcon Glyph="&#xE72C;" />
+            </Button>
+
+            <ProgressBar
+                Grid.ColumnSpan="3"
+                VerticalAlignment="Bottom"
+                IsIndeterminate="True"
+                Visibility="{Binding IsLoading, Mode=OneWay, Converter={StaticResource VisibilityConverter}}" />
+        </Grid>
+
         <GridView
             x:Name="gridView"
+            Grid.Row="1"
             Margin="5"
             HorizontalAlignment="Stretch"
             VerticalAlignment="Stretch"
@@ -211,7 +253,7 @@
             </GridView.ItemContainerStyle>
         </GridView>
 
-        <Grid Grid.Row="1">
+        <Grid Grid.Row="2">
             <Grid.ColumnDefinitions>
                 <ColumnDefinition Width="*" />
                 <ColumnDefinition Width="Auto" />

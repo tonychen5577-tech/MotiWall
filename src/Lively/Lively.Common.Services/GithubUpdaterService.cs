@@ -62,50 +62,13 @@ namespace Lively.Common.Services
             }
         }
 
-        public async Task<AppUpdateStatus> CheckUpdate(int fetchDelay)
+        public Task<AppUpdateStatus> CheckUpdate(int fetchDelay)
         {
-            // msix already has built-in updater Or skip on debugging.
-            if (PackageUtil.IsRunningAsPackaged || BuildInfoUtil.IsDebugBuild())
-                return AppUpdateStatus.notchecked;
-
-            try
-            {
-                await Task.Delay(fetchDelay);
-                var (SetupUri, SetupFileName, SetupVersion) = await GetLatestRelease(Constants.ApplicationType.IsTestBuild);
-                int verCompare = GithubUtil.CompareAssemblyVersion(SetupVersion);
-                if (verCompare > 0)
-                {
-                    //update available.
-                    Status = AppUpdateStatus.available;
-                }
-                else if (verCompare < 0)
-                {
-                    //beta release.
-                    Status = AppUpdateStatus.invalid;
-                }
-                else
-                {
-                    //up-to-date.
-                    Status = AppUpdateStatus.uptodate;
-                }
-                LastCheckUri = SetupUri;
-                LastCheckVersion = SetupVersion;
-                LastCheckFileName = SetupFileName;
-            }
-            catch (Exception e)
-            {
-                Debug.WriteLine("Update fetch error:" + e.ToString());
-                Status = AppUpdateStatus.error;
-            }
+            // Upstream GitHub update checks disabled for custom build.
+            Status = AppUpdateStatus.uptodate;
             LastCheckTime = DateTime.Now;
-
-            UpdateChecked?.Invoke(this,
-                new AppUpdaterEventArgs(Status,
-                    LastCheckVersion,
-                    LastCheckTime,
-                    LastCheckUri,
-                    LastCheckFileName));
-            return Status;
+            UpdateChecked?.Invoke(this, new AppUpdaterEventArgs(Status, LastCheckVersion, LastCheckTime, LastCheckUri, LastCheckFileName));
+            return Task.FromResult(Status);
         }
 
         public async Task<(Uri Url, string FileName, Version AppVersion)> GetLatestRelease(bool isBeta)

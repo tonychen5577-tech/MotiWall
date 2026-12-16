@@ -197,6 +197,7 @@
   function getWallpaperCandidates(idx) {
     const t = Date.now();
     return [
+      `cache/bing_${idx}.jpg?t=${t}`,
       `https://bing.biturl.top/?resolution=1920&format=image&index=${idx}&mkt=zh-CN&t=${t}`,
       `https://bingw.jasonzeng.dev/?index=${idx}&t=${t}`
     ];
