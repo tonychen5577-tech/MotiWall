@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>屏保居中双时区时钟</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background-color: #090b0f;
+    background-image: radial-gradient(circle at center, #141820 0%, #090b0f 100%);
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    transition: background-image 0.8s ease-in-out;
+    color: #f0f4f8;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Microsoft YaHei", sans-serif;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    user-select: none;
+    overflow: hidden;
+  }
+  /* 居中大卡片，带轻微缓慢防烧屏位移 */
+  @keyframes subtleDrift {
+    0%, 100% { transform: translate(0, 0); }
+    50% { transform: translate(0, -10px); }
+  }
+  .container {
+    display: flex;
+    gap: 84px;
+    align-items: center;
+    padding: 48px 68px;
+    border-radius: 26px;
+    background: rgba(15, 20, 30, 0.48);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.5);
+    animation: subtleDrift 40s ease-in-out infinite;
+  }
+  .clock-box { text-align: center; min-width: 300px; }
+  .label {
+    font-size: 17px;
+    letter-spacing: 2px;
+    color: #cbd5e1;
+    margin-bottom: 14px;
+    text-shadow: 0 1px 4px rgba(0, 0, 0, 0.5);
+  }
+  .time {
+    font-size: 80px;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: 2px;
+    line-height: 1.1;
+    text-shadow: 0 2px 12px rgba(0, 0, 0, 0.45);
+  }
+  .sub-clock .time { color: #7cc4fa; }
+  .date {
+    margin-top: 14px;
+    font-size: 17px;
+    color: #94a3b8;
+  }
+  .divider {
+    width: 1px;
+    height: 150px;
+    background: rgba(255, 255, 255, 0.18);
+  }
+</style>
+</head>
+<body>
+
+<div class="container">
+  <div class="clock-box">
+    <div class="label" id="left-label">北京时间 (中国标准时间)</div>
+    <div class="time" id="left-time">00:00:00</div>
+    <div class="date" id="left-date">--</div>
+  </div>
+  <div class="divider"></div>
+  <div class="clock-box sub-clock">
+    <div class="label" id="right-label">美国太平洋时间 (洛杉矶)</div>
+    <div class="time" id="right-time">00:00:00</div>
+    <div class="date" id="right-date">--</div>
+  </div>
+</div>
+
+<script>
+  let currentBgMode = '';
+
+  function getWallpaperCandidates(mode) {
+    const t = Date.now();
+    if (mode === 'bing_daily') {
+      return [
+        `https://bing.biturl.top/?resolution=1920&format=image&index=0&mkt=zh-CN&t=${t}`,
+        `https://bingw.jasonzeng.dev/?index=0&t=${t}`
+      ];
+    }
+    if (mode === 'bing_random') {
+      const idx = Math.floor(Math.random() * 8);
+      return [
+        `https://bing.biturl.top/?resolution=1920&format=image&index=${idx}&mkt=zh-CN&t=${t}`,
+        `https://bingw.jasonzeng.dev/?index=random&t=${t}`
+      ];
+    }
+    if (mode === 'picsum') {
+      return [`https://picsum.photos/2560/1440?t=${t}`];
+    }
+    return [];
+  }
+
+  function tryLoadImages(urls, index = 0) {
+    if (index >= urls.length) return;
+    const img = new Image();
+    img.onload = () => {
+      document.body.style.backgroundImage = `linear-gradient(rgba(10, 14, 22, 0.35), rgba(10, 14, 22, 0.45)), url('${urls[index]}')`;
+    };
+    img.onerror = () => tryLoadImages(urls, index + 1);
+    img.src = urls[index];
+  }
+
+  function applyWallpaper(force = false) {
+    const mode = localStorage.getItem('lively_bg_mode') || 'bing_daily';
+    if (!force && mode === currentBgMode) return;
+    currentBgMode = mode;
+    const candidates = getWallpaperCandidates(mode);
+    if (candidates.length === 0) {
+      document.body.style.backgroundImage = 'radial-gradient(circle at center, #141820 0%, #090b0f 100%)';
+      return;
+    }
+    tryLoadImages(candidates, 0);
+  }
+
+  function formatPart(date, timeZone) {
+    const timeStr = new Intl.DateTimeFormat('zh-CN', {
+      timeZone, hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false
+    }).format(date);
+    const dateStr = new Intl.DateTimeFormat('zh-CN', {
+      timeZone, year: 'numeric', month: '2-digit', day: '2-digit', weekday: 'short'
+    }).format(date);
+    return { timeStr, dateStr };
+  }
+
+  function updateClocks() {
+    const now = new Date();
+    const leftVal = localStorage.getItem('lively_left_tz') || "Asia/Shanghai|北京时间 (中国标准时间)";
+    const rightVal = localStorage.getItem('lively_right_tz') || "America/Los_Angeles|美国太平洋时间 (洛杉矶)";
+
+    const [lTz, lName] = leftVal.split('|');
+    const left = formatPart(now, lTz);
+    document.getElementById('left-label').textContent = lName;
+    document.getElementById('left-time').textContent = left.timeStr;
+    document.getElementById('left-date').textContent = left.dateStr;
+
+    const [rTz, rName] = rightVal.split('|');
+    const right = formatPart(now, rTz);
+    document.getElementById('right-label').textContent = rName;
+    document.getElementById('right-time').textContent = right.timeStr;
+    document.getElementById('right-date').textContent = right.dateStr;
+
+    applyWallpaper(false);
+  }
+
+  setInterval(updateClocks, 1000);
+  setInterval(() => applyWallpaper(true), 4 * 3600 * 1000);
+  updateClocks();
+  applyWallpaper(true);
+</script>
+</body>
+</html>

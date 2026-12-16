@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>桌面右上角双时区时钟</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background-color: #090b0f;
+    background-image: radial-gradient(circle at center, #141820 0%, #090b0f 100%);
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    transition: background-image 0.8s ease-in-out;
+    color: #f0f4f8;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Microsoft YaHei", sans-serif;
+    height: 100vh;
+    user-select: none;
+    overflow: hidden;
+  }
+  .container {
+    position: fixed;
+    top: 28px;
+    right: 28px;
+    display: flex;
+    gap: 26px;
+    align-items: center;
+    padding: 18px 28px;
+    border-radius: 16px;
+    background: rgba(15, 20, 30, 0.48);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.4);
+  }
+  .clock-box { text-align: center; min-width: 165px; }
+  .label {
+    font-size: 12px;
+    letter-spacing: 1px;
+    color: #cbd5e1;
+    margin-bottom: 6px;
+    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.5);
+  }
+  .time {
+    font-size: 40px;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: 1.5px;
+    line-height: 1.1;
+    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.45);
+  }
+  .sub-clock .time { color: #7cc4fa; }
+  .date {
+    margin-top: 6px;
+    font-size: 12px;
+    color: #94a3b8;
+  }
+  .divider {
+    width: 1px;
+    height: 76px;
+    background: rgba(255, 255, 255, 0.18);
+  }
+  .toolbar-wrapper {
+    position: fixed;
+    bottom: 68px;
+    right: 24px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 8px;
+    z-index: 9999;
+  }
+  .controls {
+    display: none;
+    background: rgba(20, 24, 32, 0.95);
+    padding: 12px 16px;
+    border-radius: 12px;
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.55);
+    gap: 12px;
+    align-items: center;
+    flex-wrap: wrap;
+  }
+  .controls.open { display: flex; }
+  .ctrl-group { display: flex; align-items: center; gap: 6px; }
+  .ctrl-group label { font-size: 13px; color: #94a3b8; }
+  select, .btn {
+    background: #1e2430;
+    color: #fff;
+    border: 1px solid #3a4559;
+    padding: 6px 10px;
+    border-radius: 6px;
+    font-size: 13px;
+    outline: none;
+    cursor: pointer;
+  }
+  .btn:hover:not(:disabled) { background: #2d3748; }
+  .btn:disabled { opacity: 0.6; cursor: wait; }
+  .toggle-btn {
+    background: rgba(20, 24, 32, 0.65);
+    color: rgba(255, 255, 255, 0.85);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    padding: 6px 12px;
+    border-radius: 8px;
+    font-size: 12px;
+    cursor: pointer;
+    backdrop-filter: blur(6px);
+  }
+  .toggle-btn:hover {
+    background: rgba(20, 24, 32, 0.95);
+    color: #fff;
+  }
+</style>
+</head>
+<body>
+
+<div class="container">
+  <div class="clock-box">
+    <div class="label" id="left-label">北京时间 (中国标准时间)</div>
+    <div class="time" id="left-time">00:00:00</div>
+    <div class="date" id="left-date">--</div>
+  </div>
+  <div class="divider"></div>
+  <div class="clock-box sub-clock">
+    <div class="label" id="right-label">美国太平洋时间 (洛杉矶)</div>
+    <div class="time" id="right-time">00:00:00</div>
+    <div class="date" id="right-date">--</div>
+  </div>
+</div>
+
+<div class="toolbar-wrapper">
+  <div class="controls" id="controls-panel">
+    <div class="ctrl-group">
+      <label for="left-select">主时间:</label>
+      <select id="left-select"></select>
+    </div>
+    <div class="ctrl-group">
+      <label for="right-select">选区时间:</label>
+      <select id="right-select"></select>
+    </div>
+    <div class="ctrl-group">
+      <label for="bg-mode">壁纸:</label>
+      <select id="bg-mode">
+        <option value="bing_daily">必应今日壁纸</option>
+        <option value="bing_history">必应历史轮换 (近8天)</option>
+        <option value="dark">纯黑极简</option>
+      </select>
+      <button class="btn" id="next-bg">换一张</button>
+    </div>
+  </div>
+  <button class="toggle-btn" id="toggle-btn">⚙ 时区与壁纸</button>
+</div>
+
+<script>
+  const zones = [
+    { tz: "Asia/Shanghai", name: "北京时间 (中国标准时间)" },
+    { tz: "America/Los_Angeles", name: "美国太平洋时间 (洛杉矶)" },
+    { tz: "America/New_York", name: "美国东部时间 (纽约)" },
+    { tz: "America/Chicago", name: "美国中部时间 (芝加哥)" },
+    { tz: "Europe/London", name: "英国时间 (伦敦)" },
+    { tz: "Europe/Berlin", name: "欧洲中部时间 (柏林)" },
+    { tz: "Asia/Tokyo", name: "日本时间 (东京)" },
+    { tz: "Asia/Singapore", name: "新加坡时间" },
+    { tz: "Australia/Sydney", name: "澳大利亚东部时间 (悉尼)" }
+  ];
+
+  const leftSelect = document.getElementById('left-select');
+  const rightSelect = document.getElementById('right-select');
+  const bgModeSelect = document.getElementById('bg-mode');
+  const controlsPanel = document.getElementById('controls-panel');
+  const nextBgBtn = document.getElementById('next-bg');
+
+  document.getElementById('toggle-btn').addEventListener('click', () => {
+    controlsPanel.classList.toggle('open');
+  });
+
+  zones.forEach(z => {
+    const val = `${z.tz}|${z.name}`;
+    leftSelect.add(new Option(z.name, val));
+    rightSelect.add(new Option(z.name, val));
+  });
+
+  leftSelect.value = localStorage.getItem('lively_left_tz') || "Asia/Shanghai|北京时间 (中国标准时间)";
+  rightSelect.value = localStorage.getItem('lively_right_tz') || "America/Los_Angeles|美国太平洋时间 (洛杉矶)";
+  bgModeSelect.value = localStorage.getItem('lively_bg_mode') || "bing_daily";
+  let bingIdx = parseInt(localStorage.getItem('lively_bing_idx') || '0', 10);
+
+  leftSelect.addEventListener('change', () => {
+    localStorage.setItem('lively_left_tz', leftSelect.value);
+    updateClocks();
+  });
+  rightSelect.addEventListener('change', () => {
+    localStorage.setItem('lively_right_tz', rightSelect.value);
+    updateClocks();
+  });
+
+  function getWallpaperCandidates(idx) {
+    const t = Date.now();
+    return [
+      `https://bing.biturl.top/?resolution=1920&format=image&index=${idx}&mkt=zh-CN&t=${t}`,
+      `https://bingw.jasonzeng.dev/?index=${idx}&t=${t}`
+    ];
+  }
+
+  function tryLoadImages(urls, index = 0) {
+    if (index >= urls.length) {
+      nextBgBtn.disabled = false;
+      nextBgBtn.textContent = '加载失败';
+      setTimeout(() => { nextBgBtn.textContent = '换一张'; }, 2000);
+      return;
+    }
+    const img = new Image();
+    img.onload = () => {
+      document.body.style.backgroundImage = `linear-gradient(rgba(10, 14, 22, 0.25), rgba(10, 14, 22, 0.35)), url('${urls[index]}')`;
+      nextBgBtn.disabled = false;
+      nextBgBtn.textContent = '换一张';
+    };
+    img.onerror = () => tryLoadImages(urls, index + 1);
+    img.src = urls[index];
+  }
+
+  function applyWallpaper(advanceIndex = false) {
+    const mode = bgModeSelect.value;
+    if (mode === 'dark') {
+      document.body.style.backgroundImage = 'radial-gradient(circle at center, #141820 0%, #090b0f 100%)';
+      return;
+    }
+
+    if (advanceIndex) {
+      // 点击“换一张”时自动切换到历史轮换模式，并严格递增编号确保不重复
+      if (mode === 'bing_daily') {
+        bgModeSelect.value = 'bing_history';
+        localStorage.setItem('lively_bg_mode', 'bing_history');
+      }
+      bingIdx = (bingIdx + 1) % 8;
+      localStorage.setItem('lively_bing_idx', String(bingIdx));
+    } else if (mode === 'bing_daily') {
+      bingIdx = 0;
+    }
+
+    nextBgBtn.disabled = true;
+    nextBgBtn.textContent = '加载中...';
+    tryLoadImages(getWallpaperCandidates(bingIdx), 0);
+  }
+
+  bgModeSelect.addEventListener('change', () => {
+    localStorage.setItem('lively_bg_mode', bgModeSelect.value);
+    applyWallpaper(false);
+  });
+
+  nextBgBtn.addEventListener('click', () => {
+    applyWallpaper(true);
+  });
+
+  function formatPart(date, timeZone) {
+    const timeStr = new Intl.DateTimeFormat('zh-CN', {
+      timeZone, hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false
+    }).format(date);
+    const dateStr = new Intl.DateTimeFormat('zh-CN', {
+      timeZone, year: 'numeric', month: '2-digit', day: '2-digit', weekday: 'short'
+    }).format(date);
+    return { timeStr, dateStr };
+  }
+
+  function updateClocks() {
+    const now = new Date();
+    const [lTz, lName] = leftSelect.value.split('|');
+    const left = formatPart(now, lTz);
+    document.getElementById('left-label').textContent = lName;
+    document.getElementById('left-time').textContent = left.timeStr;
+    document.getElementById('left-date').textContent = left.dateStr;
+
+    const [rTz, rName] = rightSelect.value.split('|');
+    const right = formatPart(now, rTz);
+    document.getElementById('right-label').textContent = rName;
+    document.getElementById('right-time').textContent = right.timeStr;
+    document.getElementById('right-date').textContent = right.dateStr;
+  }
+
+  setInterval(updateClocks, 1000);
+  setInterval(() => applyWallpaper(false), 4 * 3600 * 1000);
+  updateClocks();
+  applyWallpaper(false);
+</script>
+</body>
+</html>
