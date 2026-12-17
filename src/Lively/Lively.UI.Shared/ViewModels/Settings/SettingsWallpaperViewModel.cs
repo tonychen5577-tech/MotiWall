@@ -350,10 +350,10 @@ namespace Lively.UI.Shared.ViewModels
                 var downloadUrl = await FindPluginAssetUrlAsync(client, assetPrefix);
                 if (string.IsNullOrWhiteSpace(downloadUrl))
                 {
-                    await dialogService.ShowDialogAsync(
-                        $"未在发布源中找到 {assetPrefix}.zip，请稍后重试或手动将插件解压到 plugins\\{targetSubDir} 目录。",
-                        "下载失败",
-                        "确定");
+                    var hint = targetSubDir == "mpv"
+                        ? "官方 GitHub Releases 未单独打包 mpv.zip（可手动将 mpv.exe 放入 plugins\\mpv 目录，或改用支持一键下载的 libVlc / 系统自带的 Wmf）。"
+                        : $"未在发布源中找到 {assetPrefix}.zip，请稍后重试或手动将插件解压到 plugins\\{targetSubDir} 目录。";
+                    await dialogService.ShowDialogAsync(hint, "下载失败", "确定");
                     return false;
                 }
 
@@ -407,9 +407,9 @@ namespace Lively.UI.Shared.ViewModels
         {
             string[] releaseApis =
             [
-                "https://api.github.com/repos/tonychen5577-tech/lively/releases?per_page=10",
-                "https://api.github.com/repos/rocksdanister/lively-beta/releases?per_page=10",
-                "https://api.github.com/repos/rocksdanister/lively/releases?per_page=10"
+                "https://api.github.com/repos/tonychen5577-tech/lively/releases?per_page=20",
+                "https://api.github.com/repos/rocksdanister/lively-beta/releases?per_page=20",
+                "https://api.github.com/repos/rocksdanister/lively/releases?per_page=20"
             ];
 
             foreach (var api in releaseApis)

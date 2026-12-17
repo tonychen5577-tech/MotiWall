@@ -9,7 +9,7 @@ param(
 $ErrorActionPreference = "Stop"
 $RepoRoot = Split-Path -Parent $PSScriptRoot
 if ([string]::IsNullOrWhiteSpace($OutputDir)) {
-    $OutputDir = Join-Path $RepoRoot "dist\LivelyCustom"
+    $OutputDir = Join-Path $RepoRoot "dist\MotiWall"
 }
 
 $SlnPath = Join-Path $RepoRoot "src\Lively\Lively.sln"
