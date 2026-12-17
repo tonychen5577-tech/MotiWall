@@ -419,7 +419,7 @@ namespace Lively.UI.Shared.ViewModels
         {
             string[] releaseApis =
             [
-                "https://api.github.com/repos/tonychen5577-tech/lively/releases?per_page=20",
+                "https://api.github.com/repos/tonychen5577-tech/MotiWall/releases?per_page=20",
                 "https://api.github.com/repos/rocksdanister/lively-beta/releases?per_page=20",
                 "https://api.github.com/repos/rocksdanister/lively/releases?per_page=20"
             ];

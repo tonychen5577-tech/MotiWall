@@ -26,8 +26,8 @@ if (-not $SkipBuild) {
     }
 }
 
-Write-Host "[2/3] Stopping running Lively processes (if any)..." -ForegroundColor Cyan
-Get-Process -Name "Lively", "Lively.UI.WinUI", "Lively.Player.*" -ErrorAction SilentlyContinue | Stop-Process -Force -ErrorAction SilentlyContinue
+Write-Host "[2/3] Stopping running MotiWall/Lively processes (if any)..." -ForegroundColor Cyan
+Get-Process -Name "MotiWall", "Lively", "Lively.UI.WinUI", "Lively.Player.*" -ErrorAction SilentlyContinue | Stop-Process -Force -ErrorAction SilentlyContinue
 Start-Sleep -Milliseconds 500
 
 Write-Host "[3/3] Syncing portable build to $OutputDir..." -ForegroundColor Cyan
@@ -58,10 +58,13 @@ Sync-Folder (Join-Path $RepoRoot "src\Lively\Lively.Player.Wmf\bin\$Configuratio
 Sync-Folder (Join-Path $RepoRoot "src\Lively\Lively.Player.Vlc\bin\$Configuration") (Join-Path $OutputDir "plugins\vlc")
 Sync-Folder (Join-Path $RepoRoot "src\Lively\Lively.Utility.Watchdog\bin\$Configuration") (Join-Path $OutputDir "plugins\Watchdog")
 
-$ExePath = Join-Path $OutputDir "Lively.exe"
+# Remove legacy Lively.exe if present after rename to MotiWall.exe
+Remove-Item (Join-Path $OutputDir "Lively.exe"), (Join-Path $OutputDir "Lively.dll"), (Join-Path $OutputDir "Lively.pdb"), (Join-Path $OutputDir "Lively.deps.json"), (Join-Path $OutputDir "Lively.runtimeconfig.json") -ErrorAction SilentlyContinue
+
+$ExePath = Join-Path $OutputDir "MotiWall.exe"
 Write-Host "Portable build ready: $ExePath" -ForegroundColor Green
 
 if ($Launch) {
-    Write-Host "Launching Lively.exe..." -ForegroundColor Cyan
+    Write-Host "Launching MotiWall.exe..." -ForegroundColor Cyan
     Start-Process -FilePath $ExePath -WorkingDirectory $OutputDir
 }
