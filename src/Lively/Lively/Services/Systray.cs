@@ -115,18 +115,7 @@ namespace Lively.Services
             notifyIcon.ContextMenuStrip.Items.Add(customiseWallpaperMenu);
             trayMenuItems[TrayMenuItem.customiseWallpaper] = customiseWallpaperMenu;
 
-            // Update check, only create on installer build.
-            if (!PackageUtil.IsRunningAsPackaged)
-            {
-                var updateTrayMenu = new ToolStripMenuItem(GetMenuItemString(TrayMenuItem.updateApp), null)
-                {
-                    Enabled = false
-                };
-                updateTrayMenu.Click += (s, e) => runner.ShowAppUpdatePage();
-                notifyIcon.ContextMenuStrip.Items.Add(CreateToolStripSeparator(toolStripColor));
-                notifyIcon.ContextMenuStrip.Items.Add(updateTrayMenu);
-                trayMenuItems[TrayMenuItem.updateApp] = updateTrayMenu;
-            }
+            // Update check menu item removed for MotiWall custom build.
 
             var reportBugTrayMenu = new ToolStripMenuItem(GetMenuItemString(TrayMenuItem.reportBug), Properties.Icons.icons8_website_bug_96);
             reportBugTrayMenu.Click += (s, e) => windowService.ShowDiagnosticWindow();
@@ -394,7 +383,7 @@ namespace Lively.Services
         {
             return item switch
             {
-                TrayMenuItem.openApp => i18n.GetString("TextOpenLively"),
+                TrayMenuItem.openApp => i18n.GetString("TextOpenLively")?.Replace("Lively", "MotiWall", StringComparison.OrdinalIgnoreCase) ?? "MotiWall",
                 TrayMenuItem.closeWallpaper => i18n.GetString("TextCloseWallpapers"),
                 TrayMenuItem.changeWallpaper => i18n.GetString("TextChangeWallpaper"),
                 TrayMenuItem.reportBug => i18n.GetString("ReportBug/Header"),
