@@ -41,6 +41,14 @@
 
 ![MotiWall 壁纸库](docs/images/library-preview.png)
 
+**内置图库 — Wallhaven 热门壁纸（支持关键词搜索与无限加载）：**
+
+![MotiWall 图库 Wallhaven](docs/images/gallery-wallhaven.jpg)
+
+**内置图库 — 必应精选壁纸（近 8 天高清每日壁纸一键导入）：**
+
+![MotiWall 图库 必应精选](docs/images/gallery-bing.jpg)
+
 ### 编译与运行
 
 **环境要求：**
