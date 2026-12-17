@@ -45,18 +45,54 @@ function Sync-Folder($Source, $Target) {
     }
 }
 
+function Sync-FirstExisting($Candidates, $Target) {
+    foreach ($src in $Candidates) {
+        if (Test-Path $src) {
+            Sync-Folder $src $Target
+            return
+        }
+    }
+    Write-Warning "No source found for $Target"
+}
+
 # Core
-Sync-Folder (Join-Path $RepoRoot "src\Lively\Lively\bin\$Configuration\net9.0-windows10.0.18362.0") $OutputDir
+Sync-FirstExisting @(
+    (Join-Path $RepoRoot "src\Lively\Lively\bin\x64\$Configuration\net9.0-windows10.0.18362.0"),
+    (Join-Path $RepoRoot "src\Lively\Lively\bin\$Configuration\net9.0-windows10.0.18362.0")
+) $OutputDir
 
 # WinUI UI
-Sync-Folder (Join-Path $RepoRoot "src\Lively\Lively.UI.WinUI\bin\x64\$Configuration\net9.0-windows10.0.22621.0") (Join-Path $OutputDir "plugins\UI")
+Sync-FirstExisting @(
+    (Join-Path $RepoRoot "src\Lively\Lively.UI.WinUI\bin\x64\$Configuration\net9.0-windows10.0.22621.0"),
+    (Join-Path $RepoRoot "src\Lively\Lively.UI.WinUI\bin\$Configuration\net9.0-windows10.0.22621.0")
+) (Join-Path $OutputDir "plugins\UI")
 
 # Players & Watchdog
-Sync-Folder (Join-Path $RepoRoot "src\Lively\Lively.Player.WebView2\bin\x64\$Configuration") (Join-Path $OutputDir "plugins\webview2")
-Sync-Folder (Join-Path $RepoRoot "src\Lively\Lively.Player.CefSharp\bin\x64\$Configuration") (Join-Path $OutputDir "plugins\cef")
-Sync-Folder (Join-Path $RepoRoot "src\Lively\Lively.Player.Wmf\bin\$Configuration") (Join-Path $OutputDir "plugins\wmf")
-Sync-Folder (Join-Path $RepoRoot "src\Lively\Lively.Player.Vlc\bin\$Configuration") (Join-Path $OutputDir "plugins\vlc")
-Sync-Folder (Join-Path $RepoRoot "src\Lively\Lively.Utility.Watchdog\bin\$Configuration") (Join-Path $OutputDir "plugins\Watchdog")
+Sync-FirstExisting @(
+    (Join-Path $RepoRoot "src\Lively\Lively.Player.WebView2\bin\x64\$Configuration"),
+    (Join-Path $RepoRoot "src\Lively\Lively.Player.WebView2\bin\$Configuration")
+) (Join-Path $OutputDir "plugins\webview2")
+Sync-FirstExisting @(
+    (Join-Path $RepoRoot "src\Lively\Lively.Player.CefSharp\bin\x64\$Configuration"),
+    (Join-Path $RepoRoot "src\Lively\Lively.Player.CefSharp\bin\$Configuration")
+) (Join-Path $OutputDir "plugins\cef")
+Sync-FirstExisting @(
+    (Join-Path $RepoRoot "src\Lively\Lively.Player.Wmf\bin\x64\$Configuration"),
+    (Join-Path $RepoRoot "src\Lively\Lively.Player.Wmf\bin\$Configuration")
+) (Join-Path $OutputDir "plugins\wmf")
+Sync-FirstExisting @(
+    (Join-Path $RepoRoot "src\Lively\Lively.Player.Vlc\bin\x64\$Configuration"),
+    (Join-Path $RepoRoot "src\Lively\Lively.Player.Vlc\bin\$Configuration")
+) (Join-Path $OutputDir "plugins\vlc")
+Sync-FirstExisting @(
+    (Join-Path $RepoRoot "src\Lively\Lively.Utility.Watchdog\bin\x64\$Configuration"),
+    (Join-Path $RepoRoot "src\Lively\Lively.Utility.Watchdog\bin\$Configuration")
+) (Join-Path $OutputDir "plugins\Watchdog")
+
+# Custom HTML wallpapers (without runtime cache)
+$CustomDst = Join-Path $OutputDir "custom-wallpapers"
+New-Item -ItemType Directory -Force -Path $CustomDst | Out-Null
+Copy-Item (Join-Path $RepoRoot "custom-wallpapers\*.html") $CustomDst -Force -ErrorAction SilentlyContinue
 
 # Remove legacy Lively.exe if present after rename to MotiWall.exe
 Remove-Item (Join-Path $OutputDir "Lively.exe"), (Join-Path $OutputDir "Lively.dll"), (Join-Path $OutputDir "Lively.pdb"), (Join-Path $OutputDir "Lively.deps.json"), (Join-Path $OutputDir "Lively.runtimeconfig.json") -ErrorAction SilentlyContinue
