@@ -207,7 +207,9 @@ namespace Lively.UI.Shared.ViewModels
                 if (IsSettingsPage)
                     return;
 
-                MenuItems.First(x => x.PageType == ContentPageType.appupdate).IsAlert = IsUpdateAvailable;
+                var updateItem = MenuItems.FirstOrDefault(x => x.PageType == ContentPageType.appupdate);
+                if (updateItem != null)
+                    updateItem.IsAlert = IsUpdateAvailable;
             });
         }
 
@@ -575,14 +577,6 @@ namespace Lively.UI.Shared.ViewModels
             return [
                 new() { Name = GetPageName(ContentPageType.library), Glyph = "\uE8A9", PageType = ContentPageType.library},
                 new() { Name = GetPageName(ContentPageType.gallery), Glyph = "\uE719", PageType = ContentPageType.gallery },
-                new()
-                {
-                    Name = GetPageName(ContentPageType.appupdate),
-                    Glyph = "\uE777",
-                    PageType = ContentPageType.appupdate,
-                    IsAlert = appUpdater.Status == AppUpdateStatus.available,
-                    Alert = 1
-                },
                 new() { Name = GetPageName(ContentPageType.settingsGeneral), PageType = ContentPageType.settingsGeneral },
                 new() { Name = GetPageName(ContentPageType.settingsPerformance), PageType = ContentPageType.settingsPerformance },
                 new() { Name = GetPageName(ContentPageType.settingsWallpaper), PageType = ContentPageType.settingsWallpaper },

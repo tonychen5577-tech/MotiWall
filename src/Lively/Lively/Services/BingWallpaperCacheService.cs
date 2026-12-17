@@ -21,6 +21,7 @@ namespace Lively.Services
     {
         private const string BingArchiveApiUrl = "https://www.bing.com/HPImageArchive.aspx?format=js&idx=0&n=8&mkt=zh-CN";
         private const string BingBaseUrl = "https://www.bing.com";
+        private static readonly string[] WallhavenCategories = { "111", "100", "010", "001" };
         private static readonly TimeSpan RefreshInterval = TimeSpan.FromHours(4);
         private static readonly NLog.Logger Logger = NLog.LogManager.GetCurrentClassLogger();
 
@@ -126,8 +127,10 @@ namespace Lively.Services
                     idx++;
                 }
 
+                await SyncWallhavenCategoriesAsync(client, cacheDir, existingManifest, updatedManifest, token).ConfigureAwait(false);
+
                 SaveManifest(manifestPath, updatedManifest);
-                Logger.Info($"Bing wallpaper cache sync completed ({updatedManifest.Count} items) -> {cacheDir}");
+                Logger.Info($"Wallpaper cache sync completed ({updatedManifest.Count} items) -> {cacheDir}");
             }
             catch (OperationCanceledException)
             {
@@ -140,6 +143,77 @@ namespace Lively.Services
             finally
             {
                 syncLock.Release();
+            }
+        }
+
+        private static async Task SyncWallhavenCategoriesAsync(
+            HttpClient client,
+            string cacheDir,
+            Dictionary<string, string> existingManifest,
+            Dictionary<string, string> updatedManifest,
+            CancellationToken token)
+        {
+            foreach (var cat in WallhavenCategories)
+            {
+                token.ThrowIfCancellationRequested();
+                try
+                {
+                    var apiUrl = $"https://wallhaven.cc/api/v1/search?purity=100&sorting=toplist&categories={cat}&atleast=1920x1080&page=1";
+                    using var resp = await client.GetAsync(apiUrl, token).ConfigureAwait(false);
+                    if (!resp.IsSuccessStatusCode)
+                        continue;
+
+                    await using var stream = await resp.Content.ReadAsStreamAsync(token).ConfigureAwait(false);
+                    using var doc = await JsonDocument.ParseAsync(stream, cancellationToken: token).ConfigureAwait(false);
+
+                    if (!doc.RootElement.TryGetProperty("data", out var data) || data.ValueKind != JsonValueKind.Array)
+                        continue;
+
+                    int idx = 0;
+                    foreach (var item in data.EnumerateArray())
+                    {
+                        if (idx >= 8)
+                            break;
+
+                        token.ThrowIfCancellationRequested();
+                        if (!item.TryGetProperty("path", out var pathProp) || pathProp.ValueKind != JsonValueKind.String)
+                        {
+                            idx++;
+                            continue;
+                        }
+
+                        var imageUrl = pathProp.GetString();
+                        if (string.IsNullOrWhiteSpace(imageUrl))
+                        {
+                            idx++;
+                            continue;
+                        }
+
+                        var key = $"wh_{cat}_{idx}";
+                        var targetPath = Path.Combine(cacheDir, $"{key}.jpg");
+                        bool alreadyCached =
+                            File.Exists(targetPath) &&
+                            new FileInfo(targetPath).Length > 0 &&
+                            existingManifest.TryGetValue(key, out var cachedUrl) &&
+                            string.Equals(cachedUrl, imageUrl, StringComparison.Ordinal);
+
+                        if (!alreadyCached)
+                        {
+                            await DownloadFileAtomicallyAsync(client, imageUrl, targetPath, token).ConfigureAwait(false);
+                        }
+
+                        updatedManifest[key] = imageUrl;
+                        idx++;
+                    }
+                }
+                catch (OperationCanceledException)
+                {
+                    throw;
+                }
+                catch (Exception ex)
+                {
+                    Logger.Warn(ex, $"Failed to sync Wallhaven category {cat}.");
+                }
             }
         }
 

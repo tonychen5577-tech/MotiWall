@@ -1,8 +1,32 @@
 
+> **MotiWall — Windows Live Wallpaper & Desktop Extension Engine**
+>
+> This repository is a customized fork based on the official **[Lively Wallpaper](https://github.com/rocksdanister/lively)** by [rocksdanister](https://github.com/rocksdanister) ([livelywallpaper.net](https://livelywallpaper.net)), licensed under **GPL-3.0** (original `LICENSE` and copyright notices are preserved).
+>
+> ### Custom Enhancements
+> - **Gallery Redesign (No Login Required)**: Integrated free public **Wallhaven** (`sorting=toplist`, keyword search) and **Bing** daily/historical wallpaper sources with one-click download & library import.
+> - **Background Wallpaper Cache Service**: Automatically caches Bing (last 8 days) and Wallhaven popular categories (`All` / `General` / `Anime` / `People`) locally every 4 hours for instant switching.
+> - **Custom Dual-Timezone Clock & Weather Wallpapers** (`custom-wallpapers/`): Compact desktop & screensaver clocks with Open-Meteo real-time weather, preset/custom city selection (e.g., Kunshan), and local cached Bing/Wallhaven backgrounds.
+> - **Streamlined UI**: Removed upstream GitHub update checks and the `Updates` navigation tab; fixed Debug player CLI argument handling and added `scripts/build-portable.ps1` for one-click portable builds.
+
+---
+
 <p align="center">
   <img alt="Files Logo" src="resources/figma_promo_16x9.jpg" width="450" />
   <h2 align="center">Lively Wallpaper</h2>
-  <p align="center">
+  > **MotiWall — Windows Live Wallpaper & Desktop Extension Engine**
+>
+> This repository is a customized fork based on the official **[Lively Wallpaper](https://github.com/rocksdanister/lively)** by [rocksdanister](https://github.com/rocksdanister) ([livelywallpaper.net](https://livelywallpaper.net)), licensed under **GPL-3.0** (original `LICENSE` and copyright notices are preserved).
+>
+> ### Custom Enhancements
+> - **Gallery Redesign (No Login Required)**: Integrated free public **Wallhaven** (`sorting=toplist`, keyword search) and **Bing** daily/historical wallpaper sources with one-click download & library import.
+> - **Background Wallpaper Cache Service**: Automatically caches Bing (last 8 days) and Wallhaven popular categories (`All` / `General` / `Anime` / `People`) locally every 4 hours for instant switching.
+> - **Custom Dual-Timezone Clock & Weather Wallpapers** (`custom-wallpapers/`): Compact desktop & screensaver clocks with Open-Meteo real-time weather, preset/custom city selection (e.g., Kunshan), and local cached Bing/Wallhaven backgrounds.
+> - **Streamlined UI**: Removed upstream GitHub update checks and the `Updates` navigation tab; fixed Debug player CLI argument handling and added `scripts/build-portable.ps1` for one-click portable builds.
+
+---
+
+<p align="center">
     <a href="https://livelywallpaper.net"><img alt="Website: livelywallpaper.net" src="https://img.shields.io/badge/Website-livelywallpaper.net-2ea44f?style=for-the-badge&logo=googlechrome&logoColor=white" height="40"></a>
   </p>
 </p>

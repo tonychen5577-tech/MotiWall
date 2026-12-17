@@ -36,7 +36,7 @@ namespace Lively.Player.WebView2
         private IHardwareUsageService hardwareUsageService;
         private INowPlayingService nowPlayingService;
 
-        private bool IsDebugging { get; } = BuildInfoUtil.IsDebugBuild();
+        private bool IsDebugging { get; } = BuildInfoUtil.IsDebugBuild() && Environment.GetCommandLineArgs().Length <= 1;
 
         public Form1()
         {

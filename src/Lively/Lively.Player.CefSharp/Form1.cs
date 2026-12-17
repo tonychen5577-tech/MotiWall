@@ -36,7 +36,7 @@ namespace Lively.Player.CefSharp
         private int cefD3DRenderingSubProcessId;
 
         private AppTheme SystemTheme { get; } = ThemeUtil.GetWindowsTheme();
-        private bool IsDebugging { get; } = BuildInfoUtil.IsDebugBuild();
+        private bool IsDebugging { get; } = BuildInfoUtil.IsDebugBuild() && Environment.GetCommandLineArgs().Length <= 1;
 
         public Form1()
         {

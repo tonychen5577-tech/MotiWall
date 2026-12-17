@@ -20,20 +20,20 @@
   }
   .container {
     position: fixed;
-    top: 28px;
-    right: 28px;
+    top: 24px;
+    right: 24px;
     display: flex;
-    gap: 26px;
+    gap: 20px;
     align-items: center;
-    padding: 18px 28px;
-    border-radius: 16px;
+    padding: 14px 22px;
+    border-radius: 14px;
     background: rgba(15, 20, 30, 0.48);
     backdrop-filter: blur(12px);
     -webkit-backdrop-filter: blur(12px);
     border: 1px solid rgba(255, 255, 255, 0.15);
     box-shadow: 0 12px 32px rgba(0, 0, 0, 0.4);
   }
-  .clock-box { text-align: center; min-width: 165px; }
+  .clock-box { text-align: center; min-width: 150px; }
   .label {
     font-size: 12px;
     letter-spacing: 1px;
@@ -51,13 +51,19 @@
   }
   .sub-clock .time { color: #7cc4fa; }
   .date {
-    margin-top: 6px;
+    margin-top: 5px;
     font-size: 12px;
     color: #94a3b8;
   }
+  .weather {
+    margin-top: 4px;
+    font-size: 12px;
+    color: #cbd5e1;
+    opacity: 0.92;
+  }
   .divider {
     width: 1px;
-    height: 76px;
+    height: 82px;
     background: rgba(255, 255, 255, 0.18);
   }
   .toolbar-wrapper {
@@ -72,30 +78,105 @@
   }
   .controls {
     display: none;
-    background: rgba(20, 24, 32, 0.95);
-    padding: 12px 16px;
+    background: rgba(20, 24, 32, 0.96);
+    padding: 12px 14px;
     border-radius: 12px;
     border: 1px solid rgba(255, 255, 255, 0.18);
-    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.55);
-    gap: 12px;
-    align-items: center;
-    flex-wrap: wrap;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6);
+    gap: 10px;
+    flex-direction: column;
+    align-items: stretch;
+    width: 340px;
+    max-width: calc(100vw - 48px);
   }
   .controls.open { display: flex; }
-  .ctrl-group { display: flex; align-items: center; gap: 6px; }
-  .ctrl-group label { font-size: 13px; color: #94a3b8; }
-  select, .btn {
+  .ctrl-row {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    position: relative;
+  }
+  .ctrl-row label {
+    font-size: 12px;
+    color: #94a3b8;
+    width: 56px;
+    flex-shrink: 0;
+  }
+  .btn, .city-input, .cselect-btn {
     background: #1e2430;
     color: #fff;
     border: 1px solid #3a4559;
-    padding: 6px 10px;
+    padding: 5px 9px;
     border-radius: 6px;
-    font-size: 13px;
+    font-size: 12px;
     outline: none;
-    cursor: pointer;
+    line-height: 1.3;
   }
-  .btn:hover:not(:disabled) { background: #2d3748; }
+  .btn, .cselect-btn { cursor: pointer; }
+  .btn:hover:not(:disabled), .cselect-btn:hover { background: #2d3748; }
   .btn:disabled { opacity: 0.6; cursor: wait; }
+  .cselect {
+    position: relative;
+    flex: 1;
+    min-width: 0;
+  }
+  .cselect.weather-col { flex: 0 0 104px; }
+  .cselect-btn {
+    width: 100%;
+    text-align: left;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 4px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .cselect-btn span {
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .cselect-menu {
+    display: none;
+    position: absolute;
+    bottom: calc(100% + 4px);
+    left: 0;
+    min-width: 100%;
+    max-height: 210px;
+    overflow-y: auto;
+    background: #181d27;
+    border: 1px solid #475569;
+    border-radius: 8px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.7);
+    z-index: 10000;
+    padding: 4px;
+  }
+  .cselect.open .cselect-menu { display: block; }
+  .cselect-opt {
+    display: block;
+    width: 100%;
+    text-align: left;
+    background: transparent;
+    color: #e2e8f0;
+    border: none;
+    padding: 6px 8px;
+    border-radius: 5px;
+    font-size: 12px;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .cselect-opt:hover, .cselect-opt.active {
+    background: #2b3648;
+    color: #fff;
+  }
+  .city-custom-row {
+    display: none;
+    align-items: center;
+    gap: 6px;
+    padding-left: 62px;
+  }
+  .city-custom-row.visible { display: flex; }
+  .city-input { flex: 1; min-width: 0; }
   .toggle-btn {
     background: rgba(20, 24, 32, 0.65);
     color: rgba(255, 255, 255, 0.85);
@@ -119,32 +200,42 @@
     <div class="label" id="left-label">北京时间 (中国标准时间)</div>
     <div class="time" id="left-time">00:00:00</div>
     <div class="date" id="left-date">--</div>
+    <div class="weather" id="left-weather">--</div>
   </div>
   <div class="divider"></div>
   <div class="clock-box sub-clock">
     <div class="label" id="right-label">美国太平洋时间 (洛杉矶)</div>
     <div class="time" id="right-time">00:00:00</div>
     <div class="date" id="right-date">--</div>
+    <div class="weather" id="right-weather">--</div>
   </div>
 </div>
 
 <div class="toolbar-wrapper">
   <div class="controls" id="controls-panel">
-    <div class="ctrl-group">
-      <label for="left-select">主时间:</label>
-      <select id="left-select"></select>
+    <div class="ctrl-row">
+      <label>主时间</label>
+      <div class="cselect" id="left-tz-cs"></div>
+      <div class="cselect weather-col" id="left-w-cs"></div>
     </div>
-    <div class="ctrl-group">
-      <label for="right-select">选区时间:</label>
-      <select id="right-select"></select>
+    <div class="city-custom-row" id="left-custom-row">
+      <input type="text" id="left-weather-custom" class="city-input" placeholder="输入城市名如 昆山" />
+      <button class="btn" id="left-custom-apply">确定</button>
     </div>
-    <div class="ctrl-group">
-      <label for="bg-mode">壁纸:</label>
-      <select id="bg-mode">
-        <option value="bing_daily">必应今日壁纸</option>
-        <option value="bing_history">必应历史轮换 (近8天)</option>
-        <option value="dark">纯黑极简</option>
-      </select>
+
+    <div class="ctrl-row">
+      <label>选区时间</label>
+      <div class="cselect" id="right-tz-cs"></div>
+      <div class="cselect weather-col" id="right-w-cs"></div>
+    </div>
+    <div class="city-custom-row" id="right-custom-row">
+      <input type="text" id="right-weather-custom" class="city-input" placeholder="输入城市名如 昆山" />
+      <button class="btn" id="right-custom-apply">确定</button>
+    </div>
+
+    <div class="ctrl-row">
+      <label>背景壁纸</label>
+      <div class="cselect" id="bg-mode-cs"></div>
       <button class="btn" id="next-bg">换一张</button>
     </div>
   </div>
@@ -164,38 +255,132 @@
     { tz: "Australia/Sydney", name: "澳大利亚东部时间 (悉尼)" }
   ];
 
-  const leftSelect = document.getElementById('left-select');
-  const rightSelect = document.getElementById('right-select');
-  const bgModeSelect = document.getElementById('bg-mode');
+  const leftWeatherCustom = document.getElementById('left-weather-custom');
+  const rightWeatherCustom = document.getElementById('right-weather-custom');
+  const leftCustomRow = document.getElementById('left-custom-row');
+  const rightCustomRow = document.getElementById('right-custom-row');
   const controlsPanel = document.getElementById('controls-panel');
   const nextBgBtn = document.getElementById('next-bg');
 
   document.getElementById('toggle-btn').addEventListener('click', () => {
     controlsPanel.classList.toggle('open');
+    closeAllSelects();
   });
 
-  zones.forEach(z => {
-    const val = `${z.tz}|${z.name}`;
-    leftSelect.add(new Option(z.name, val));
-    rightSelect.add(new Option(z.name, val));
+  function closeAllSelects(exceptEl = null) {
+    document.querySelectorAll('.cselect.open').forEach(el => {
+      if (el !== exceptEl) el.classList.remove('open');
+    });
+  }
+
+  document.addEventListener('click', (e) => {
+    if (!e.target.closest('.cselect')) closeAllSelects();
   });
 
-  leftSelect.value = localStorage.getItem('lively_left_tz') || "Asia/Shanghai|北京时间 (中国标准时间)";
-  rightSelect.value = localStorage.getItem('lively_right_tz') || "America/Los_Angeles|美国太平洋时间 (洛杉矶)";
-  bgModeSelect.value = localStorage.getItem('lively_bg_mode') || "bing_daily";
+  function createCustomSelect(containerId, options, initialVal, onChange) {
+    const container = document.getElementById(containerId);
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'cselect-btn';
+    const labelSpan = document.createElement('span');
+    const arrowSpan = document.createElement('span');
+    arrowSpan.textContent = '▾';
+    arrowSpan.style.flexShrink = '0';
+    btn.append(labelSpan, arrowSpan);
+
+    const menu = document.createElement('div');
+    menu.className = 'cselect-menu';
+
+    let currentVal = initialVal;
+    const state = {
+      get value() { return currentVal; },
+      setValue(val, silent = true) {
+        currentVal = val;
+        const found = options.find(o => o.value === val) || options[0];
+        if (found) labelSpan.textContent = found.label;
+        menu.querySelectorAll('.cselect-opt').forEach(opt => {
+          opt.classList.toggle('active', opt.dataset.val === val);
+        });
+        if (!silent && onChange) onChange(val);
+      }
+    };
+
+    options.forEach(o => {
+      const optBtn = document.createElement('button');
+      optBtn.type = 'button';
+      optBtn.className = 'cselect-opt';
+      optBtn.textContent = o.label;
+      optBtn.dataset.val = o.value;
+      optBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        closeAllSelects();
+        state.setValue(o.value, false);
+      });
+      menu.appendChild(optBtn);
+    });
+
+    btn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const willOpen = !container.classList.contains('open');
+      closeAllSelects(container);
+      container.classList.toggle('open', willOpen);
+    });
+
+    container.append(btn, menu);
+    state.setValue(initialVal, true);
+    return state;
+  }
+
+  const zoneOptions = zones.map(z => ({ value: `${z.tz}|${z.name}`, label: z.name }));
+  const leftSelect = createCustomSelect(
+    'left-tz-cs',
+    zoneOptions,
+    localStorage.getItem('lively_left_tz') || "Asia/Shanghai|北京时间 (中国标准时间)",
+    (val) => {
+      localStorage.setItem('lively_left_tz', val);
+      updateClocks();
+      refreshWeather(false);
+    }
+  );
+  const rightSelect = createCustomSelect(
+    'right-tz-cs',
+    zoneOptions,
+    localStorage.getItem('lively_right_tz') || "America/Los_Angeles|美国太平洋时间 (洛杉矶)",
+    (val) => {
+      localStorage.setItem('lively_right_tz', val);
+      updateClocks();
+      refreshWeather(false);
+    }
+  );
+  const bgModeSelect = createCustomSelect(
+    'bg-mode-cs',
+    [
+      { value: 'bing_daily', label: '必应今日壁纸' },
+      { value: 'bing_history', label: '必应历史轮换 (近8天)' },
+      { value: 'wh_111', label: 'Wallhaven 热门 (全部)' },
+      { value: 'wh_100', label: 'Wallhaven 综合/风景' },
+      { value: 'wh_010', label: 'Wallhaven 动漫二次元' },
+      { value: 'wh_001', label: 'Wallhaven 人物/写真' },
+      { value: 'dark', label: '纯黑极简' }
+    ],
+    localStorage.getItem('lively_bg_mode') || "bing_daily",
+    (val) => {
+      localStorage.setItem('lively_bg_mode', val);
+      applyWallpaper(false);
+    }
+  );
   let bingIdx = parseInt(localStorage.getItem('lively_bing_idx') || '0', 10);
 
-  leftSelect.addEventListener('change', () => {
-    localStorage.setItem('lively_left_tz', leftSelect.value);
-    updateClocks();
-  });
-  rightSelect.addEventListener('change', () => {
-    localStorage.setItem('lively_right_tz', rightSelect.value);
-    updateClocks();
-  });
-
-  function getWallpaperCandidates(idx) {
+  function getWallpaperCandidates(mode, idx) {
     const t = Date.now();
+    if (mode.startsWith('wh_')) {
+      const cat = mode.slice(3);
+      return [
+        `cache/wh_${cat}_${idx}.jpg?t=${t}`,
+        `cache/bing_${idx}.jpg?t=${t}`,
+        `https://bing.biturl.top/?resolution=1920&format=image&index=${idx}&mkt=zh-CN&t=${t}`
+      ];
+    }
     return [
       `cache/bing_${idx}.jpg?t=${t}`,
       `https://bing.biturl.top/?resolution=1920&format=image&index=${idx}&mkt=zh-CN&t=${t}`,
@@ -230,7 +415,7 @@
     if (advanceIndex) {
       // 点击“换一张”时自动切换到历史轮换模式，并严格递增编号确保不重复
       if (mode === 'bing_daily') {
-        bgModeSelect.value = 'bing_history';
+        bgModeSelect.setValue('bing_history', true);
         localStorage.setItem('lively_bg_mode', 'bing_history');
       }
       bingIdx = (bingIdx + 1) % 8;
@@ -241,13 +426,8 @@
 
     nextBgBtn.disabled = true;
     nextBgBtn.textContent = '加载中...';
-    tryLoadImages(getWallpaperCandidates(bingIdx), 0);
+    tryLoadImages(getWallpaperCandidates(bgModeSelect.value, bingIdx), 0);
   }
-
-  bgModeSelect.addEventListener('change', () => {
-    localStorage.setItem('lively_bg_mode', bgModeSelect.value);
-    applyWallpaper(false);
-  });
 
   nextBgBtn.addEventListener('click', () => {
     applyWallpaper(true);
@@ -278,10 +458,206 @@
     document.getElementById('right-date').textContent = right.dateStr;
   }
 
+  const CITY_COORDS = {
+    "Asia/Shanghai": { lat: 39.9042, lon: 116.4074 },
+    "America/Los_Angeles": { lat: 34.0522, lon: -118.2437 },
+    "America/New_York": { lat: 40.7128, lon: -74.0060 },
+    "America/Chicago": { lat: 41.8781, lon: -87.6298 },
+    "Europe/London": { lat: 51.5074, lon: -0.1278 },
+    "Europe/Berlin": { lat: 52.5200, lon: 13.4050 },
+    "Asia/Tokyo": { lat: 35.6762, lon: 139.6503 },
+    "Asia/Singapore": { lat: 1.3521, lon: 103.8198 },
+    "Australia/Sydney": { lat: -33.8688, lon: 151.2093 }
+  };
+  const WEATHER_PRESETS = [
+    { value: "auto", label: "天气: 跟随" },
+    { value: "昆山|31.3856|120.9807", label: "昆山" },
+    { value: "苏州|31.2990|120.5853", label: "苏州" },
+    { value: "上海|31.2304|121.4737", label: "上海" },
+    { value: "杭州|30.2741|120.1551", label: "杭州" },
+    { value: "南京|32.0603|118.7969", label: "南京" },
+    { value: "北京|39.9042|116.4074", label: "北京" },
+    { value: "深圳|22.5431|114.0579", label: "深圳" },
+    { value: "成都|30.5728|104.0668", label: "成都" },
+    { value: "custom", label: "自定义..." }
+  ];
+  const WEATHER_CACHE_KEY = 'lively_weather_cache_v1';
+  const WEATHER_TTL_MS = 30 * 60 * 1000;
+
+  function initWeatherSelect(containerId, customRowEl, customInputEl, applyBtnId, storageKey) {
+    let initialVal = 'auto';
+    const saved = localStorage.getItem(storageKey);
+    if (saved) {
+      try {
+        const obj = JSON.parse(saved);
+        if (obj.mode === 'custom' && obj.name) {
+          initialVal = 'custom';
+          customInputEl.value = obj.name;
+          customRowEl.classList.add('visible');
+        } else if (obj.presetVal) {
+          initialVal = obj.presetVal;
+        }
+      } catch {
+        initialVal = 'auto';
+      }
+    }
+
+    createCustomSelect(containerId, WEATHER_PRESETS, initialVal, (val) => {
+      if (val === 'custom') {
+        customRowEl.classList.add('visible');
+        customInputEl.focus();
+        return;
+      }
+      customRowEl.classList.remove('visible');
+      if (val === 'auto') {
+        localStorage.removeItem(storageKey);
+      } else {
+        const [name, lat, lon] = val.split('|');
+        localStorage.setItem(storageKey, JSON.stringify({
+          mode: 'preset',
+          presetVal: val,
+          name,
+          lat: parseFloat(lat),
+          lon: parseFloat(lon)
+        }));
+      }
+      refreshWeather(false);
+    });
+
+    async function applyCustomCity() {
+      const query = customInputEl.value.trim();
+      if (!query) return;
+      customInputEl.disabled = true;
+      try {
+        const geoUrl = `https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(query)}&count=1&language=zh&format=json`;
+        const resp = await fetch(geoUrl);
+        const data = await resp.json();
+        const hit = data.results && data.results[0];
+        if (hit) {
+          localStorage.setItem(storageKey, JSON.stringify({
+            mode: 'custom',
+            name: hit.name || query,
+            lat: hit.latitude,
+            lon: hit.longitude
+          }));
+          customInputEl.value = hit.name || query;
+          refreshWeather(true);
+        } else {
+          customInputEl.value = '未找到城市';
+        }
+      } catch {
+        customInputEl.value = '查询失败';
+      } finally {
+        customInputEl.disabled = false;
+      }
+    }
+
+    document.getElementById(applyBtnId).addEventListener('click', applyCustomCity);
+    customInputEl.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') applyCustomCity();
+    });
+  }
+
+  initWeatherSelect('left-w-cs', leftCustomRow, leftWeatherCustom, 'left-custom-apply', 'lively_left_weather_city');
+  initWeatherSelect('right-w-cs', rightCustomRow, rightWeatherCustom, 'right-custom-apply', 'lively_right_weather_city');
+
+  function formatWeatherCode(code) {
+    if (code === 0) return '☀️ 晴';
+    if (code === 1) return '🌤️ 晴间多云';
+    if (code === 2) return '⛅ 多云';
+    if (code === 3) return '☁️ 阴';
+    if (code === 45 || code === 48) return '🌫️ 雾';
+    if (code === 51 || code === 53 || code === 55) return '🌦️ 毛毛雨';
+    if (code === 56 || code === 57) return '🌧️ 冻雨';
+    if (code === 61 || code === 63 || code === 65) return '🌧️ 雨';
+    if (code === 66 || code === 67) return '🌧️ 冻雨';
+    if (code >= 71 && code <= 77) return '❄️ 雪';
+    if (code >= 80 && code <= 82) return '🌦️ 阵雨';
+    if (code === 85 || code === 86) return '🌨️ 阵雪';
+    if (code >= 95) return '⛈️ 雷暴';
+    return '🌡️ 多云';
+  }
+
+  function loadWeatherCache() {
+    try {
+      return JSON.parse(localStorage.getItem(WEATHER_CACHE_KEY) || '{}');
+    } catch {
+      return {};
+    }
+  }
+
+  function saveWeatherCache(cache) {
+    try {
+      localStorage.setItem(WEATHER_CACHE_KEY, JSON.stringify(cache));
+    } catch { }
+  }
+
+  function resolveWeatherTarget(tz, storageKey) {
+    try {
+      const saved = localStorage.getItem(storageKey);
+      if (saved) {
+        const obj = JSON.parse(saved);
+        if (typeof obj.lat === 'number' && typeof obj.lon === 'number' && obj.name) {
+          return { cacheKey: `city:${obj.name}`, label: obj.name, lat: obj.lat, lon: obj.lon };
+        }
+      }
+    } catch { }
+    const coords = CITY_COORDS[tz];
+    return coords ? { cacheKey: tz, label: '', lat: coords.lat, lon: coords.lon } : null;
+  }
+
+  async function fetchCityWeather(target, forceRefresh) {
+    if (!target) return '--';
+    const cache = loadWeatherCache();
+    const cached = cache[target.cacheKey];
+    const prefix = target.label ? `${target.label} ` : '';
+    if (!forceRefresh && cached && (Date.now() - cached.ts) < WEATHER_TTL_MS) {
+      return prefix + cached.text;
+    }
+    try {
+      const url = `https://api.open-meteo.com/v1/forecast?latitude=${target.lat}&longitude=${target.lon}&current_weather=true&timezone=auto`;
+      const resp = await fetch(url);
+      if (!resp.ok) throw new Error('HTTP ' + resp.status);
+      const data = await resp.json();
+      const cw = data.current_weather;
+      if (!cw || typeof cw.temperature !== 'number') return cached ? (prefix + cached.text) : '--';
+      const temp = Math.round(cw.temperature);
+      const text = `${temp}°C ${formatWeatherCode(cw.weathercode)}`;
+      cache[target.cacheKey] = { text, ts: Date.now() };
+      saveWeatherCache(cache);
+      return prefix + text;
+    } catch {
+      return cached ? (prefix + cached.text) : '--';
+    }
+  }
+
+  async function refreshWeather(forceRefresh = false) {
+    const lTz = leftSelect.value.split('|')[0];
+    const rTz = rightSelect.value.split('|')[0];
+    const lTarget = resolveWeatherTarget(lTz, 'lively_left_weather_city');
+    const rTarget = resolveWeatherTarget(rTz, 'lively_right_weather_city');
+    const cache = loadWeatherCache();
+    if (lTarget && cache[lTarget.cacheKey]?.text) {
+      document.getElementById('left-weather').textContent = (lTarget.label ? `${lTarget.label} ` : '') + cache[lTarget.cacheKey].text;
+    }
+    if (rTarget && cache[rTarget.cacheKey]?.text) {
+      document.getElementById('right-weather').textContent = (rTarget.label ? `${rTarget.label} ` : '') + cache[rTarget.cacheKey].text;
+    }
+
+    const [leftText, rightText] = await Promise.all([
+      fetchCityWeather(lTarget, forceRefresh),
+      fetchCityWeather(rTarget, forceRefresh)
+    ]);
+    document.getElementById('left-weather').textContent = leftText;
+    document.getElementById('right-weather').textContent = rightText;
+  }
+
   setInterval(updateClocks, 1000);
   setInterval(() => applyWallpaper(false), 4 * 3600 * 1000);
+  setInterval(() => refreshWeather(true), WEATHER_TTL_MS);
   updateClocks();
   applyWallpaper(false);
+  refreshWeather(false);
 </script>
 </body>
 </html>

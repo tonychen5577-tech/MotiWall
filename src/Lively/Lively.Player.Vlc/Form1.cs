@@ -26,7 +26,7 @@ namespace Lively.Player.Vlc
         private Media media;
 
         private WallpaperScaler CurrentScaler { get; set; } = WallpaperScaler.uniform;
-        private bool IsDebugging { get; } = BuildInfoUtil.IsDebugBuild();
+        private bool IsDebugging { get; } = BuildInfoUtil.IsDebugBuild() && Environment.GetCommandLineArgs().Length <= 1;
 
         public Form1()
         {
