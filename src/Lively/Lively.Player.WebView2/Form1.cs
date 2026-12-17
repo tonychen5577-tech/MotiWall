@@ -10,13 +10,17 @@ using Lively.Models.Message;
 using Lively.Player.WebView2.Extensions.WebView2;
 using Microsoft.Web.WebView2.Core;
 using Newtonsoft.Json;
+using Newtonsoft.Json.Linq;
 using System;
+using System.Collections.Concurrent;
 using System.Collections.Generic;
 using System.Diagnostics;
 using System.Drawing;
 using System.IO;
+using System.Net.Http;
 using System.Reflection;
 using System.Text;
+using System.Text.RegularExpressions;
 using System.Threading.Tasks;
 using System.Windows.Forms;
 using WebView = Microsoft.Web.WebView2.WinForms.WebView2;
@@ -35,6 +39,9 @@ namespace Lively.Player.WebView2
         private IAudioVisualizerService visualizerService;
         private IHardwareUsageService hardwareUsageService;
         private INowPlayingService nowPlayingService;
+        private static readonly HttpClient lyricHttpClient = new HttpClient() { Timeout = TimeSpan.FromSeconds(10) };
+        private static readonly ConcurrentDictionary<string, string> lyricCache = new ConcurrentDictionary<string, string>(StringComparer.Ordinal);
+        private string lastLyricKey = string.Empty;
 
         private bool IsDebugging { get; } = BuildInfoUtil.IsDebugBuild() && Environment.GetCommandLineArgs().Length <= 1;
 
@@ -339,6 +346,7 @@ namespace Lively.Player.WebView2
                             {
                                 _ = webView.ExecuteScriptFunctionAsync("livelyCurrentTrack", JsonConvert.SerializeObject(e, Formatting.Indented));
                             }));
+                            _ = FetchAndPushLyricsAsync(e?.Title, e?.Artist);
 
                         }
                         catch (Exception ex)
@@ -609,9 +617,111 @@ namespace Lively.Player.WebView2
                             Formatting.Indented);
 
                 if (startArgs.NowPlaying)
+                {
                     await webView.ExecuteScriptFunctionAsync("livelyCurrentTrack", JsonConvert.SerializeObject(nowPlayingService?.CurrentTrack, Formatting.Indented));
+                    _ = FetchAndPushLyricsAsync(nowPlayingService?.CurrentTrack?.Title, nowPlayingService?.CurrentTrack?.Artist);
+                }
             }
             isPaused = false;
+        }
+
+        private async Task FetchAndPushLyricsAsync(string title, string artist)
+        {
+            if (string.IsNullOrWhiteSpace(title))
+                return;
+
+            var key = $"{title}|{artist}";
+            if (string.Equals(key, lastLyricKey, StringComparison.Ordinal))
+                return;
+            lastLyricKey = key;
+
+            try
+            {
+                if (!lyricCache.TryGetValue(key, out var lrc))
+                {
+                    lrc = await QueryNetEaseLyricsAsync(title, artist).ConfigureAwait(false);
+                    if (string.IsNullOrWhiteSpace(lrc))
+                    {
+                        lrc = await QueryLrclibLyricsAsync(title, artist).ConfigureAwait(false);
+                    }
+                    lyricCache[key] = lrc ?? string.Empty;
+                }
+
+                if (isPaused || this.IsDisposed)
+                    return;
+
+                var payload = JsonConvert.SerializeObject(new { title, artist = artist ?? string.Empty, lrc = lrc ?? string.Empty });
+                this.Invoke((Action)(() =>
+                {
+                    _ = webView.ExecuteScriptFunctionAsync("livelyLyricsListener", payload);
+                }));
+            }
+            catch
+            {
+                // Ignore transient network or dispose errors.
+            }
+        }
+
+        private static async Task<string> QueryNetEaseLyricsAsync(string title, string artist)
+        {
+            try
+            {
+                var cleanTitle = Regex.Replace(title, @"\(.*?\)|（.*?）", "").Trim();
+                if (string.IsNullOrWhiteSpace(cleanTitle))
+                    cleanTitle = title;
+
+                var query = string.IsNullOrWhiteSpace(artist) ? cleanTitle : $"{cleanTitle} {artist}";
+                var searchUrl = $"https://music.163.com/api/search/get/web?s={Uri.EscapeDataString(query)}&type=1&limit=3";
+
+                using var searchReq = new HttpRequestMessage(HttpMethod.Get, searchUrl);
+                searchReq.Headers.TryAddWithoutValidation("User-Agent", "Mozilla/5.0");
+                searchReq.Headers.TryAddWithoutValidation("Referer", "https://music.163.com/");
+                using var searchResp = await lyricHttpClient.SendAsync(searchReq).ConfigureAwait(false);
+                if (!searchResp.IsSuccessStatusCode)
+                    return null;
+
+                var searchJson = await searchResp.Content.ReadAsStringAsync().ConfigureAwait(false);
+                var songId = JObject.Parse(searchJson)?["result"]?["songs"]?[0]?["id"]?.ToString();
+                if (string.IsNullOrWhiteSpace(songId))
+                    return null;
+
+                var lyricUrl = $"https://music.163.com/api/song/lyric?id={songId}&lv=1";
+                using var lyricReq = new HttpRequestMessage(HttpMethod.Get, lyricUrl);
+                lyricReq.Headers.TryAddWithoutValidation("User-Agent", "Mozilla/5.0");
+                lyricReq.Headers.TryAddWithoutValidation("Referer", "https://music.163.com/");
+                using var lyricResp = await lyricHttpClient.SendAsync(lyricReq).ConfigureAwait(false);
+                if (!lyricResp.IsSuccessStatusCode)
+                    return null;
+
+                var lyricJson = await lyricResp.Content.ReadAsStringAsync().ConfigureAwait(false);
+                return JObject.Parse(lyricJson)?["lrc"]?["lyric"]?.ToString();
+            }
+            catch
+            {
+                return null;
+            }
+        }
+
+        private static async Task<string> QueryLrclibLyricsAsync(string title, string artist)
+        {
+            try
+            {
+                var cleanTitle = Regex.Replace(title, @"\(.*?\)|（.*?）", "").Trim();
+                var url = $"https://lrclib.net/api/get?track_name={Uri.EscapeDataString(cleanTitle)}&artist_name={Uri.EscapeDataString(artist ?? string.Empty)}";
+                using var req = new HttpRequestMessage(HttpMethod.Get, url);
+                req.Headers.TryAddWithoutValidation("User-Agent", "MotiWall/1.0");
+                using var resp = await lyricHttpClient.SendAsync(req).ConfigureAwait(false);
+                if (!resp.IsSuccessStatusCode)
+                    return null;
+
+                var json = await resp.Content.ReadAsStringAsync().ConfigureAwait(false);
+                var obj = JObject.Parse(json);
+                return obj?["syncedLyrics"]?.ToString() ?? obj?["plainLyrics"]?.ToString();
+            }
+            catch
+            {
+                return null;
+            }
         }
 
         private async Task RestoreLivelyProperties(string propertyPath)
