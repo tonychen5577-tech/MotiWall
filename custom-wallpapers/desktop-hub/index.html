@@ -26,16 +26,15 @@
 
   .widget-stack {
     position: fixed;
-    top: 24px;
-    right: 24px;
-    width: 356px;
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
+    inset: 0;
+    pointer-events: none;
     z-index: 100;
   }
 
   .card {
+    position: fixed;
+    width: 356px;
+    pointer-events: auto;
     background: var(--glass);
     backdrop-filter: blur(12px);
     -webkit-backdrop-filter: blur(12px);
@@ -43,6 +42,12 @@
     border-radius: 14px;
     padding: 14px 18px;
     box-shadow: 0 12px 32px rgba(0, 0, 0, 0.4);
+    cursor: grab;
+  }
+  .card.dragging {
+    cursor: grabbing;
+    box-shadow: 0 18px 42px rgba(0, 0, 0, 0.6);
+    z-index: 200;
   }
   /* Avoid expensive per-frame backdrop-filter recomposition on dynamic cards */
   #card-hardware, #card-music {
@@ -455,6 +460,7 @@
         <button class="mod-btn on" type="button" id="mod-hardware">硬件监控</button>
         <button class="mod-btn on" type="button" id="mod-music">音乐频谱</button>
       </div>
+      <button class="btn" type="button" id="reset-pos-btn" title="恢复右上角默认排列">重置</button>
     </div>
   </div>
   <button class="toggle-btn" id="toggle-btn">⚙ 扩展设置</button>
@@ -802,6 +808,98 @@
     if (name === 'showMusic') setModuleVisible('card-music', 'mod-music', 'lively_show_music', !!val);
     if (name === 'accentColor' && val) document.documentElement.style.setProperty('--accent', val);
   }
+
+  // --- Free-Drag Card Positioning ---
+  const POS_STORAGE_KEY = 'lively_card_pos_v1';
+  const cardIds = ['card-clock', 'card-hardware', 'card-music'];
+
+  function loadCardPositions() {
+    try { return JSON.parse(localStorage.getItem(POS_STORAGE_KEY) || '{}'); } catch { return {}; }
+  }
+
+  function saveCardPositions(posMap) {
+    try { localStorage.setItem(POS_STORAGE_KEY, JSON.stringify(posMap)); } catch { }
+  }
+
+  function applyDefaultCardPositions() {
+    let top = 24;
+    const rightMargin = 24;
+    const gap = 12;
+    for (const id of cardIds) {
+      const el = document.getElementById(id);
+      if (!el) continue;
+      const left = Math.max(8, window.innerWidth - el.offsetWidth - rightMargin);
+      el.style.left = `${left}px`;
+      el.style.top = `${top}px`;
+      if (!el.classList.contains('hidden')) {
+        top += el.offsetHeight + gap;
+      }
+    }
+  }
+
+  function initCardDrag() {
+    const saved = loadCardPositions();
+    const hasAnySaved = cardIds.some(id => saved[id]);
+    if (!hasAnySaved) {
+      applyDefaultCardPositions();
+    } else {
+      applyDefaultCardPositions();
+      for (const id of cardIds) {
+        const el = document.getElementById(id);
+        const p = saved[id];
+        if (el && p && typeof p.left === 'number' && typeof p.top === 'number') {
+          const maxL = Math.max(8, window.innerWidth - el.offsetWidth - 8);
+          const maxT = Math.max(8, window.innerHeight - el.offsetHeight - 8);
+          el.style.left = `${Math.min(maxL, Math.max(8, p.left))}px`;
+          el.style.top = `${Math.min(maxT, Math.max(8, p.top))}px`;
+        }
+      }
+    }
+
+    for (const id of cardIds) {
+      const el = document.getElementById(id);
+      if (!el) continue;
+      let dragging = false;
+      let startX = 0, startY = 0, origL = 0, origT = 0;
+
+      el.addEventListener('mousedown', (e) => {
+        if (e.button !== 0 || e.target.closest('button, input, a, .cselect')) return;
+        dragging = true;
+        startX = e.clientX;
+        startY = e.clientY;
+        origL = parseFloat(el.style.left) || el.getBoundingClientRect().left;
+        origT = parseFloat(el.style.top) || el.getBoundingClientRect().top;
+        el.classList.add('dragging');
+        e.preventDefault();
+      });
+
+      window.addEventListener('mousemove', (e) => {
+        if (!dragging) return;
+        const maxL = Math.max(8, window.innerWidth - el.offsetWidth - 8);
+        const maxT = Math.max(8, window.innerHeight - el.offsetHeight - 8);
+        const nextL = Math.min(maxL, Math.max(8, origL + (e.clientX - startX)));
+        const nextT = Math.min(maxT, Math.max(8, origT + (e.clientY - startY)));
+        el.style.left = `${nextL}px`;
+        el.style.top = `${nextT}px`;
+      });
+
+      window.addEventListener('mouseup', () => {
+        if (!dragging) return;
+        dragging = false;
+        el.classList.remove('dragging');
+        const map = loadCardPositions();
+        map[id] = { left: parseFloat(el.style.left) || 0, top: parseFloat(el.style.top) || 0 };
+        saveCardPositions(map);
+      });
+    }
+  }
+
+  document.getElementById('reset-pos-btn').addEventListener('click', () => {
+    localStorage.removeItem(POS_STORAGE_KEY);
+    applyDefaultCardPositions();
+  });
+
+  initCardDrag();
 
   // --- Clock, Weather & Wallpaper Controls ---
   const zones = [
