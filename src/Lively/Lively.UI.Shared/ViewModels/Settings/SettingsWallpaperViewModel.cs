@@ -13,6 +13,7 @@ using Lively.UI.Shared.Helpers;
 using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
+using System.Diagnostics;
 using System.IO;
 using System.IO.Compression;
 using System.Linq;
@@ -347,15 +348,19 @@ namespace Lively.UI.Shared.ViewModels
                 client.Timeout = TimeSpan.FromMinutes(5);
                 client.DefaultRequestHeaders.UserAgent.ParseAdd("MotiWall/1.0");
 
-                var downloadUrl = await FindPluginAssetUrlAsync(client, assetPrefix);
+                var downloadUrl = await FindPluginAssetUrlAsync(client, assetPrefix, targetSubDir);
                 if (string.IsNullOrWhiteSpace(downloadUrl))
                 {
-                    var hint = targetSubDir == "mpv"
-                        ? "官方 GitHub Releases 未单独打包 mpv.zip（可手动将 mpv.exe 放入 plugins\\mpv 目录，或改用支持一键下载的 libVlc / 系统自带的 Wmf）。"
-                        : $"未在发布源中找到 {assetPrefix}.zip，请稍后重试或手动将插件解压到 plugins\\{targetSubDir} 目录。";
-                    await dialogService.ShowDialogAsync(hint, "下载失败", "确定");
+                    await dialogService.ShowDialogAsync(
+                        $"未在发布源中找到 {assetPrefix}，请稍后重试或手动将插件解压到 plugins\\{targetSubDir} 目录。",
+                        "下载失败",
+                        "确定");
                     return false;
                 }
+
+                var isSevenZip = downloadUrl.EndsWith(".7z", StringComparison.OrdinalIgnoreCase);
+                if (isSevenZip)
+                    tempZip = Path.ChangeExtension(tempZip, ".7z");
 
                 PluginInstallButtonText = "下载中 0%";
                 using (var resp = await client.GetAsync(downloadUrl, HttpCompletionOption.ResponseHeadersRead))
@@ -384,7 +389,14 @@ namespace Lively.UI.Shared.ViewModels
                 }
 
                 PluginInstallButtonText = "正在解压安装...";
-                await Task.Run(() => ExtractPluginZip(tempZip, Path.Combine(desktopCore.BaseDirectory, "plugins"), targetSubDir));
+                var pluginsRoot = Path.Combine(desktopCore.BaseDirectory, "plugins");
+                await Task.Run(() =>
+                {
+                    if (isSevenZip)
+                        ExtractSevenZip(tempZip, Path.Combine(pluginsRoot, targetSubDir));
+                    else
+                        ExtractPluginZip(tempZip, pluginsRoot, targetSubDir);
+                });
                 return true;
             }
             catch (Exception ex)
@@ -403,7 +415,7 @@ namespace Lively.UI.Shared.ViewModels
             }
         }
 
-        private static async Task<string> FindPluginAssetUrlAsync(HttpClient client, string assetPrefix)
+        private static async Task<string> FindPluginAssetUrlAsync(HttpClient client, string assetPrefix, string targetSubDir)
         {
             string[] releaseApis =
             [
@@ -450,7 +462,72 @@ namespace Lively.UI.Shared.ViewModels
                 }
             }
 
+            if (targetSubDir == "mpv")
+            {
+                string[] mpvApis =
+                [
+                    "https://api.github.com/repos/zhongfly/mpv-winbuild/releases?per_page=3",
+                    "https://api.github.com/repos/shinchiro/mpv-winbuild-cmake/releases?per_page=3"
+                ];
+                foreach (var api in mpvApis)
+                {
+                    try
+                    {
+                        using var resp = await client.GetAsync(api);
+                        if (!resp.IsSuccessStatusCode)
+                            continue;
+
+                        await using var stream = await resp.Content.ReadAsStreamAsync();
+                        using var doc = await JsonDocument.ParseAsync(stream);
+                        if (doc.RootElement.ValueKind != JsonValueKind.Array)
+                            continue;
+
+                        foreach (var release in doc.RootElement.EnumerateArray())
+                        {
+                            if (!release.TryGetProperty("assets", out var assets) || assets.ValueKind != JsonValueKind.Array)
+                                continue;
+
+                            foreach (var asset in assets.EnumerateArray())
+                            {
+                                if (!asset.TryGetProperty("name", out var nameProp) || !asset.TryGetProperty("browser_download_url", out var urlProp))
+                                    continue;
+
+                                var name = nameProp.GetString() ?? string.Empty;
+                                if (name.StartsWith("mpv-x86_64-2", StringComparison.OrdinalIgnoreCase) &&
+                                    name.EndsWith(".7z", StringComparison.OrdinalIgnoreCase) &&
+                                    !name.Contains("dev", StringComparison.OrdinalIgnoreCase))
+                                {
+                                    return urlProp.GetString();
+                                }
+                            }
+                        }
+                    }
+                    catch
+                    {
+                        // Try next mpv source.
+                    }
+                }
+            }
+
             return null;
+        }
+
+        private static void ExtractSevenZip(string archivePath, string targetDir)
+        {
+            Directory.CreateDirectory(targetDir);
+            var psi = new ProcessStartInfo
+            {
+                FileName = "tar.exe",
+                Arguments = $"-xf \"{archivePath}\" -C \"{targetDir}\"",
+                UseShellExecute = false,
+                CreateNoWindow = true,
+                RedirectStandardError = true
+            };
+            using var proc = Process.Start(psi) ?? throw new InvalidOperationException("Failed to start tar.exe");
+            var err = proc.StandardError.ReadToEnd();
+            proc.WaitForExit();
+            if (proc.ExitCode != 0)
+                throw new InvalidOperationException($"解压失败 (tar exit {proc.ExitCode}): {err}");
         }
 
         private static void ExtractPluginZip(string zipPath, string pluginsRoot, string targetSubDir)
