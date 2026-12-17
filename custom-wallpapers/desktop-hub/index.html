@@ -49,6 +49,26 @@
     box-shadow: 0 18px 42px rgba(0, 0, 0, 0.6);
     z-index: 200;
   }
+  .card.pinned { cursor: default; }
+  .pin-btn {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    background: transparent;
+    border: none;
+    color: rgba(148, 163, 184, 0.45);
+    font-size: 11px;
+    cursor: pointer;
+    padding: 2px 4px;
+    border-radius: 4px;
+    line-height: 1;
+    transition: color 0.15s ease, background 0.15s ease;
+  }
+  .pin-btn:hover { color: #e2e8f0; background: rgba(255, 255, 255, 0.1); }
+  .card.pinned .pin-btn {
+    color: var(--accent);
+    background: rgba(124, 196, 250, 0.14);
+  }
   /* Avoid expensive per-frame backdrop-filter recomposition on dynamic cards */
   #card-hardware, #card-music {
     backdrop-filter: none;
@@ -438,6 +458,7 @@
 <div class="widget-stack">
   <!-- 1. Clock & Weather -->
   <div class="card" id="card-clock">
+    <button class="pin-btn" type="button" data-pin="card-clock" title="固定 / 解锁此卡片位置">📌</button>
     <div class="clock-row">
       <div class="clock-box">
         <div class="clock-label" id="left-label">北京时间</div>
@@ -457,7 +478,8 @@
 
   <!-- 2. System Hardware Monitor -->
   <div class="card" id="card-hardware">
-    <div class="card-title">
+    <button class="pin-btn" type="button" data-pin="card-hardware" title="固定 / 解锁此卡片位置">📌</button>
+    <div class="card-title" style="padding-right: 22px;">
       <span>SYSTEM MONITOR</span>
       <span id="hw-status">等待系统数据</span>
     </div>
@@ -483,7 +505,8 @@
 
   <!-- 3. Now Playing + Audio Visualizer -->
   <div class="card" id="card-music">
-    <div class="music-row">
+    <button class="pin-btn" type="button" data-pin="card-music" title="固定 / 解锁此卡片位置">📌</button>
+    <div class="music-row" style="padding-right: 20px;">
       <div class="album-art">
         <span id="album-placeholder">♪</span>
         <img id="album-img" alt="" />
@@ -508,7 +531,8 @@
 
   <!-- 4. Todo / Quick Notes -->
   <div class="card" id="card-todo">
-    <div class="card-title">
+    <button class="pin-btn" type="button" data-pin="card-todo" title="固定 / 解锁此卡片位置">📌</button>
+    <div class="card-title" style="padding-right: 22px;">
       <span>NOTES / 待办</span>
       <div style="display:flex;gap:8px;align-items:center;">
         <span id="todo-count">0 待办</span>
@@ -560,6 +584,7 @@
         <button class="mod-btn on" type="button" id="mod-music">音乐</button>
         <button class="mod-btn on" type="button" id="mod-todo">便签</button>
       </div>
+      <button class="btn" type="button" id="lock-all-btn" title="固定或解锁全部卡片">🔒</button>
       <button class="btn" type="button" id="reset-pos-btn" title="恢复右上角默认排列">重置</button>
     </div>
   </div>
@@ -991,7 +1016,30 @@
 
   // --- Free-Drag Card Positioning ---
   const POS_STORAGE_KEY = 'lively_card_pos_v1';
+  const PIN_STORAGE_KEY = 'lively_card_pinned_v1';
   const cardIds = ['card-clock', 'card-hardware', 'card-music', 'card-todo'];
+
+  function loadCardPins() {
+    try { return JSON.parse(localStorage.getItem(PIN_STORAGE_KEY) || '{}'); } catch { return {}; }
+  }
+
+  function saveCardPins(pinMap) {
+    try { localStorage.setItem(PIN_STORAGE_KEY, JSON.stringify(pinMap)); } catch { }
+  }
+
+  function applyCardPins() {
+    const pins = loadCardPins();
+    let allPinned = true;
+    for (const id of cardIds) {
+      const el = document.getElementById(id);
+      if (!el) continue;
+      const isPinned = !!pins[id];
+      el.classList.toggle('pinned', isPinned);
+      if (!isPinned) allPinned = false;
+    }
+    const lockAllBtn = document.getElementById('lock-all-btn');
+    if (lockAllBtn) lockAllBtn.textContent = allPinned ? '🔓' : '🔒';
+  }
 
   function loadCardPositions() {
     try { return JSON.parse(localStorage.getItem(POS_STORAGE_KEY) || '{}'); } catch { return {}; }
@@ -1049,6 +1097,7 @@
       let startX = 0, startY = 0, origL = 0, origT = 0;
 
       el.addEventListener('mousedown', (e) => {
+        if (el.classList.contains('pinned')) return;
         if (e.button !== 0 || e.target.closest('button, input, a, .cselect')) return;
         dragging = true;
         startX = e.clientX;
@@ -1080,11 +1129,34 @@
     }
   }
 
+  document.querySelectorAll('.pin-btn').forEach(btn => {
+    btn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const id = btn.dataset.pin;
+      const pins = loadCardPins();
+      pins[id] = !pins[id];
+      saveCardPins(pins);
+      applyCardPins();
+    });
+  });
+
+  document.getElementById('lock-all-btn').addEventListener('click', () => {
+    const pins = loadCardPins();
+    const allPinned = cardIds.every(id => !!pins[id]);
+    const nextState = !allPinned;
+    for (const id of cardIds) pins[id] = nextState;
+    saveCardPins(pins);
+    applyCardPins();
+  });
+
   document.getElementById('reset-pos-btn').addEventListener('click', () => {
     localStorage.removeItem(POS_STORAGE_KEY);
+    localStorage.removeItem(PIN_STORAGE_KEY);
+    applyCardPins();
     applyDefaultCardPositions();
   });
 
+  applyCardPins();
   initCardDrag();
 
   // --- Clock, Weather & Wallpaper Controls ---
