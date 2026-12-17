@@ -315,6 +315,23 @@
   .city-custom-row { display: none; align-items: center; gap: 6px; padding-left: 62px; }
   .city-custom-row.visible { display: flex; }
   .city-input { flex: 1; min-width: 0; }
+  .module-toggles { display: flex; gap: 6px; flex: 1; }
+  .mod-btn {
+    flex: 1;
+    background: #1e2430;
+    color: #94a3b8;
+    border: 1px solid #3a4559;
+    padding: 5px 6px;
+    border-radius: 6px;
+    font-size: 11px;
+    cursor: pointer;
+    text-align: center;
+  }
+  .mod-btn.on {
+    color: var(--accent);
+    border-color: rgba(124, 196, 250, 0.55);
+    background: rgba(124, 196, 250, 0.12);
+  }
   .toggle-btn {
     background: rgba(20, 24, 32, 0.65);
     color: rgba(255, 255, 255, 0.85);
@@ -429,6 +446,15 @@
       <label>背景壁纸</label>
       <div class="cselect" id="bg-mode-cs"></div>
       <button class="btn" id="next-bg">换一张</button>
+    </div>
+
+    <div class="ctrl-row">
+      <label>显示模块</label>
+      <div class="module-toggles">
+        <button class="mod-btn on" type="button" id="mod-clock">时钟天气</button>
+        <button class="mod-btn on" type="button" id="mod-hardware">硬件监控</button>
+        <button class="mod-btn on" type="button" id="mod-music">音乐频谱</button>
+      </div>
     </div>
   </div>
   <button class="toggle-btn" id="toggle-btn">⚙ 扩展设置</button>
@@ -750,10 +776,30 @@
     rafId = requestAnimationFrame(drawAudioBars);
   }
 
+  function setModuleVisible(cardId, btnId, storageKey, visible) {
+    document.getElementById(cardId).classList.toggle('hidden', !visible);
+    document.getElementById(btnId).classList.toggle('on', visible);
+    localStorage.setItem(storageKey, String(visible));
+  }
+
+  function initModuleToggle(cardId, btnId, storageKey) {
+    const saved = localStorage.getItem(storageKey);
+    const visible = saved === null ? true : saved === 'true';
+    setModuleVisible(cardId, btnId, storageKey, visible);
+    document.getElementById(btnId).addEventListener('click', () => {
+      const next = document.getElementById(cardId).classList.contains('hidden');
+      setModuleVisible(cardId, btnId, storageKey, next);
+    });
+  }
+
+  initModuleToggle('card-clock', 'mod-clock', 'lively_show_clock');
+  initModuleToggle('card-hardware', 'mod-hardware', 'lively_show_hardware');
+  initModuleToggle('card-music', 'mod-music', 'lively_show_music');
+
   function livelyPropertyListener(name, val) {
-    if (name === 'showClock') document.getElementById('card-clock').classList.toggle('hidden', !val);
-    if (name === 'showHardware') document.getElementById('card-hardware').classList.toggle('hidden', !val);
-    if (name === 'showMusic') document.getElementById('card-music').classList.toggle('hidden', !val);
+    if (name === 'showClock') setModuleVisible('card-clock', 'mod-clock', 'lively_show_clock', !!val);
+    if (name === 'showHardware') setModuleVisible('card-hardware', 'mod-hardware', 'lively_show_hardware', !!val);
+    if (name === 'showMusic') setModuleVisible('card-music', 'mod-music', 'lively_show_music', !!val);
     if (name === 'accentColor' && val) document.documentElement.style.setProperty('--accent', val);
   }
 
