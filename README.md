@@ -1,135 +1,52 @@
+# MotiWall
 
-> **MotiWall — Windows Live Wallpaper & Desktop Extension Engine**
+**MotiWall** is a lightweight, extensible Windows live wallpaper and desktop enhancement engine built on .NET 9 and WinUI 3.
+
+> **Open Source Attribution**
 >
-> This repository is a customized fork based on the official **[Lively Wallpaper](https://github.com/rocksdanister/lively)** by [rocksdanister](https://github.com/rocksdanister) ([livelywallpaper.net](https://livelywallpaper.net)), licensed under **GPL-3.0** (original `LICENSE` and copyright notices are preserved).
->
-> ### Custom Enhancements
-> - **Gallery Redesign (No Login Required)**: Integrated free public **Wallhaven** (`sorting=toplist`, keyword search) and **Bing** daily/historical wallpaper sources with one-click download & library import.
-> - **Background Wallpaper Cache Service**: Automatically caches Bing (last 8 days) and Wallhaven popular categories (`All` / `General` / `Anime` / `People`) locally every 4 hours for instant switching.
-> - **Custom Dual-Timezone Clock & Weather Wallpapers** (`custom-wallpapers/`): Compact desktop & screensaver clocks with Open-Meteo real-time weather, preset/custom city selection (e.g., Kunshan), and local cached Bing/Wallhaven backgrounds.
-> - **Streamlined UI**: Removed upstream GitHub update checks and the `Updates` navigation tab; fixed Debug player CLI argument handling and added `scripts/build-portable.ps1` for one-click portable builds.
+> MotiWall is a customized fork based on **[Lively Wallpaper](https://github.com/rocksdanister/lively)** by [rocksdanister](https://github.com/rocksdanister) ([livelywallpaper.net](https://livelywallpaper.net)), licensed under the **GNU General Public License v3.0 (GPL-3.0)**. Original [LICENSE](LICENSE) and copyright notices are preserved.
 
 ---
 
-<p align="center">
-  <img alt="Files Logo" src="resources/figma_promo_16x9.jpg" width="450" />
-  <h2 align="center">Lively Wallpaper</h2>
-  > **MotiWall — Windows Live Wallpaper & Desktop Extension Engine**
->
-> This repository is a customized fork based on the official **[Lively Wallpaper](https://github.com/rocksdanister/lively)** by [rocksdanister](https://github.com/rocksdanister) ([livelywallpaper.net](https://livelywallpaper.net)), licensed under **GPL-3.0** (original `LICENSE` and copyright notices are preserved).
->
-> ### Custom Enhancements
-> - **Gallery Redesign (No Login Required)**: Integrated free public **Wallhaven** (`sorting=toplist`, keyword search) and **Bing** daily/historical wallpaper sources with one-click download & library import.
-> - **Background Wallpaper Cache Service**: Automatically caches Bing (last 8 days) and Wallhaven popular categories (`All` / `General` / `Anime` / `People`) locally every 4 hours for instant switching.
-> - **Custom Dual-Timezone Clock & Weather Wallpapers** (`custom-wallpapers/`): Compact desktop & screensaver clocks with Open-Meteo real-time weather, preset/custom city selection (e.g., Kunshan), and local cached Bing/Wallhaven backgrounds.
-> - **Streamlined UI**: Removed upstream GitHub update checks and the `Updates` navigation tab; fixed Debug player CLI argument handling and added `scripts/build-portable.ps1` for one-click portable builds.
+## Key Features
+
+- **Flexible Live Wallpapers**: Supports interactive HTML5/WebGL webpages (WebView2 / CefSharp), videos/GIFs (WMF / VLC / libVlc / MPV), and desktop screensavers.
+- **Built-in Gallery (No Login Required)**:
+  - Browse and search **Wallhaven** popular wallpapers (`sorting=toplist`, keyword search) and **Bing** featured daily wallpapers.
+  - One-click download and automatic import into your local wallpaper library.
+- **Background Wallpaper Cache Service**:
+  - Automatically syncs Bing daily wallpapers (last 8 days, 1920x1080) and Wallhaven popular categories (`All`, `General`, `Anime`, `People`) every 4 hours into `custom-wallpapers/cache/`.
+- **Custom Dual-Timezone Clock & Weather Wallpapers** (`custom-wallpapers/`):
+  - `desktop-clock.html` & `dual-clock.html`: Compact dual-timezone desktop & screensaver clocks with Open-Meteo real-time weather, preset/custom city selection (e.g., Kunshan, Suzhou, Shanghai, Los Angeles), and instant local cached Bing/Wallhaven switching.
+- **One-Click Plugin Installer**:
+  - Automatically downloads and extracts optional video/GIF backends (`mpv`, `libVlc`) directly inside **Settings → Wallpaper**.
 
 ---
 
-<p align="center">
-    <a href="https://livelywallpaper.net"><img alt="Website: livelywallpaper.net" src="https://img.shields.io/badge/Website-livelywallpaper.net-2ea44f?style=for-the-badge&logo=googlechrome&logoColor=white" height="40"></a>
-  </p>
-</p>
+## Build & Run
 
-[![GitHub release](https://img.shields.io/github/release/rocksdanister/lively/all.svg)](https://github.com/rocksdanister/lively/releases)
-[![Github all releases](https://img.shields.io/github/downloads/rocksdanister/lively/total.svg)](https://github.com/rocksdanister/lively/releases)
-[![GitHub stars](https://img.shields.io/github/stars/rocksdanister/lively.svg)](https://github.com/rocksdanister/lively/stargazers)
-[![Documentation](https://img.shields.io/badge/Docs-WIP-red.svg)](https://github.com/rocksdanister/lively/wiki)
-[![Issues](https://img.shields.io/github/issues/rocksdanister/lively.svg)](https://github.com/rocksdanister/lively/issues)
+### Prerequisites
+- Windows 10/11 (x64)
+- Visual Studio 2022/2026 with **.NET desktop development** & **WinUI application development** workloads
+- **.NET 9.0 SDK** & **.NET Framework 4.7.2 Developer Pack**
 
-## Contents
-- [About](#about)
-- [Features](#features)
-- [Download](#download)
-- [Support](#support)
-- [License](#license)
+### One-Click Portable Build
+Run the build script from the repository root:
 
-## About
-<img src="/resources/main_preview.gif" width="600" height="338"/>
+```powershell
+powershell -ExecutionPolicy Bypass -File "scripts\build-portable.ps1" -Launch
+```
 
-Animated desktop wallpapers, bring your desktop to life!
+For an optimized Release build:
 
-**Official website: [livelywallpaper.net](https://livelywallpaper.net)**
+```powershell
+powershell -ExecutionPolicy Bypass -File "scripts\build-portable.ps1" -Configuration Release -Launch
+```
 
-#### Join Discussions:
-* <a href="https://www.reddit.com/r/LivelyWallpaper/">Reddit</a>
-* <a href="https://github.com/rocksdanister/lively/discussions/">Github</a>
+Output executable: `dist\MotiWall\MotiWall.exe`
 
-## Features
-*Wait a sec, preview gif clips take some time to load.*
-#### Types Of Wallpapers
-| Wallpaper | Example |  Interactive | Resolution | Performance |
-|--|--|--|--|--|
-| Video/GIF | <img src="/resources/wallpaper_video.gif" width="256" height="144"/><br><a href="https://www.pexels.com/video/blue-texture-abstract-leaves-7710243/">Video</a> by Rostislav Uzunov | No| Fixed | Fixed |
-| Webpage | <img src="/resources/wallpaper_html.gif" width="256" height="144"/><br><a href="http://louie.co.nz/25th_hour/"> 25th Hour</a> by Loius Coyle  | Yes| Variable | Variable |
-| Application/Games | <img src="/resources/wallpaper_emulator.gif" width="256" height="144"/><br>Run Unity or Godot games as wallpaper | Yes | Variable | Variable |
-#### Screensavers
-<img src="/resources/screen_saver.gif" width="600" height="338"/>
-
-* Lively supports Windows screensaver.
-* Any wallpaper can be used as screensaver.
-* Multiple monitor supported.
-* [Learn more..](https://github.com/rocksdanister/lively/wiki/Screen-Saver)
-#### Automation
-<img src="/resources/rotary_demo.gif" width="600" height="338"/>
-
-* Lively can be controlled with command line arguments from terminal.
-* Integrate with other languages like Python or scripting software AutoHotKey.
-* [Learn more..](https://github.com/rocksdanister/lively/wiki/Command-Line-Controls)
-#### Lively API
-<img src="/resources/music_api.gif" width="600" height="338"/>
-
-* Powerful set of API for developers to create interactive wallpapers.
-* Get hardware readings, audio graph, music information..
-* [Learn more..](https://github.com/rocksdanister/lively/wiki/API)
-#### Machine Learning
-<img src="/resources/wallpaper_depth.gif" width="600" height="338"/>
-
-* Leverage Machine Learning inference to create dynamic wallpapers.
-* [Learn more..](https://github.com/rocksdanister/lively/wiki/Machine-Learning)
-#### More Features
-- Minimal webpage renderer powered by chromium.
-- Hardware accelerated video playback using mpv/vlc player with customizable video filters.
-- Easy to use; Just drag'n'drop media or webpages into lively to set as wallpaper.
-- Latest Windows 11 design using WinUI 3 + WindowsAppSDK framework.
-- Efficient, Lively is native application designed for Windows.
-- Fully opensource & free; no blackmagic, no features behind paywall.
-- Shadertoy.com urls are supported as wallpaper.
-#### Performance
- * Wallpaper playback pauses when fullscreen application/games run on the machine (~0% cpu, gpu usage). 
- * Set wallpaper playback rules based on running foreground application.
- * Can be set to pause wallpaper when running on battery power (laptops.)
- * Wallpaper automatically pauses when running remote desktop session.
-
-**_Lively is not officially affiliated with Unity technologies, godot, shadertoy;_**
-## Download
-##### Website: [livelywallpaper.net](https://livelywallpaper.net)
-
-##### Microsoft Store (Windows 10 1809 or above)
-
-[<img src="https://get.microsoft.com/images/en-us%20dark.svg" alt="Get it from Microsoft" width="142px" height="52px">](https://apps.microsoft.com/store/detail/9NTM2QC6QWS7)
-
-##### [Installer (Windows 10 1903 or above)](https://github.com/rocksdanister/lively/releases/latest)
-
-[Which version do I download?](https://github.com/rocksdanister/lively/wiki/Differences-Between-Distributions)
-
-## Support
-Are you a Lively fan and want to help out? here are some options..
-
-#### Programmer
-Code contributions are welcome, [learn more..](https://github.com/rocksdanister/lively/wiki/Contributing-Guidelines)
-
-#### Designer
-Help improve UI/UX of Lively, [learn more..](https://github.com/rocksdanister/lively/wiki/Contributing-Guidelines)
-
-#### Localization
-Help translate Lively to more languages, [learn more..](https://github.com/rocksdanister/lively-translations)
-
-#### Suggestions & Bug report
-Suggest new features or file bug reports to improve Lively, [learn more..](https://github.com/rocksdanister/lively/issues)
-
-#### Spread the word
-Star this repository, leave a Microsoft store review or tell your friend.. any help is welcome :)
+---
 
 ## License
-Lively is licensed under [GPL-v3.](https://github.com/rocksdanister/lively/blob/core-separation/LICENSE)
+
+This project is licensed under the **GPL-3.0 License** — see [LICENSE](LICENSE) for details.
