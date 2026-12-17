@@ -159,10 +159,35 @@
     text-overflow: ellipsis;
   }
   #audio-canvas {
-    margin-top: 10px;
+    margin-top: 8px;
     width: 100%;
-    height: 32px;
+    height: 34px;
     display: block;
+  }
+  .lyrics-box {
+    margin-top: 8px;
+    padding-top: 6px;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+    font-size: 11px;
+    line-height: 1.45;
+    color: #cbd5e1;
+    min-height: 32px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+  .lyrics-line {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .lyrics-line.active {
+    color: var(--accent);
+    font-weight: 500;
+  }
+  .lyrics-line.next {
+    color: #94a3b8;
+    font-size: 10.5px;
   }
 
   /* Bottom Toolbar */
@@ -323,7 +348,11 @@
         <div class="track-artist" id="track-artist">播放音频时自动显示频谱与曲目</div>
       </div>
     </div>
-    <canvas id="audio-canvas" width="320" height="32"></canvas>
+    <div class="lyrics-box" id="lyrics-box">
+      <div class="lyrics-line next" id="lyric-curr">♪ 等待音乐播放...</div>
+      <div class="lyrics-line next" id="lyric-next"></div>
+    </div>
+    <canvas id="audio-canvas" width="320" height="34"></canvas>
   </div>
 </div>
 
@@ -392,6 +421,107 @@
     return `${(bytesPerSec / 1024).toFixed(0)} KB/s`;
   }
 
+  let currentTrackKey = '';
+  let parsedLyrics = [];
+  let lyricStartTime = 0;
+  const lyricsCache = new Map();
+
+  function parseLrc(lrcText) {
+    if (!lrcText) return [];
+    const lines = [];
+    const re = /\[(\d{2}):(\d{2}(?:\.\d{1,3})?)\](.*)/;
+    for (const raw of lrcText.split(/\r?\n/)) {
+      const m = raw.match(re);
+      if (m) {
+        const sec = parseInt(m[1], 10) * 60 + parseFloat(m[2]);
+        const text = m[3].trim();
+        if (text) lines.push({ sec, text });
+      }
+    }
+    return lines;
+  }
+
+  async function loadLyricsForTrack(title, artist) {
+    const key = `${title}|${artist}`;
+    if (key === currentTrackKey) return;
+    currentTrackKey = key;
+    lyricStartTime = Date.now();
+    parsedLyrics = [];
+
+    const currEl = document.getElementById('lyric-curr');
+    const nextEl = document.getElementById('lyric-next');
+    currEl.className = 'lyrics-line next';
+    currEl.textContent = '正在匹配歌词...';
+    nextEl.textContent = '';
+
+    if (lyricsCache.has(key)) {
+      parsedLyrics = lyricsCache.get(key);
+      renderLyricsTick();
+      return;
+    }
+
+    try {
+      let data = null;
+      const cleanTitle = title.replace(/\(.*?\)|（.*?）/g, '').trim();
+      const getUrl = `https://lrclib.net/api/get?track_name=${encodeURIComponent(cleanTitle)}&artist_name=${encodeURIComponent(artist || '')}`;
+      const r1 = await fetch(getUrl);
+      if (r1.ok) data = await r1.json();
+
+      if (!data || (!data.syncedLyrics && !data.plainLyrics)) {
+        const searchUrl = `https://lrclib.net/api/search?q=${encodeURIComponent(cleanTitle + ' ' + (artist || ''))}`;
+        const r2 = await fetch(searchUrl);
+        if (r2.ok) {
+          const arr = await r2.json();
+          if (Array.isArray(arr) && arr.length > 0) data = arr[0];
+        }
+      }
+
+      let result = [];
+      if (data?.syncedLyrics) {
+        result = parseLrc(data.syncedLyrics);
+      } else if (data?.plainLyrics) {
+        result = data.plainLyrics.split(/\r?\n/).map(s => s.trim()).filter(Boolean).map((text, idx) => ({ sec: idx * 4, text }));
+      }
+      lyricsCache.set(key, result);
+      if (currentTrackKey === key) {
+        parsedLyrics = result;
+        renderLyricsTick();
+      }
+    } catch {
+      if (currentTrackKey === key) {
+        currEl.textContent = '暂无歌词数据';
+        nextEl.textContent = '';
+      }
+    }
+  }
+
+  function renderLyricsTick() {
+    const currEl = document.getElementById('lyric-curr');
+    const nextEl = document.getElementById('lyric-next');
+    if (!currentTrackKey) {
+      currEl.className = 'lyrics-line next';
+      currEl.textContent = '♪ 等待音乐播放...';
+      nextEl.textContent = '';
+      return;
+    }
+    if (!parsedLyrics.length) {
+      currEl.className = 'lyrics-line next';
+      currEl.textContent = '未收录歌词（纯音乐或系统接口未提供）';
+      nextEl.textContent = '';
+      return;
+    }
+    const elapsed = (Date.now() - lyricStartTime) / 1000;
+    let idx = 0;
+    for (let i = 0; i < parsedLyrics.length; i++) {
+      if (parsedLyrics[i].sec <= elapsed) idx = i;
+      else break;
+    }
+    currEl.className = 'lyrics-line active';
+    currEl.textContent = parsedLyrics[idx]?.text || '';
+    nextEl.textContent = parsedLyrics[idx + 1]?.text || '';
+  }
+  setInterval(renderLyricsTick, 500);
+
   function livelyCurrentTrack(data) {
     try {
       const track = typeof data === 'string' ? JSON.parse(data) : data;
@@ -401,10 +531,13 @@
       const placeholderEl = document.getElementById('album-placeholder');
 
       if (!track || !track.Title) {
+        currentTrackKey = '';
+        parsedLyrics = [];
         titleEl.textContent = '暂无播放音乐';
         artistEl.textContent = '播放音频时自动显示频谱与曲目';
         imgEl.style.display = 'none';
         placeholderEl.style.display = 'block';
+        renderLyricsTick();
         return;
       }
 
@@ -418,21 +551,33 @@
         imgEl.style.display = 'none';
         placeholderEl.style.display = 'block';
       }
+      loadLyricsForTrack(track.Title, track.Artist || '');
     } catch { }
   }
 
-  // Audio Spectrum Canvas
+  // Audio Spectrum Canvas with adaptive auto-gain
   const canvas = document.getElementById('audio-canvas');
   const ctx = canvas.getContext('2d');
   let targetBars = new Array(32).fill(0.06);
   let smoothBars = new Array(32).fill(0.06);
+  let runningPeak = 0.05;
 
   function livelyAudioListener(audioArray) {
     if (!Array.isArray(audioArray) || audioArray.length === 0) return;
+    let frameMax = 0;
+    for (let i = 0; i < audioArray.length; i++) {
+      if (audioArray[i] > frameMax) frameMax = audioArray[i];
+    }
+    if (frameMax > 0.0005) {
+      runningPeak = Math.max(frameMax, runningPeak * 0.985, 0.02);
+    }
     const step = Math.max(1, Math.floor(audioArray.length / 32));
     for (let i = 0; i < 32; i++) {
-      const val = audioArray[i * step] || 0;
-      targetBars[i] = Math.max(0.06, Math.min(1, val * 1.4));
+      let sum = 0;
+      for (let j = 0; j < step; j++) sum += (audioArray[i * step + j] || 0);
+      const avg = sum / step;
+      const norm = Math.min(1, avg / runningPeak);
+      targetBars[i] = Math.max(0.06, Math.pow(norm, 0.65));
     }
   }
 
