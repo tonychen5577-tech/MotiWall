@@ -134,11 +134,10 @@
                         Severity="Error"
                         Visibility="{Binding IsSelectedVideoPlayerAvailable, Converter={StaticResource VisibilityConverter}, Mode=OneWay, ConverterParameter=Reverse}">
                         <InfoBar.ActionButton>
-                            <HyperlinkButton NavigateUri="https://github.com/rocksdanister/lively/wiki/Video-Guide" ToolTipService.ToolTip="https://github.com/rocksdanister/lively/wiki/Video-Guide">
-                                <HyperlinkButton.Content>
-                                    <TextBlock x:Uid="TextLearnMore" TextWrapping="Wrap" />
-                                </HyperlinkButton.Content>
-                            </HyperlinkButton>
+                            <Button
+                                Command="{Binding InstallVideoPluginCommand}"
+                                Content="{Binding PluginInstallButtonText, Mode=OneWay}"
+                                IsEnabled="{Binding IsPluginIdle, Mode=OneWay}" />
                         </InfoBar.ActionButton>
                         <animations:Implicit.ShowAnimations>
                             <animations:TranslationAnimation
@@ -255,11 +254,10 @@
                         Severity="Error"
                         Visibility="{Binding IsSelectedGifPlayerAvailable, Converter={StaticResource VisibilityConverter}, Mode=OneWay, ConverterParameter=Reverse}">
                         <InfoBar.ActionButton>
-                            <HyperlinkButton NavigateUri="https://github.com/rocksdanister/lively/wiki/GIF-Guide" ToolTipService.ToolTip="https://github.com/rocksdanister/lively/wiki/GIF-Guide">
-                                <HyperlinkButton.Content>
-                                    <TextBlock x:Uid="TextLearnMore" TextWrapping="Wrap" />
-                                </HyperlinkButton.Content>
-                            </HyperlinkButton>
+                            <Button
+                                Command="{Binding InstallGifPluginCommand}"
+                                Content="{Binding PluginInstallButtonText, Mode=OneWay}"
+                                IsEnabled="{Binding IsPluginIdle, Mode=OneWay}" />
                         </InfoBar.ActionButton>
                         <animations:Implicit.ShowAnimations>
                             <animations:TranslationAnimation

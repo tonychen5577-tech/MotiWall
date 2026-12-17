@@ -14,7 +14,10 @@ using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.IO;
+using System.IO.Compression;
 using System.Linq;
+using System.Net.Http;
+using System.Text.Json;
 using System.Threading.Tasks;
 
 namespace Lively.UI.Shared.ViewModels
@@ -30,6 +33,7 @@ namespace Lively.UI.Shared.ViewModels
         private readonly IAudioDeviceFactory audioDeviceFactory;
         private readonly IApplicationsRulesFactory appRuleFactory;
         private readonly ICommandsClient commandsClient;
+        private readonly IHttpClientFactory httpClientFactory;
 
         public SettingsWallpaperViewModel(IUserSettingsClient userSettings,
             IDesktopCoreClient desktopCore,
@@ -37,6 +41,7 @@ namespace Lively.UI.Shared.ViewModels
             IDispatcherService dispatcher,
             ICommandsClient commandsClient,
             IDownloadService downloader,
+            IHttpClientFactory httpClientFactory,
             IResourceService i18n,
             IAudioDeviceFactory audioDeviceFactory,
             IApplicationsRulesFactory appRuleFactory)
@@ -47,6 +52,7 @@ namespace Lively.UI.Shared.ViewModels
             this.dialogService = dialogService;
             this.appRuleFactory = appRuleFactory;
             this.commandsClient = commandsClient;
+            this.httpClientFactory = httpClientFactory;
             this.audioDeviceFactory = audioDeviceFactory;
             this.dispatcher = dispatcher;
             this.downloader = downloader;
@@ -256,6 +262,216 @@ namespace Lively.UI.Shared.ViewModels
 
         [ObservableProperty]
         private bool isWebView2Installing;
+
+        [ObservableProperty]
+        [NotifyPropertyChangedFor(nameof(IsPluginIdle))]
+        private bool isPluginInstalling;
+
+        public bool IsPluginIdle => !IsPluginInstalling;
+
+        [ObservableProperty]
+        private string pluginInstallButtonText = "一键下载安装";
+
+        [RelayCommand]
+        private async Task InstallVideoPlugin()
+        {
+            var selected = (LivelyMediaPlayer)SelectedVideoPlayerIndex;
+            var (assetPrefix, folderName) = selected switch
+            {
+                LivelyMediaPlayer.mpv => ("lively_player_mpv", "mpv"),
+                LivelyMediaPlayer.libvlcExt => ("lively_player_libvlc", "libvlc"),
+                _ => (null, null)
+            };
+
+            if (assetPrefix == null)
+            {
+                await dialogService.ShowDialogAsync("当前所选播放器暂无在线自动安装包。", "提示", "确定");
+                return;
+            }
+
+            if (await InstallPluginPackageAsync(assetPrefix, folderName))
+            {
+                IsSelectedVideoPlayerAvailable = IsVideoPlayerAvailable(selected);
+                if (IsSelectedVideoPlayerAvailable && userSettings.Settings.VideoPlayer != selected)
+                {
+                    userSettings.Settings.VideoPlayer = selected;
+                    UpdateSettingsConfigFile();
+                    _ = WallpaperRestart([WallpaperType.video]);
+                }
+            }
+        }
+
+        [RelayCommand]
+        private async Task InstallGifPlugin()
+        {
+            var selected = (LivelyGifPlayer)SelectedGifPlayerIndex;
+            var (assetPrefix, folderName) = selected switch
+            {
+                LivelyGifPlayer.mpv => ("lively_player_mpv", "mpv"),
+                LivelyGifPlayer.libvlcExt => ("lively_player_libvlc", "libvlc"),
+                _ => (null, null)
+            };
+
+            if (assetPrefix == null)
+            {
+                await dialogService.ShowDialogAsync("当前所选播放器暂无在线自动安装包。", "提示", "确定");
+                return;
+            }
+
+            if (await InstallPluginPackageAsync(assetPrefix, folderName))
+            {
+                IsSelectedGifPlayerAvailable = IsGifPlayerAvailable(selected);
+                if (IsSelectedGifPlayerAvailable && userSettings.Settings.GifPlayer != selected)
+                {
+                    userSettings.Settings.GifPlayer = selected;
+                    UpdateSettingsConfigFile();
+                    _ = WallpaperRestart([WallpaperType.gif, WallpaperType.picture]);
+                }
+            }
+        }
+
+        private async Task<bool> InstallPluginPackageAsync(string assetPrefix, string targetSubDir)
+        {
+            if (IsPluginInstalling)
+                return false;
+
+            Directory.CreateDirectory(Constants.CommonPaths.TempDir);
+            var tempZip = Path.Combine(Constants.CommonPaths.TempDir, $"{assetPrefix}_{Guid.NewGuid():N}.zip");
+
+            try
+            {
+                IsPluginInstalling = true;
+                PluginInstallButtonText = "正在查询版本...";
+
+                var client = httpClientFactory.CreateClient();
+                client.Timeout = TimeSpan.FromMinutes(5);
+                client.DefaultRequestHeaders.UserAgent.ParseAdd("MotiWall/1.0");
+
+                var downloadUrl = await FindPluginAssetUrlAsync(client, assetPrefix);
+                if (string.IsNullOrWhiteSpace(downloadUrl))
+                {
+                    await dialogService.ShowDialogAsync(
+                        $"未在发布源中找到 {assetPrefix}.zip，请稍后重试或手动将插件解压到 plugins\\{targetSubDir} 目录。",
+                        "下载失败",
+                        "确定");
+                    return false;
+                }
+
+                PluginInstallButtonText = "下载中 0%";
+                using (var resp = await client.GetAsync(downloadUrl, HttpCompletionOption.ResponseHeadersRead))
+                {
+                    resp.EnsureSuccessStatusCode();
+                    var total = resp.Content.Headers.ContentLength ?? -1L;
+                    await using var src = await resp.Content.ReadAsStreamAsync();
+                    await using var dst = new FileStream(tempZip, FileMode.Create, FileAccess.Write, FileShare.None, 81920, useAsync: true);
+                    var buffer = new byte[81920];
+                    long readTotal = 0;
+                    int read;
+                    while ((read = await src.ReadAsync(buffer, 0, buffer.Length)) > 0)
+                    {
+                        await dst.WriteAsync(buffer, 0, read);
+                        readTotal += read;
+                        if (total > 0)
+                        {
+                            var pct = (int)(readTotal * 100 / total);
+                            PluginInstallButtonText = $"下载中 {pct}%";
+                        }
+                        else
+                        {
+                            PluginInstallButtonText = $"下载中 {readTotal / (1024 * 1024.0):0.0} MB";
+                        }
+                    }
+                }
+
+                PluginInstallButtonText = "正在解压安装...";
+                await Task.Run(() => ExtractPluginZip(tempZip, Path.Combine(desktopCore.BaseDirectory, "plugins"), targetSubDir));
+                return true;
+            }
+            catch (Exception ex)
+            {
+                await dialogService.ShowDialogAsync($"安装插件失败：{ex.Message}", "错误", "确定");
+                return false;
+            }
+            finally
+            {
+                IsPluginInstalling = false;
+                PluginInstallButtonText = "一键下载安装";
+                if (File.Exists(tempZip))
+                {
+                    try { File.Delete(tempZip); } catch { }
+                }
+            }
+        }
+
+        private static async Task<string> FindPluginAssetUrlAsync(HttpClient client, string assetPrefix)
+        {
+            string[] releaseApis =
+            [
+                "https://api.github.com/repos/tonychen5577-tech/lively/releases?per_page=10",
+                "https://api.github.com/repos/rocksdanister/lively-beta/releases?per_page=10",
+                "https://api.github.com/repos/rocksdanister/lively/releases?per_page=10"
+            ];
+
+            foreach (var api in releaseApis)
+            {
+                try
+                {
+                    using var resp = await client.GetAsync(api);
+                    if (!resp.IsSuccessStatusCode)
+                        continue;
+
+                    await using var stream = await resp.Content.ReadAsStreamAsync();
+                    using var doc = await JsonDocument.ParseAsync(stream);
+                    if (doc.RootElement.ValueKind != JsonValueKind.Array)
+                        continue;
+
+                    foreach (var release in doc.RootElement.EnumerateArray())
+                    {
+                        if (!release.TryGetProperty("assets", out var assets) || assets.ValueKind != JsonValueKind.Array)
+                            continue;
+
+                        foreach (var asset in assets.EnumerateArray())
+                        {
+                            if (!asset.TryGetProperty("name", out var nameProp) || !asset.TryGetProperty("browser_download_url", out var urlProp))
+                                continue;
+
+                            var name = nameProp.GetString() ?? string.Empty;
+                            if (name.StartsWith(assetPrefix, StringComparison.OrdinalIgnoreCase) &&
+                                name.EndsWith(".zip", StringComparison.OrdinalIgnoreCase))
+                            {
+                                return urlProp.GetString();
+                            }
+                        }
+                    }
+                }
+                catch
+                {
+                    // Try next release source.
+                }
+            }
+
+            return null;
+        }
+
+        private static void ExtractPluginZip(string zipPath, string pluginsRoot, string targetSubDir)
+        {
+            Directory.CreateDirectory(pluginsRoot);
+            using var archive = ZipFile.OpenRead(zipPath);
+            var hasSubDirPrefix = archive.Entries.Any(e =>
+                e.FullName.StartsWith(targetSubDir + "/", StringComparison.OrdinalIgnoreCase) ||
+                e.FullName.StartsWith(targetSubDir + "\\", StringComparison.OrdinalIgnoreCase) ||
+                e.FullName.StartsWith("plugins/", StringComparison.OrdinalIgnoreCase) ||
+                e.FullName.StartsWith("plugins\\", StringComparison.OrdinalIgnoreCase));
+
+            var extractRoot = hasSubDirPrefix
+                ? (archive.Entries.Any(e => e.FullName.StartsWith("plugins/", StringComparison.OrdinalIgnoreCase) || e.FullName.StartsWith("plugins\\", StringComparison.OrdinalIgnoreCase))
+                    ? Directory.GetParent(pluginsRoot)!.FullName
+                    : pluginsRoot)
+                : Path.Combine(pluginsRoot, targetSubDir);
+
+            Directory.CreateDirectory(extractRoot);
+            ZipFile.ExtractToDirectory(zipPath, extractRoot, overwriteFiles: true);
+        }
 
         [RelayCommand]
         private async Task InstallWebView2()
