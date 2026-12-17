@@ -142,6 +142,28 @@
   }
   .album-art img { width: 100%; height: 100%; object-fit: cover; display: none; }
   .music-meta { flex: 1; min-width: 0; }
+  .media-btns {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    flex-shrink: 0;
+  }
+  .media-btn {
+    width: 26px;
+    height: 26px;
+    border-radius: 6px;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    background: rgba(255, 255, 255, 0.08);
+    color: #e2e8f0;
+    font-size: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: background 0.15s ease, transform 0.1s ease;
+  }
+  .media-btn:hover { background: rgba(255, 255, 255, 0.2); color: #fff; }
+  .media-btn:active { transform: scale(0.92); }
   .track-title {
     font-size: 13px;
     font-weight: 600;
@@ -347,6 +369,11 @@
         <div class="track-title" id="track-title">暂无播放音乐</div>
         <div class="track-artist" id="track-artist">播放音频时自动显示频谱与曲目</div>
       </div>
+      <div class="media-btns">
+        <button class="media-btn" type="button" id="btn-prev" title="上一曲">⏮</button>
+        <button class="media-btn" type="button" id="btn-play" title="播放 / 暂停">⏯</button>
+        <button class="media-btn" type="button" id="btn-next" title="下一曲">⏭</button>
+      </div>
     </div>
     <div class="lyrics-box" id="lyrics-box">
       <div class="lyrics-line next" id="lyric-curr">♪ 等待音乐播放...</div>
@@ -389,6 +416,15 @@
 </div>
 
 <script>
+  function sendMediaCmd(cmd) {
+    try {
+      window.chrome?.webview?.postMessage(cmd);
+    } catch { }
+  }
+  document.getElementById('btn-prev').addEventListener('click', () => sendMediaCmd('media:prev'));
+  document.getElementById('btn-play').addEventListener('click', () => sendMediaCmd('media:playpause'));
+  document.getElementById('btn-next').addEventListener('click', () => sendMediaCmd('media:next'));
+
   // --- Lively API Callbacks ---
   function livelySystemInformation(data) {
     try {

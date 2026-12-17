@@ -19,6 +19,7 @@ using System.Drawing;
 using System.IO;
 using System.Net.Http;
 using System.Reflection;
+using System.Runtime.InteropServices;
 using System.Text;
 using System.Text.RegularExpressions;
 using System.Threading.Tasks;
@@ -206,6 +207,7 @@ namespace Lively.Player.WebView2
             webView.CoreWebView2.NewWindowRequested += CoreWebView2_NewWindowRequested;
             webView.CoreWebView2.DownloadStarting += CoreWebView2_DownloadStarting;
             webView.CoreWebView2.DocumentTitleChanged += CoreWebView2_DocumentTitleChanged;
+            webView.CoreWebView2.WebMessageReceived += CoreWebView2_WebMessageReceived;
 
             switch (startArgs.Type)
             {
@@ -265,6 +267,37 @@ namespace Lively.Player.WebView2
             SendToParent(new LivelyMessageHwnd() {
                 Hwnd = webView.Handle.ToInt32()
             });
+        }
+
+        [DllImport("user32.dll", SetLastError = true)]
+        private static extern void keybd_event(byte bVk, byte bScan, uint dwFlags, UIntPtr dwExtraInfo);
+
+        private static void SendMediaKey(byte vk)
+        {
+            const uint KEYEVENTF_KEYUP = 0x0002;
+            keybd_event(vk, 0, 0, UIntPtr.Zero);
+            keybd_event(vk, 0, KEYEVENTF_KEYUP, UIntPtr.Zero);
+        }
+
+        private void CoreWebView2_WebMessageReceived(object sender, CoreWebView2WebMessageReceivedEventArgs e)
+        {
+            try
+            {
+                var msg = e.TryGetWebMessageAsString();
+                switch (msg)
+                {
+                    case "media:prev":
+                        SendMediaKey(0xB1); // VK_MEDIA_PREV_TRACK
+                        break;
+                    case "media:playpause":
+                        SendMediaKey(0xB3); // VK_MEDIA_PLAY_PAUSE
+                        break;
+                    case "media:next":
+                        SendMediaKey(0xB0); // VK_MEDIA_NEXT_TRACK
+                        break;
+                }
+            }
+            catch { }
         }
 
         private void CoreWebView2_DocumentTitleChanged(object sender, object e)
