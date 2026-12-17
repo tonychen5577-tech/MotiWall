@@ -415,11 +415,17 @@ namespace Lively.Player.WebView2
                 if (startArgs.AudioVisualizer)
                 {
                     visualizerService = new NAudioVisualizerService();
+                    long lastAudioPushTick = 0;
                     visualizerService.AudioDataAvailable += (s, e) => {
                         try
                         {
                             if (isPaused)
                                 return;
+
+                            var nowTick = Environment.TickCount;
+                            if (unchecked(nowTick - (int)lastAudioPushTick) < 45)
+                                return;
+                            lastAudioPushTick = nowTick;
 
                             //TODO: CefSharp CanExecuteJavascriptInMainFrame equivalent in webview
                             this.Invoke((Action)(() =>
