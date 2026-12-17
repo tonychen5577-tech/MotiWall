@@ -170,6 +170,17 @@
   }
   .media-btn:hover { background: rgba(255, 255, 255, 0.2); color: #fff; }
   .media-btn:active { transform: scale(0.92); }
+  .media-btn.spec-btn {
+    width: auto;
+    padding: 0 6px;
+    font-size: 11px;
+    color: #94a3b8;
+  }
+  .media-btn.spec-btn.on {
+    color: var(--accent);
+    border-color: rgba(124, 196, 250, 0.45);
+  }
+  #audio-canvas.hidden { display: none; }
   .track-title {
     font-size: 13px;
     font-weight: 600;
@@ -377,6 +388,7 @@
         <div class="track-artist" id="track-artist">播放音频时自动显示频谱与曲目</div>
       </div>
       <div class="media-btns">
+        <button class="media-btn spec-btn" type="button" id="btn-spec" title="开关音频频谱（关闭可大幅降低GPU占用）">频谱</button>
         <button class="media-btn" type="button" id="btn-prev" title="上一曲">⏮</button>
         <button class="media-btn" type="button" id="btn-play" title="播放 / 暂停">⏯</button>
         <button class="media-btn" type="button" id="btn-next" title="下一曲">⏭</button>
@@ -649,9 +661,11 @@
     } catch { }
   }
 
-  // Audio Spectrum Canvas with adaptive auto-gain & idle sleep (0% GPU when silent)
+  // Audio Spectrum Canvas with adaptive auto-gain, 10 FPS cap & toggleable off (0% GPU)
   const canvas = document.getElementById('audio-canvas');
   const ctx = canvas.getContext('2d');
+  const btnSpec = document.getElementById('btn-spec');
+  let spectrumEnabled = localStorage.getItem('lively_show_spectrum') === 'true';
   let targetBars = new Array(32).fill(0.06);
   let smoothBars = new Array(32).fill(0.06);
   let runningPeak = 0.05;
@@ -659,8 +673,25 @@
   let rafId = null;
   let lastDrawTime = 0;
 
+  function applySpectrumState() {
+    btnSpec.classList.toggle('on', spectrumEnabled);
+    canvas.classList.toggle('hidden', !spectrumEnabled);
+    if (!spectrumEnabled && rafId) {
+      cancelAnimationFrame(rafId);
+      rafId = null;
+    } else if (spectrumEnabled) {
+      renderBarsFrame();
+    }
+  }
+  btnSpec.addEventListener('click', () => {
+    spectrumEnabled = !spectrumEnabled;
+    localStorage.setItem('lively_show_spectrum', String(spectrumEnabled));
+    applySpectrumState();
+  });
+  applySpectrumState();
+
   function livelyAudioListener(audioArray) {
-    if (!Array.isArray(audioArray) || audioArray.length === 0) return;
+    if (!spectrumEnabled || !Array.isArray(audioArray) || audioArray.length === 0) return;
     let frameMax = 0;
     for (let i = 0; i < audioArray.length; i++) {
       if (audioArray[i] > frameMax) frameMax = audioArray[i];
@@ -689,8 +720,8 @@
     const gap = 4;
     let anyMoving = false;
     for (let i = 0; i < 32; i++) {
-      smoothBars[i] += (targetBars[i] - smoothBars[i]) * 0.3;
-      targetBars[i] = Math.max(0.06, targetBars[i] * 0.88);
+      smoothBars[i] += (targetBars[i] - smoothBars[i]) * 0.35;
+      targetBars[i] = Math.max(0.06, targetBars[i] * 0.85);
       if (smoothBars[i] > 0.07) anyMoving = true;
       const h = Math.max(3, smoothBars[i] * (canvas.height - 2));
       const x = i * (barW + gap);
@@ -704,7 +735,11 @@
   }
 
   function drawAudioBars(now) {
-    if (now - lastDrawTime >= 50) {
+    if (!spectrumEnabled) {
+      rafId = null;
+      return;
+    }
+    if (now - lastDrawTime >= 100) {
       lastDrawTime = now;
       const anyMoving = renderBarsFrame();
       if (!anyMoving && Date.now() > audioActiveUntil) {
@@ -714,7 +749,6 @@
     }
     rafId = requestAnimationFrame(drawAudioBars);
   }
-  renderBarsFrame();
 
   function livelyPropertyListener(name, val) {
     if (name === 'showClock') document.getElementById('card-clock').classList.toggle('hidden', !val);
