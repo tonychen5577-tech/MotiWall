@@ -14,6 +14,11 @@
     "value": true,
     "text": "显示音乐与音频频谱"
   },
+  "showTodo": {
+    "type": "checkbox",
+    "value": true,
+    "text": "显示桌面便签 / 待办"
+  },
   "accentColor": {
     "type": "color",
     "value": "#7cc4fa",

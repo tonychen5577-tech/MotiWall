@@ -186,6 +186,89 @@
     border-color: rgba(124, 196, 250, 0.45);
   }
   #audio-canvas.hidden { display: none; }
+
+  /* Todo / Notes Card */
+  .todo-input-row {
+    display: flex;
+    gap: 6px;
+    margin-bottom: 8px;
+  }
+  .todo-input {
+    flex: 1;
+    min-width: 0;
+    background: rgba(255, 255, 255, 0.08);
+    color: #f8fafc;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    border-radius: 6px;
+    padding: 5px 8px;
+    font-size: 12px;
+    outline: none;
+  }
+  .todo-input:focus { border-color: var(--accent); }
+  .todo-list {
+    max-height: 145px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+  }
+  .todo-item {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    padding: 4px 6px;
+    border-radius: 6px;
+    background: rgba(255, 255, 255, 0.04);
+    font-size: 12px;
+  }
+  .todo-item:hover { background: rgba(255, 255, 255, 0.09); }
+  .todo-check {
+    width: 15px;
+    height: 15px;
+    border-radius: 4px;
+    border: 1px solid #64748b;
+    background: transparent;
+    color: #0f172a;
+    font-size: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+  .todo-item.done .todo-check {
+    background: var(--accent);
+    border-color: var(--accent);
+  }
+  .todo-text {
+    flex: 1;
+    min-width: 0;
+    word-break: break-word;
+    color: #e2e8f0;
+    cursor: pointer;
+  }
+  .todo-item.done .todo-text {
+    text-decoration: line-through;
+    color: #64748b;
+  }
+  .todo-del {
+    background: transparent;
+    border: none;
+    color: #64748b;
+    font-size: 13px;
+    cursor: pointer;
+    padding: 0 3px;
+    opacity: 0.7;
+  }
+  .todo-del:hover { color: #f87171; opacity: 1; }
+  .todo-clear-btn {
+    background: transparent;
+    border: none;
+    color: #94a3b8;
+    font-size: 11px;
+    cursor: pointer;
+  }
+  .todo-clear-btn:hover { color: var(--accent); }
   .track-title {
     font-size: 13px;
     font-weight: 600;
@@ -422,6 +505,22 @@
     </div>
     <canvas id="audio-canvas" width="320" height="34"></canvas>
   </div>
+
+  <!-- 4. Todo / Quick Notes -->
+  <div class="card" id="card-todo">
+    <div class="card-title">
+      <span>NOTES / 待办</span>
+      <div style="display:flex;gap:8px;align-items:center;">
+        <span id="todo-count">0 待办</span>
+        <button class="todo-clear-btn" type="button" id="todo-clear-done">清除已完成</button>
+      </div>
+    </div>
+    <div class="todo-input-row">
+      <input type="text" class="todo-input" id="todo-input" placeholder="输入待办或便签，回车添加..." />
+      <button class="btn" type="button" id="todo-add-btn">+</button>
+    </div>
+    <div class="todo-list" id="todo-list"></div>
+  </div>
 </div>
 
 <!-- Compact Settings Toolbar -->
@@ -456,9 +555,10 @@
     <div class="ctrl-row">
       <label>显示模块</label>
       <div class="module-toggles">
-        <button class="mod-btn on" type="button" id="mod-clock">时钟天气</button>
-        <button class="mod-btn on" type="button" id="mod-hardware">硬件监控</button>
-        <button class="mod-btn on" type="button" id="mod-music">音乐频谱</button>
+        <button class="mod-btn on" type="button" id="mod-clock">时钟</button>
+        <button class="mod-btn on" type="button" id="mod-hardware">硬件</button>
+        <button class="mod-btn on" type="button" id="mod-music">音乐</button>
+        <button class="mod-btn on" type="button" id="mod-todo">便签</button>
       </div>
       <button class="btn" type="button" id="reset-pos-btn" title="恢复右上角默认排列">重置</button>
     </div>
@@ -801,17 +901,97 @@
   initModuleToggle('card-clock', 'mod-clock', 'lively_show_clock');
   initModuleToggle('card-hardware', 'mod-hardware', 'lively_show_hardware');
   initModuleToggle('card-music', 'mod-music', 'lively_show_music');
+  initModuleToggle('card-todo', 'mod-todo', 'lively_show_todo');
 
   function livelyPropertyListener(name, val) {
     if (name === 'showClock') setModuleVisible('card-clock', 'mod-clock', 'lively_show_clock', !!val);
     if (name === 'showHardware') setModuleVisible('card-hardware', 'mod-hardware', 'lively_show_hardware', !!val);
     if (name === 'showMusic') setModuleVisible('card-music', 'mod-music', 'lively_show_music', !!val);
+    if (name === 'showTodo') setModuleVisible('card-todo', 'mod-todo', 'lively_show_todo', !!val);
     if (name === 'accentColor' && val) document.documentElement.style.setProperty('--accent', val);
   }
 
+  // --- Todo / Notes Logic ---
+  const TODO_STORAGE_KEY = 'lively_todo_items_v1';
+  let todoItems = [];
+  try {
+    todoItems = JSON.parse(localStorage.getItem(TODO_STORAGE_KEY) || '[]');
+    if (!Array.isArray(todoItems)) todoItems = [];
+  } catch { todoItems = []; }
+
+  function saveTodos() {
+    try { localStorage.setItem(TODO_STORAGE_KEY, JSON.stringify(todoItems)); } catch { }
+  }
+
+  function renderTodos() {
+    const listEl = document.getElementById('todo-list');
+    const countEl = document.getElementById('todo-count');
+    listEl.innerHTML = '';
+    const activeCount = todoItems.filter(x => !x.done).length;
+    countEl.textContent = `${activeCount} 待办`;
+
+    todoItems.forEach((item, idx) => {
+      const row = document.createElement('div');
+      row.className = 'todo-item' + (item.done ? ' done' : '');
+
+      const chk = document.createElement('button');
+      chk.type = 'button';
+      chk.className = 'todo-check';
+      chk.textContent = item.done ? '✓' : '';
+      chk.addEventListener('click', () => {
+        todoItems[idx].done = !todoItems[idx].done;
+        saveTodos();
+        renderTodos();
+      });
+
+      const txt = document.createElement('span');
+      txt.className = 'todo-text';
+      txt.textContent = item.text;
+      txt.addEventListener('click', () => {
+        todoItems[idx].done = !todoItems[idx].done;
+        saveTodos();
+        renderTodos();
+      });
+
+      const del = document.createElement('button');
+      del.type = 'button';
+      del.className = 'todo-del';
+      del.textContent = '×';
+      del.addEventListener('click', () => {
+        todoItems.splice(idx, 1);
+        saveTodos();
+        renderTodos();
+      });
+
+      row.append(chk, txt, del);
+      listEl.appendChild(row);
+    });
+  }
+
+  function addTodoFromInput() {
+    const input = document.getElementById('todo-input');
+    const text = input.value.trim();
+    if (!text) return;
+    todoItems.unshift({ text, done: false });
+    input.value = '';
+    saveTodos();
+    renderTodos();
+  }
+
+  document.getElementById('todo-add-btn').addEventListener('click', addTodoFromInput);
+  document.getElementById('todo-input').addEventListener('keydown', (e) => {
+    if (e.key === 'Enter') addTodoFromInput();
+  });
+  document.getElementById('todo-clear-done').addEventListener('click', () => {
+    todoItems = todoItems.filter(x => !x.done);
+    saveTodos();
+    renderTodos();
+  });
+  renderTodos();
+
   // --- Free-Drag Card Positioning ---
   const POS_STORAGE_KEY = 'lively_card_pos_v1';
-  const cardIds = ['card-clock', 'card-hardware', 'card-music'];
+  const cardIds = ['card-clock', 'card-hardware', 'card-music', 'card-todo'];
 
   function loadCardPositions() {
     try { return JSON.parse(localStorage.getItem(POS_STORAGE_KEY) || '{}'); } catch { return {}; }
@@ -823,12 +1003,18 @@
 
   function applyDefaultCardPositions() {
     let top = 24;
+    let colOffset = 0;
     const rightMargin = 24;
     const gap = 12;
+    const maxBottom = window.innerHeight - 90;
     for (const id of cardIds) {
       const el = document.getElementById(id);
       if (!el) continue;
-      const left = Math.max(8, window.innerWidth - el.offsetWidth - rightMargin);
+      if (!el.classList.contains('hidden') && top + el.offsetHeight > maxBottom && top > 24) {
+        top = 24;
+        colOffset += el.offsetWidth + gap;
+      }
+      const left = Math.max(8, window.innerWidth - el.offsetWidth - rightMargin - colOffset);
       el.style.left = `${left}px`;
       el.style.top = `${top}px`;
       if (!el.classList.contains('hidden')) {
