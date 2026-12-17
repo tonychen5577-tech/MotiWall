@@ -1,0 +1,22 @@
+{
+  "showClock": {
+    "type": "checkbox",
+    "value": true,
+    "text": "显示双时区时钟与天气"
+  },
+  "showHardware": {
+    "type": "checkbox",
+    "value": true,
+    "text": "显示硬件监控 (CPU/GPU/内存/网速)"
+  },
+  "showMusic": {
+    "type": "checkbox",
+    "value": true,
+    "text": "显示音乐与音频频谱"
+  },
+  "accentColor": {
+    "type": "color",
+    "value": "#7cc4fa",
+    "text": "主题强调色"
+  }
+}

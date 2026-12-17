@@ -1,0 +1,772 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>MotiWall 桌面扩展中心</title>
+<style>
+  :root {
+    --accent: #7cc4fa;
+    --glass: rgba(15, 20, 30, 0.54);
+    --border: rgba(255, 255, 255, 0.14);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background-color: #090b0f;
+    background-image: radial-gradient(circle at center, #141820 0%, #090b0f 100%);
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    transition: background-image 0.8s ease-in-out;
+    color: #f0f4f8;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Microsoft YaHei", sans-serif;
+    height: 100vh;
+    user-select: none;
+    overflow: hidden;
+  }
+
+  .widget-stack {
+    position: fixed;
+    top: 24px;
+    right: 24px;
+    width: 356px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    z-index: 100;
+  }
+
+  .card {
+    background: var(--glass);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 14px 18px;
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.4);
+  }
+  .card.hidden { display: none; }
+
+  /* Clock Card */
+  .clock-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+  }
+  .clock-box { flex: 1; text-align: center; min-width: 0; }
+  .clock-label {
+    font-size: 11px;
+    color: #cbd5e1;
+    margin-bottom: 4px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .clock-time {
+    font-size: 32px;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: 1px;
+    line-height: 1.1;
+  }
+  .sub-clock .clock-time { color: var(--accent); }
+  .clock-date { margin-top: 4px; font-size: 11px; color: #94a3b8; }
+  .clock-weather { margin-top: 3px; font-size: 11px; color: #cbd5e1; opacity: 0.92; }
+  .divider { width: 1px; height: 74px; background: rgba(255, 255, 255, 0.16); flex-shrink: 0; }
+
+  /* Hardware Card */
+  .card-title {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 11px;
+    letter-spacing: 0.6px;
+    color: #94a3b8;
+    margin-bottom: 10px;
+  }
+  .hw-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px 14px;
+  }
+  .hw-item { display: flex; flex-direction: column; gap: 4px; }
+  .hw-head {
+    display: flex;
+    justify-content: space-between;
+    font-size: 12px;
+    color: #e2e8f0;
+  }
+  .hw-val { font-variant-numeric: tabular-nums; color: var(--accent); font-weight: 600; }
+  .bar-bg {
+    height: 5px;
+    background: rgba(255, 255, 255, 0.12);
+    border-radius: 999px;
+    overflow: hidden;
+  }
+  .bar-fill {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, var(--accent), #a78bfa);
+    border-radius: 999px;
+    transition: width 0.35s ease;
+  }
+  .net-row {
+    margin-top: 10px;
+    padding-top: 8px;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    display: flex;
+    justify-content: space-between;
+    font-size: 11px;
+    color: #cbd5e1;
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* Music + Visualizer Card */
+  .music-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .album-art {
+    width: 44px;
+    height: 44px;
+    border-radius: 8px;
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    overflow: hidden;
+    flex-shrink: 0;
+  }
+  .album-art img { width: 100%; height: 100%; object-fit: cover; display: none; }
+  .music-meta { flex: 1; min-width: 0; }
+  .track-title {
+    font-size: 13px;
+    font-weight: 600;
+    color: #f8fafc;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .track-artist {
+    margin-top: 2px;
+    font-size: 11px;
+    color: #94a3b8;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  #audio-canvas {
+    margin-top: 10px;
+    width: 100%;
+    height: 32px;
+    display: block;
+  }
+
+  /* Bottom Toolbar */
+  .toolbar-wrapper {
+    position: fixed;
+    bottom: 64px;
+    right: 24px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 8px;
+    z-index: 9999;
+  }
+  .controls {
+    display: none;
+    background: rgba(20, 24, 32, 0.96);
+    padding: 12px 14px;
+    border-radius: 12px;
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6);
+    gap: 10px;
+    flex-direction: column;
+    align-items: stretch;
+    width: 340px;
+  }
+  .controls.open { display: flex; }
+  .ctrl-row { display: flex; align-items: center; gap: 6px; position: relative; }
+  .ctrl-row label { font-size: 12px; color: #94a3b8; width: 56px; flex-shrink: 0; }
+  .btn, .city-input, .cselect-btn {
+    background: #1e2430;
+    color: #fff;
+    border: 1px solid #3a4559;
+    padding: 5px 9px;
+    border-radius: 6px;
+    font-size: 12px;
+    outline: none;
+    line-height: 1.3;
+  }
+  .btn, .cselect-btn { cursor: pointer; }
+  .btn:hover:not(:disabled), .cselect-btn:hover { background: #2d3748; }
+  .btn:disabled { opacity: 0.6; cursor: wait; }
+  .cselect { position: relative; flex: 1; min-width: 0; }
+  .cselect.weather-col { flex: 0 0 104px; }
+  .cselect-btn {
+    width: 100%;
+    text-align: left;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 4px;
+    white-space: nowrap;
+    overflow: hidden;
+  }
+  .cselect-btn span { overflow: hidden; text-overflow: ellipsis; }
+  .cselect-menu {
+    display: none;
+    position: absolute;
+    bottom: calc(100% + 4px);
+    left: 0;
+    min-width: 100%;
+    max-height: 200px;
+    overflow-y: auto;
+    background: #181d27;
+    border: 1px solid #475569;
+    border-radius: 8px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.7);
+    z-index: 10000;
+    padding: 4px;
+  }
+  .cselect.open .cselect-menu { display: block; }
+  .cselect-opt {
+    display: block;
+    width: 100%;
+    text-align: left;
+    background: transparent;
+    color: #e2e8f0;
+    border: none;
+    padding: 6px 8px;
+    border-radius: 5px;
+    font-size: 12px;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .cselect-opt:hover, .cselect-opt.active { background: #2b3648; color: #fff; }
+  .city-custom-row { display: none; align-items: center; gap: 6px; padding-left: 62px; }
+  .city-custom-row.visible { display: flex; }
+  .city-input { flex: 1; min-width: 0; }
+  .toggle-btn {
+    background: rgba(20, 24, 32, 0.65);
+    color: rgba(255, 255, 255, 0.85);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    padding: 6px 12px;
+    border-radius: 8px;
+    font-size: 12px;
+    cursor: pointer;
+    backdrop-filter: blur(6px);
+  }
+  .toggle-btn:hover { background: rgba(20, 24, 32, 0.95); color: #fff; }
+</style>
+</head>
+<body>
+
+<div class="widget-stack">
+  <!-- 1. Clock & Weather -->
+  <div class="card" id="card-clock">
+    <div class="clock-row">
+      <div class="clock-box">
+        <div class="clock-label" id="left-label">北京时间</div>
+        <div class="clock-time" id="left-time">00:00:00</div>
+        <div class="clock-date" id="left-date">--</div>
+        <div class="clock-weather" id="left-weather">--</div>
+      </div>
+      <div class="divider"></div>
+      <div class="clock-box sub-clock">
+        <div class="clock-label" id="right-label">美国太平洋时间</div>
+        <div class="clock-time" id="right-time">00:00:00</div>
+        <div class="clock-date" id="right-date">--</div>
+        <div class="clock-weather" id="right-weather">--</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2. System Hardware Monitor -->
+  <div class="card" id="card-hardware">
+    <div class="card-title">
+      <span>SYSTEM MONITOR</span>
+      <span id="hw-status">等待系统数据</span>
+    </div>
+    <div class="hw-grid">
+      <div class="hw-item">
+        <div class="hw-head"><span>CPU</span><span class="hw-val" id="cpu-val">--%</span></div>
+        <div class="bar-bg"><div class="bar-fill" id="cpu-bar"></div></div>
+      </div>
+      <div class="hw-item">
+        <div class="hw-head"><span>GPU</span><span class="hw-val" id="gpu-val">--%</span></div>
+        <div class="bar-bg"><div class="bar-fill" id="gpu-bar"></div></div>
+      </div>
+      <div class="hw-item" style="grid-column: span 2;">
+        <div class="hw-head"><span>内存 (RAM)</span><span class="hw-val" id="ram-val">-- / -- GB</span></div>
+        <div class="bar-bg"><div class="bar-fill" id="ram-bar"></div></div>
+      </div>
+    </div>
+    <div class="net-row">
+      <span id="net-down">↓ 0 KB/s</span>
+      <span id="net-up">↑ 0 KB/s</span>
+    </div>
+  </div>
+
+  <!-- 3. Now Playing + Audio Visualizer -->
+  <div class="card" id="card-music">
+    <div class="music-row">
+      <div class="album-art">
+        <span id="album-placeholder">♪</span>
+        <img id="album-img" alt="" />
+      </div>
+      <div class="music-meta">
+        <div class="track-title" id="track-title">暂无播放音乐</div>
+        <div class="track-artist" id="track-artist">播放音频时自动显示频谱与曲目</div>
+      </div>
+    </div>
+    <canvas id="audio-canvas" width="320" height="32"></canvas>
+  </div>
+</div>
+
+<!-- Compact Settings Toolbar -->
+<div class="toolbar-wrapper">
+  <div class="controls" id="controls-panel">
+    <div class="ctrl-row">
+      <label>主时间</label>
+      <div class="cselect" id="left-tz-cs"></div>
+      <div class="cselect weather-col" id="left-w-cs"></div>
+    </div>
+    <div class="city-custom-row" id="left-custom-row">
+      <input type="text" id="left-weather-custom" class="city-input" placeholder="输入城市名如 昆山" />
+      <button class="btn" id="left-custom-apply">确定</button>
+    </div>
+
+    <div class="ctrl-row">
+      <label>选区时间</label>
+      <div class="cselect" id="right-tz-cs"></div>
+      <div class="cselect weather-col" id="right-w-cs"></div>
+    </div>
+    <div class="city-custom-row" id="right-custom-row">
+      <input type="text" id="right-weather-custom" class="city-input" placeholder="输入城市名如 昆山" />
+      <button class="btn" id="right-custom-apply">确定</button>
+    </div>
+
+    <div class="ctrl-row">
+      <label>背景壁纸</label>
+      <div class="cselect" id="bg-mode-cs"></div>
+      <button class="btn" id="next-bg">换一张</button>
+    </div>
+  </div>
+  <button class="toggle-btn" id="toggle-btn">⚙ 扩展设置</button>
+</div>
+
+<script>
+  // --- Lively API Callbacks ---
+  function livelySystemInformation(data) {
+    try {
+      const info = typeof data === 'string' ? JSON.parse(data) : data;
+      if (!info) return;
+      document.getElementById('hw-status').textContent = '实时监控中';
+
+      const cpu = Math.max(0, Math.min(100, Math.round(info.CurrentCpu || 0)));
+      document.getElementById('cpu-val').textContent = `${cpu}%`;
+      document.getElementById('cpu-bar').style.width = `${cpu}%`;
+
+      const gpu = Math.max(0, Math.min(100, Math.round(info.CurrentGpu3D || 0)));
+      document.getElementById('gpu-val').textContent = `${gpu}%`;
+      document.getElementById('gpu-bar').style.width = `${gpu}%`;
+
+      if (info.TotalRam > 0) {
+        const usedMb = Math.max(0, info.TotalRam - (info.CurrentRamAvail || 0));
+        const pct = Math.min(100, Math.round((usedMb / info.TotalRam) * 100));
+        document.getElementById('ram-val').textContent = `${(usedMb / 1024).toFixed(1)} / ${(info.TotalRam / 1024).toFixed(0)} GB (${pct}%)`;
+        document.getElementById('ram-bar').style.width = `${pct}%`;
+      }
+
+      document.getElementById('net-down').textContent = `↓ ${formatSpeed(info.CurrentNetDown || 0)}`;
+      document.getElementById('net-up').textContent = `↑ ${formatSpeed(info.CurrentNetUp || 0)}`;
+    } catch { }
+  }
+
+  function formatSpeed(bytesPerSec) {
+    if (bytesPerSec >= 1024 * 1024) return `${(bytesPerSec / (1024 * 1024)).toFixed(1)} MB/s`;
+    return `${(bytesPerSec / 1024).toFixed(0)} KB/s`;
+  }
+
+  function livelyCurrentTrack(data) {
+    try {
+      const track = typeof data === 'string' ? JSON.parse(data) : data;
+      const titleEl = document.getElementById('track-title');
+      const artistEl = document.getElementById('track-artist');
+      const imgEl = document.getElementById('album-img');
+      const placeholderEl = document.getElementById('album-placeholder');
+
+      if (!track || !track.Title) {
+        titleEl.textContent = '暂无播放音乐';
+        artistEl.textContent = '播放音频时自动显示频谱与曲目';
+        imgEl.style.display = 'none';
+        placeholderEl.style.display = 'block';
+        return;
+      }
+
+      titleEl.textContent = track.Title;
+      artistEl.textContent = track.Artist || track.AlbumTitle || '正在播放';
+      if (track.Thumbnail) {
+        imgEl.src = track.Thumbnail.startsWith('data:') ? track.Thumbnail : `data:image/png;base64,${track.Thumbnail}`;
+        imgEl.style.display = 'block';
+        placeholderEl.style.display = 'none';
+      } else {
+        imgEl.style.display = 'none';
+        placeholderEl.style.display = 'block';
+      }
+    } catch { }
+  }
+
+  // Audio Spectrum Canvas
+  const canvas = document.getElementById('audio-canvas');
+  const ctx = canvas.getContext('2d');
+  let targetBars = new Array(32).fill(0.06);
+  let smoothBars = new Array(32).fill(0.06);
+
+  function livelyAudioListener(audioArray) {
+    if (!Array.isArray(audioArray) || audioArray.length === 0) return;
+    const step = Math.max(1, Math.floor(audioArray.length / 32));
+    for (let i = 0; i < 32; i++) {
+      const val = audioArray[i * step] || 0;
+      targetBars[i] = Math.max(0.06, Math.min(1, val * 1.4));
+    }
+  }
+
+  function drawAudioBars() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    const accent = getComputedStyle(document.documentElement).getPropertyValue('--accent').trim() || '#7cc4fa';
+    const barW = 6;
+    const gap = 4;
+    for (let i = 0; i < 32; i++) {
+      smoothBars[i] += (targetBars[i] - smoothBars[i]) * 0.25;
+      targetBars[i] = Math.max(0.06, targetBars[i] * 0.92);
+      const h = Math.max(3, smoothBars[i] * (canvas.height - 2));
+      const x = i * (barW + gap);
+      const y = canvas.height - h;
+      ctx.fillStyle = accent;
+      ctx.globalAlpha = 0.35 + smoothBars[i] * 0.65;
+      ctx.fillRect(x, y, barW, h);
+    }
+    ctx.globalAlpha = 1;
+    requestAnimationFrame(drawAudioBars);
+  }
+  drawAudioBars();
+
+  function livelyPropertyListener(name, val) {
+    if (name === 'showClock') document.getElementById('card-clock').classList.toggle('hidden', !val);
+    if (name === 'showHardware') document.getElementById('card-hardware').classList.toggle('hidden', !val);
+    if (name === 'showMusic') document.getElementById('card-music').classList.toggle('hidden', !val);
+    if (name === 'accentColor' && val) document.documentElement.style.setProperty('--accent', val);
+  }
+
+  // --- Clock, Weather & Wallpaper Controls ---
+  const zones = [
+    { tz: "Asia/Shanghai", name: "北京时间 (中国标准时间)" },
+    { tz: "America/Los_Angeles", name: "美国太平洋时间 (洛杉矶)" },
+    { tz: "America/New_York", name: "美国东部时间 (纽约)" },
+    { tz: "America/Chicago", name: "美国中部时间 (芝加哥)" },
+    { tz: "Europe/London", name: "英国时间 (伦敦)" },
+    { tz: "Europe/Berlin", name: "欧洲中部时间 (柏林)" },
+    { tz: "Asia/Tokyo", name: "日本时间 (东京)" },
+    { tz: "Asia/Singapore", name: "新加坡时间" },
+    { tz: "Australia/Sydney", name: "澳大利亚东部时间 (悉尼)" }
+  ];
+
+  const controlsPanel = document.getElementById('controls-panel');
+  const nextBgBtn = document.getElementById('next-bg');
+  const leftWeatherCustom = document.getElementById('left-weather-custom');
+  const rightWeatherCustom = document.getElementById('right-weather-custom');
+  const leftCustomRow = document.getElementById('left-custom-row');
+  const rightCustomRow = document.getElementById('right-custom-row');
+
+  function closeAllSelects(exceptEl = null) {
+    document.querySelectorAll('.cselect.open').forEach(el => {
+      if (el !== exceptEl) el.classList.remove('open');
+    });
+  }
+  document.getElementById('toggle-btn').addEventListener('click', () => {
+    controlsPanel.classList.toggle('open');
+    closeAllSelects();
+  });
+  document.addEventListener('click', (e) => {
+    if (!e.target.closest('.cselect')) closeAllSelects();
+  });
+
+  function createCustomSelect(containerId, options, initialVal, onChange) {
+    const container = document.getElementById(containerId);
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'cselect-btn';
+    const labelSpan = document.createElement('span');
+    const arrowSpan = document.createElement('span');
+    arrowSpan.textContent = '▾';
+    arrowSpan.style.flexShrink = '0';
+    btn.append(labelSpan, arrowSpan);
+    const menu = document.createElement('div');
+    menu.className = 'cselect-menu';
+    let currentVal = initialVal;
+    const state = {
+      get value() { return currentVal; },
+      setValue(val, silent = true) {
+        currentVal = val;
+        const found = options.find(o => o.value === val) || options[0];
+        if (found) labelSpan.textContent = found.label;
+        menu.querySelectorAll('.cselect-opt').forEach(opt => opt.classList.toggle('active', opt.dataset.val === val));
+        if (!silent && onChange) onChange(val);
+      }
+    };
+    options.forEach(o => {
+      const optBtn = document.createElement('button');
+      optBtn.type = 'button';
+      optBtn.className = 'cselect-opt';
+      optBtn.textContent = o.label;
+      optBtn.dataset.val = o.value;
+      optBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        closeAllSelects();
+        state.setValue(o.value, false);
+      });
+      menu.appendChild(optBtn);
+    });
+    btn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const willOpen = !container.classList.contains('open');
+      closeAllSelects(container);
+      container.classList.toggle('open', willOpen);
+    });
+    container.append(btn, menu);
+    state.setValue(initialVal, true);
+    return state;
+  }
+
+  const zoneOptions = zones.map(z => ({ value: `${z.tz}|${z.name}`, label: z.name }));
+  const leftSelect = createCustomSelect('left-tz-cs', zoneOptions,
+    localStorage.getItem('lively_left_tz') || "Asia/Shanghai|北京时间 (中国标准时间)",
+    (val) => { localStorage.setItem('lively_left_tz', val); updateClocks(); refreshWeather(false); }
+  );
+  const rightSelect = createCustomSelect('right-tz-cs', zoneOptions,
+    localStorage.getItem('lively_right_tz') || "America/Los_Angeles|美国太平洋时间 (洛杉矶)",
+    (val) => { localStorage.setItem('lively_right_tz', val); updateClocks(); refreshWeather(false); }
+  );
+  const bgModeSelect = createCustomSelect('bg-mode-cs', [
+    { value: 'bing_daily', label: '必应今日壁纸' },
+    { value: 'bing_history', label: '必应历史轮换 (近8天)' },
+    { value: 'wh_111', label: 'Wallhaven 热门 (全部)' },
+    { value: 'wh_100', label: 'Wallhaven 综合/风景' },
+    { value: 'wh_010', label: 'Wallhaven 动漫二次元' },
+    { value: 'wh_001', label: 'Wallhaven 人物/写真' },
+    { value: 'dark', label: '纯黑极简' }
+  ], localStorage.getItem('lively_bg_mode') || "bing_daily",
+    (val) => { localStorage.setItem('lively_bg_mode', val); applyWallpaper(false); }
+  );
+  let bingIdx = parseInt(localStorage.getItem('lively_bing_idx') || '0', 10);
+
+  function getWallpaperCandidates(mode, idx) {
+    const t = Date.now();
+    if (mode.startsWith('wh_')) {
+      const cat = mode.slice(3);
+      return [
+        `../cache/wh_${cat}_${idx}.jpg?t=${t}`,
+        `../cache/bing_${idx}.jpg?t=${t}`,
+        `https://bing.biturl.top/?resolution=1920&format=image&index=${idx}&mkt=zh-CN&t=${t}`
+      ];
+    }
+    return [
+      `../cache/bing_${idx}.jpg?t=${t}`,
+      `https://bing.biturl.top/?resolution=1920&format=image&index=${idx}&mkt=zh-CN&t=${t}`,
+      `https://bingw.jasonzeng.dev/?index=${idx}&t=${t}`
+    ];
+  }
+
+  function tryLoadImages(urls, index = 0) {
+    if (index >= urls.length) {
+      nextBgBtn.disabled = false;
+      nextBgBtn.textContent = '加载失败';
+      setTimeout(() => { nextBgBtn.textContent = '换一张'; }, 2000);
+      return;
+    }
+    const img = new Image();
+    img.onload = () => {
+      document.body.style.backgroundImage = `linear-gradient(rgba(10, 14, 22, 0.25), rgba(10, 14, 22, 0.35)), url('${urls[index]}')`;
+      nextBgBtn.disabled = false;
+      nextBgBtn.textContent = '换一张';
+    };
+    img.onerror = () => tryLoadImages(urls, index + 1);
+    img.src = urls[index];
+  }
+
+  function applyWallpaper(advanceIndex = false) {
+    const mode = bgModeSelect.value;
+    if (mode === 'dark') {
+      document.body.style.backgroundImage = 'radial-gradient(circle at center, #141820 0%, #090b0f 100%)';
+      return;
+    }
+    if (advanceIndex) {
+      if (mode === 'bing_daily') {
+        bgModeSelect.setValue('bing_history', true);
+        localStorage.setItem('lively_bg_mode', 'bing_history');
+      }
+      bingIdx = (bingIdx + 1) % 8;
+      localStorage.setItem('lively_bing_idx', String(bingIdx));
+    } else if (mode === 'bing_daily') {
+      bingIdx = 0;
+    }
+    nextBgBtn.disabled = true;
+    nextBgBtn.textContent = '加载中...';
+    tryLoadImages(getWallpaperCandidates(bgModeSelect.value, bingIdx), 0);
+  }
+  nextBgBtn.addEventListener('click', () => applyWallpaper(true));
+
+  function formatPart(date, timeZone) {
+    return {
+      timeStr: new Intl.DateTimeFormat('zh-CN', { timeZone, hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false }).format(date),
+      dateStr: new Intl.DateTimeFormat('zh-CN', { timeZone, year: 'numeric', month: '2-digit', day: '2-digit', weekday: 'short' }).format(date)
+    };
+  }
+
+  function updateClocks() {
+    const now = new Date();
+    const [lTz, lName] = leftSelect.value.split('|');
+    const left = formatPart(now, lTz);
+    document.getElementById('left-label').textContent = lName;
+    document.getElementById('left-time').textContent = left.timeStr;
+    document.getElementById('left-date').textContent = left.dateStr;
+
+    const [rTz, rName] = rightSelect.value.split('|');
+    const right = formatPart(now, rTz);
+    document.getElementById('right-label').textContent = rName;
+    document.getElementById('right-time').textContent = right.timeStr;
+    document.getElementById('right-date').textContent = right.dateStr;
+  }
+
+  const CITY_COORDS = {
+    "Asia/Shanghai": { lat: 39.9042, lon: 116.4074 },
+    "America/Los_Angeles": { lat: 34.0522, lon: -118.2437 },
+    "America/New_York": { lat: 40.7128, lon: -74.0060 },
+    "America/Chicago": { lat: 41.8781, lon: -87.6298 },
+    "Europe/London": { lat: 51.5074, lon: -0.1278 },
+    "Europe/Berlin": { lat: 52.5200, lon: 13.4050 },
+    "Asia/Tokyo": { lat: 35.6762, lon: 139.6503 },
+    "Asia/Singapore": { lat: 1.3521, lon: 103.8198 },
+    "Australia/Sydney": { lat: -33.8688, lon: 151.2093 }
+  };
+  const WEATHER_PRESETS = [
+    { value: "auto", label: "天气: 跟随" },
+    { value: "昆山|31.3856|120.9807", label: "昆山" },
+    { value: "苏州|31.2990|120.5853", label: "苏州" },
+    { value: "上海|31.2304|121.4737", label: "上海" },
+    { value: "杭州|30.2741|120.1551", label: "杭州" },
+    { value: "南京|32.0603|118.7969", label: "南京" },
+    { value: "北京|39.9042|116.4074", label: "北京" },
+    { value: "深圳|22.5431|114.0579", label: "深圳" },
+    { value: "成都|30.5728|104.0668", label: "成都" },
+    { value: "custom", label: "自定义..." }
+  ];
+  const WEATHER_CACHE_KEY = 'lively_weather_cache_v1';
+  const WEATHER_TTL_MS = 30 * 60 * 1000;
+
+  function initWeatherSelect(containerId, customRowEl, customInputEl, applyBtnId, storageKey) {
+    let initialVal = 'auto';
+    try {
+      const obj = JSON.parse(localStorage.getItem(storageKey) || 'null');
+      if (obj?.mode === 'custom' && obj.name) {
+        initialVal = 'custom';
+        customInputEl.value = obj.name;
+        customRowEl.classList.add('visible');
+      } else if (obj?.presetVal) {
+        initialVal = obj.presetVal;
+      }
+    } catch { }
+    createCustomSelect(containerId, WEATHER_PRESETS, initialVal, (val) => {
+      if (val === 'custom') { customRowEl.classList.add('visible'); customInputEl.focus(); return; }
+      customRowEl.classList.remove('visible');
+      if (val === 'auto') localStorage.removeItem(storageKey);
+      else {
+        const [name, lat, lon] = val.split('|');
+        localStorage.setItem(storageKey, JSON.stringify({ mode: 'preset', presetVal: val, name, lat: parseFloat(lat), lon: parseFloat(lon) }));
+      }
+      refreshWeather(false);
+    });
+    async function applyCustomCity() {
+      const q = customInputEl.value.trim();
+      if (!q) return;
+      customInputEl.disabled = true;
+      try {
+        const resp = await fetch(`https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(q)}&count=1&language=zh&format=json`);
+        const hit = (await resp.json()).results?.[0];
+        if (hit) {
+          localStorage.setItem(storageKey, JSON.stringify({ mode: 'custom', name: hit.name || q, lat: hit.latitude, lon: hit.longitude }));
+          customInputEl.value = hit.name || q;
+          refreshWeather(true);
+        } else customInputEl.value = '未找到城市';
+      } catch { customInputEl.value = '查询失败'; }
+      finally { customInputEl.disabled = false; }
+    }
+    document.getElementById(applyBtnId).addEventListener('click', applyCustomCity);
+    customInputEl.addEventListener('keydown', (e) => { if (e.key === 'Enter') applyCustomCity(); });
+  }
+  initWeatherSelect('left-w-cs', leftCustomRow, leftWeatherCustom, 'left-custom-apply', 'lively_left_weather_city');
+  initWeatherSelect('right-w-cs', rightCustomRow, rightWeatherCustom, 'right-custom-apply', 'lively_right_weather_city');
+
+  function formatWeatherCode(code) {
+    if (code === 0) return '☀️ 晴';
+    if (code === 1) return '🌤️ 晴间多云';
+    if (code === 2) return '⛅ 多云';
+    if (code === 3) return '☁️ 阴';
+    if (code === 45 || code === 48) return '🌫️ 雾';
+    if (code >= 51 && code <= 57) return '🌦️ 毛毛雨';
+    if (code >= 61 && code <= 67) return '🌧️ 雨';
+    if (code >= 71 && code <= 77) return '❄️ 雪';
+    if (code >= 80 && code <= 82) return '🌦️ 阵雨';
+    if (code >= 85 && code <= 86) return '🌨️ 阵雪';
+    if (code >= 95) return '⛈️ 雷暴';
+    return '🌡️ 多云';
+  }
+  function loadWeatherCache() { try { return JSON.parse(localStorage.getItem(WEATHER_CACHE_KEY) || '{}'); } catch { return {}; } }
+  function saveWeatherCache(c) { try { localStorage.setItem(WEATHER_CACHE_KEY, JSON.stringify(c)); } catch { } }
+  function resolveWeatherTarget(tz, key) {
+    try {
+      const obj = JSON.parse(localStorage.getItem(key) || 'null');
+      if (typeof obj?.lat === 'number' && typeof obj?.lon === 'number' && obj.name)
+        return { cacheKey: `city:${obj.name}`, label: obj.name, lat: obj.lat, lon: obj.lon };
+    } catch { }
+    const c = CITY_COORDS[tz];
+    return c ? { cacheKey: tz, label: '', lat: c.lat, lon: c.lon } : null;
+  }
+  async function fetchCityWeather(target, force) {
+    if (!target) return '--';
+    const cache = loadWeatherCache();
+    const cached = cache[target.cacheKey];
+    const prefix = target.label ? `${target.label} ` : '';
+    if (!force && cached && (Date.now() - cached.ts) < WEATHER_TTL_MS) return prefix + cached.text;
+    try {
+      const resp = await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${target.lat}&longitude=${target.lon}&current_weather=true&timezone=auto`);
+      const cw = (await resp.json()).current_weather;
+      if (!cw || typeof cw.temperature !== 'number') return cached ? (prefix + cached.text) : '--';
+      const text = `${Math.round(cw.temperature)}°C ${formatWeatherCode(cw.weathercode)}`;
+      cache[target.cacheKey] = { text, ts: Date.now() };
+      saveWeatherCache(cache);
+      return prefix + text;
+    } catch { return cached ? (prefix + cached.text) : '--'; }
+  }
+  async function refreshWeather(force = false) {
+    const lT = resolveWeatherTarget(leftSelect.value.split('|')[0], 'lively_left_weather_city');
+    const rT = resolveWeatherTarget(rightSelect.value.split('|')[0], 'lively_right_weather_city');
+    const [lText, rText] = await Promise.all([fetchCityWeather(lT, force), fetchCityWeather(rT, force)]);
+    document.getElementById('left-weather').textContent = lText;
+    document.getElementById('right-weather').textContent = rText;
+  }
+
+  setInterval(updateClocks, 1000);
+  setInterval(() => applyWallpaper(false), 4 * 3600 * 1000);
+  setInterval(() => refreshWeather(true), WEATHER_TTL_MS);
+  updateClocks();
+  applyWallpaper(false);
+  refreshWeather(false);
+</script>
+</body>
+</html>

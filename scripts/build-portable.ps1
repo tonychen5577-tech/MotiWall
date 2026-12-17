@@ -93,6 +93,7 @@ Sync-FirstExisting @(
 $CustomDst = Join-Path $OutputDir "custom-wallpapers"
 New-Item -ItemType Directory -Force -Path $CustomDst | Out-Null
 Copy-Item (Join-Path $RepoRoot "custom-wallpapers\*.html") $CustomDst -Force -ErrorAction SilentlyContinue
+Sync-Folder (Join-Path $RepoRoot "custom-wallpapers\desktop-hub") (Join-Path $CustomDst "desktop-hub")
 
 # Remove legacy Lively.exe if present after rename to MotiWall.exe
 Remove-Item (Join-Path $OutputDir "Lively.exe"), (Join-Path $OutputDir "Lively.dll"), (Join-Path $OutputDir "Lively.pdb"), (Join-Path $OutputDir "Lively.deps.json"), (Join-Path $OutputDir "Lively.runtimeconfig.json") -ErrorAction SilentlyContinue
