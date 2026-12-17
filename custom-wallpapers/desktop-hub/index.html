@@ -496,6 +496,7 @@
   }
 
   function renderLyricsTick() {
+    if (isLiveTitleLyrics) return;
     const currEl = document.getElementById('lyric-curr');
     const nextEl = document.getElementById('lyric-next');
     if (!currentTrackKey) {
@@ -522,6 +523,9 @@
   }
   setInterval(renderLyricsTick, 500);
 
+  let lastTrackEvent = { title: '', artist: '', album: '', time: 0 };
+  let isLiveTitleLyrics = false;
+
   function livelyCurrentTrack(data) {
     try {
       const track = typeof data === 'string' ? JSON.parse(data) : data;
@@ -533,6 +537,8 @@
       if (!track || !track.Title) {
         currentTrackKey = '';
         parsedLyrics = [];
+        isLiveTitleLyrics = false;
+        lastTrackEvent = { title: '', artist: '', album: '', time: 0 };
         titleEl.textContent = '暂无播放音乐';
         artistEl.textContent = '播放音频时自动显示频谱与曲目';
         imgEl.style.display = 'none';
@@ -541,8 +547,17 @@
         return;
       }
 
-      titleEl.textContent = track.Title;
-      artistEl.textContent = track.Artist || track.AlbumTitle || '正在播放';
+      const artist = track.Artist || '';
+      const album = track.AlbumTitle || '';
+      const now = Date.now();
+      const sameMeta = (artist && artist === lastTrackEvent.artist) || (album && album === lastTrackEvent.album);
+      if (track.Title !== lastTrackEvent.title && sameMeta && (now - lastTrackEvent.time) < 25000) {
+        isLiveTitleLyrics = true;
+      } else if (!sameMeta) {
+        isLiveTitleLyrics = false;
+      }
+      lastTrackEvent = { title: track.Title, artist, album, time: now };
+
       if (track.Thumbnail) {
         imgEl.src = track.Thumbnail.startsWith('data:') ? track.Thumbnail : `data:image/png;base64,${track.Thumbnail}`;
         imgEl.style.display = 'block';
@@ -551,7 +566,23 @@
         imgEl.style.display = 'none';
         placeholderEl.style.display = 'block';
       }
-      loadLyricsForTrack(track.Title, track.Artist || '');
+
+      if (isLiveTitleLyrics) {
+        titleEl.textContent = album || artist || track.Title;
+        artistEl.textContent = artist || '正在播放';
+        currentTrackKey = 'live';
+        parsedLyrics = [];
+        const currEl = document.getElementById('lyric-curr');
+        const nextEl = document.getElementById('lyric-next');
+        currEl.className = 'lyrics-line active';
+        currEl.textContent = track.Title;
+        nextEl.textContent = '';
+        return;
+      }
+
+      titleEl.textContent = track.Title;
+      artistEl.textContent = artist || album || '正在播放';
+      loadLyricsForTrack(track.Title, artist);
     } catch { }
   }
 
