@@ -207,7 +207,7 @@ namespace Lively.Factories
 
         private string GetWebView2UserDataDir(WallpaperArrangement arrangement, DisplayMonitor display, bool isWindowed)
         {
-            return userSettings.Settings.CefDiskCache && !isWindowed ? 
+            return !isWindowed ?
                 webView2UserDataFactory.GetUserDataFolder(arrangement, display) : webView2UserDataFactory.GetTempUserDataFolder();
         }
 
