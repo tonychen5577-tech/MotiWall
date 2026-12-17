@@ -40,7 +40,7 @@
     -webkit-backdrop-filter: blur(12px);
     border: 1px solid var(--border);
     border-radius: 14px;
-    padding: 14px 18px;
+    padding: 11px 15px;
     box-shadow: 0 12px 32px rgba(0, 0, 0, 0.4);
     cursor: grab;
   }
@@ -1050,19 +1050,13 @@
   }
 
   function applyDefaultCardPositions() {
-    let top = 24;
-    let colOffset = 0;
-    const rightMargin = 24;
-    const gap = 12;
-    const maxBottom = window.innerHeight - 90;
+    let top = 20;
+    const rightMargin = 20;
+    const gap = 8;
     for (const id of cardIds) {
       const el = document.getElementById(id);
       if (!el) continue;
-      if (!el.classList.contains('hidden') && top + el.offsetHeight > maxBottom && top > 24) {
-        top = 24;
-        colOffset += el.offsetWidth + gap;
-      }
-      const left = Math.max(8, window.innerWidth - el.offsetWidth - rightMargin - colOffset);
+      const left = Math.max(8, window.innerWidth - el.offsetWidth - rightMargin);
       el.style.left = `${left}px`;
       el.style.top = `${top}px`;
       if (!el.classList.contains('hidden')) {
@@ -1070,6 +1064,13 @@
       }
     }
   }
+
+  window.addEventListener('resize', () => {
+    const saved = loadCardPositions();
+    if (!cardIds.some(id => saved[id])) {
+      applyDefaultCardPositions();
+    }
+  });
 
   function initCardDrag() {
     const saved = loadCardPositions();
