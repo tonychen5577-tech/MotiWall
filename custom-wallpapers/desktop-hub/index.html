@@ -642,12 +642,15 @@
     } catch { }
   }
 
-  // Audio Spectrum Canvas with adaptive auto-gain
+  // Audio Spectrum Canvas with adaptive auto-gain & idle sleep (0% GPU when silent)
   const canvas = document.getElementById('audio-canvas');
   const ctx = canvas.getContext('2d');
   let targetBars = new Array(32).fill(0.06);
   let smoothBars = new Array(32).fill(0.06);
   let runningPeak = 0.05;
+  let audioActiveUntil = 0;
+  let rafId = null;
+  let lastDrawTime = 0;
 
   function livelyAudioListener(audioArray) {
     if (!Array.isArray(audioArray) || audioArray.length === 0) return;
@@ -655,9 +658,10 @@
     for (let i = 0; i < audioArray.length; i++) {
       if (audioArray[i] > frameMax) frameMax = audioArray[i];
     }
-    if (frameMax > 0.0005) {
-      runningPeak = Math.max(frameMax, runningPeak * 0.985, 0.02);
-    }
+    if (frameMax <= 0.0008) return;
+
+    audioActiveUntil = Date.now() + 1200;
+    runningPeak = Math.max(frameMax, runningPeak * 0.985, 0.02);
     const step = Math.max(1, Math.floor(audioArray.length / 32));
     for (let i = 0; i < 32; i++) {
       let sum = 0;
@@ -666,16 +670,21 @@
       const norm = Math.min(1, avg / runningPeak);
       targetBars[i] = Math.max(0.06, Math.pow(norm, 0.65));
     }
+    if (!rafId) {
+      rafId = requestAnimationFrame(drawAudioBars);
+    }
   }
 
-  function drawAudioBars() {
+  function renderBarsFrame() {
     ctx.clearRect(0, 0, canvas.width, canvas.height);
     const accent = getComputedStyle(document.documentElement).getPropertyValue('--accent').trim() || '#7cc4fa';
     const barW = 6;
     const gap = 4;
+    let anyMoving = false;
     for (let i = 0; i < 32; i++) {
-      smoothBars[i] += (targetBars[i] - smoothBars[i]) * 0.25;
-      targetBars[i] = Math.max(0.06, targetBars[i] * 0.92);
+      smoothBars[i] += (targetBars[i] - smoothBars[i]) * 0.3;
+      targetBars[i] = Math.max(0.06, targetBars[i] * 0.88);
+      if (smoothBars[i] > 0.07) anyMoving = true;
       const h = Math.max(3, smoothBars[i] * (canvas.height - 2));
       const x = i * (barW + gap);
       const y = canvas.height - h;
@@ -684,9 +693,21 @@
       ctx.fillRect(x, y, barW, h);
     }
     ctx.globalAlpha = 1;
-    requestAnimationFrame(drawAudioBars);
+    return anyMoving;
   }
-  drawAudioBars();
+
+  function drawAudioBars(now) {
+    if (now - lastDrawTime >= 33) {
+      lastDrawTime = now;
+      const anyMoving = renderBarsFrame();
+      if (!anyMoving && Date.now() > audioActiveUntil) {
+        rafId = null;
+        return;
+      }
+    }
+    rafId = requestAnimationFrame(drawAudioBars);
+  }
+  renderBarsFrame();
 
   function livelyPropertyListener(name, val) {
     if (name === 'showClock') document.getElementById('card-clock').classList.toggle('hidden', !val);
