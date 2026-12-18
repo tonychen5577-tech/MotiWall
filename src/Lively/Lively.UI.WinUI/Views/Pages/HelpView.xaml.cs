@@ -29,7 +29,7 @@ namespace Lively.UI.WinUI.Views.Pages
             this.InitializeComponent();
         }
 
-        private void WebsiteCard_Click(object sender, RoutedEventArgs e) => LinkUtil.OpenBrowser("https://github.com/tonychen5577-tech/MotiWall");
+        private void WebsiteCard_Click(object sender, RoutedEventArgs e) => LinkUtil.OpenBrowser("https://motiwalls.com/");
 
         private void DocumentationCard_Click(object sender, RoutedEventArgs e) => LinkUtil.OpenBrowser("https://github.com/tonychen5577-tech/MotiWall#readme");
 
@@ -38,5 +38,7 @@ namespace Lively.UI.WinUI.Views.Pages
         private void SoureCodeCard_Click(object sender, RoutedEventArgs e) => LinkUtil.OpenBrowser("https://github.com/tonychen5577-tech/MotiWall");
 
         private void ReportBugCard_Click(object sender, RoutedEventArgs e) => LinkUtil.OpenBrowser("https://github.com/tonychen5577-tech/MotiWall/issues");
+
+        private void EmailCard_Click(object sender, RoutedEventArgs e) => LinkUtil.OpenBrowser("mailto:support@ansv.net?subject=MotiWall%20Support");
     }
 }

@@ -33,6 +33,18 @@
                         <ToggleSwitch IsOn="{Binding IsStartup, Mode=TwoWay}" />
                     </controls:SettingsCard>
 
+                    <controls:SettingsCard
+                        Description="在桌面创建 MotiWall 启动快捷方式 / Create MotiWall shortcut on Desktop"
+                        Header="桌面快捷方式 / Desktop Shortcut">
+                        <controls:SettingsCard.HeaderIcon>
+                            <FontIcon Glyph="&#xE8A5;" />
+                        </controls:SettingsCard.HeaderIcon>
+                        <Button
+                            x:Name="CreateShortcutBtn"
+                            Click="CreateShortcutBtn_Click"
+                            Content="创建快捷方式 / Create" />
+                    </controls:SettingsCard>
+
                     <controls:SettingsCard x:Uid="HideSysTray">
                         <controls:SettingsCard.HeaderIcon>
                             <FontIcon Glyph="&#xED35;" />

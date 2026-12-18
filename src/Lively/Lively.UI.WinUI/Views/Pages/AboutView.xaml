@@ -24,8 +24,8 @@
                     Margin="0,0,0,10"
                     HorizontalAlignment="Center"
                     VerticalAlignment="Center"
-                    NavigateUri="https://livelywallpaper.net"
-                    ToolTipService.ToolTip="https://livelywallpaper.net">
+                    NavigateUri="https://motiwalls.com/"
+                    ToolTipService.ToolTip="https://motiwalls.com/">
                     <Image Source="ms-appx:///Assets/StoreLogo.scale-400.png" />
                 </HyperlinkButton>
 
@@ -45,31 +45,22 @@
                         Margin="5"
                         HorizontalAlignment="Center"
                         Orientation="Horizontal">
-                        <HyperlinkButton NavigateUri="https://github.com/rocksdanister" ToolTipService.ToolTip="Rocksdanister">
+                        <HyperlinkButton NavigateUri="https://github.com/tonychen5577-tech" ToolTipService.ToolTip="tonychen5577-tech (MotiWall)">
+                            <PersonPicture Width="35" ProfilePicture="https://avatars.githubusercontent.com/tonychen5577-tech" />
+                        </HyperlinkButton>
+                        <HyperlinkButton NavigateUri="https://github.com/rocksdanister" ToolTipService.ToolTip="Rocksdanister (Original Lively Author)">
                             <PersonPicture Width="35" ProfilePicture="https://avatars.githubusercontent.com/rocksdanister" />
-                        </HyperlinkButton>
-                        <HyperlinkButton NavigateUri="https://github.com/roxxel" ToolTipService.ToolTip="Roxxel">
-                            <PersonPicture Width="35" ProfilePicture="https://avatars.githubusercontent.com/roxxel" />
-                        </HyperlinkButton>
-                        <HyperlinkButton NavigateUri="https://github.com/dabjulmaros" ToolTipService.ToolTip="Dabjulmaros">
-                            <PersonPicture Width="35" ProfilePicture="https://avatars.githubusercontent.com/dabjulmaros" />
-                        </HyperlinkButton>
-                        <HyperlinkButton NavigateUri="https://twitter.com/zeealeid" ToolTipService.ToolTip="Zee-Al-Eid Ahmad Rana">
-                            <PersonPicture Width="35" ProfilePicture="https://avatars.githubusercontent.com/zeealeid" />
-                        </HyperlinkButton>
-                        <HyperlinkButton NavigateUri="https://github.com/GireeshChandran" ToolTipService.ToolTip="Gireesh Chandran">
-                            <PersonPicture Width="35" ProfilePicture="https://avatars.githubusercontent.com/GireeshChandran" />
-                        </HyperlinkButton>
-                        <HyperlinkButton NavigateUri="https://github.com/everything411" ToolTipService.ToolTip="everything411 ">
-                            <PersonPicture Width="35" ProfilePicture="https://avatars.githubusercontent.com/everything411" />
                         </HyperlinkButton>
                     </StackPanel>
                 </StackPanel>
 
                 <StackPanel Margin="0,5,5,0">
-                    <HyperlinkButton x:Uid="AttributionLink" NavigateUri="https://livelywallpaper.net/attribution/" />
-                    <HyperlinkButton x:Uid="LicenseLink" NavigateUri="https://github.com/rocksdanister/lively/blob/core-separation/LICENSE" />
-                    <HyperlinkButton x:Uid="PrivacyPolicyLink" NavigateUri="https://github.com/rocksdanister/lively/blob/core-separation/PRIVACY.md" />
+                    <HyperlinkButton x:Uid="AttributionLink" NavigateUri="https://github.com/tonychen5577-tech/MotiWall#readme" />
+                    <HyperlinkButton x:Uid="LicenseLink" NavigateUri="https://github.com/tonychen5577-tech/MotiWall/blob/custom-dev/LICENSE" />
+                    <HyperlinkButton x:Uid="PrivacyPolicyLink" NavigateUri="https://github.com/tonychen5577-tech/MotiWall/blob/custom-dev/PRIVACY.md" />
+                    <HyperlinkButton Content="MotiWall — 免费开源 Windows 动态壁纸桌面工作台 | ANSV (motiwalls.com)" NavigateUri="https://motiwalls.com/" />
+                    <HyperlinkButton Content="https://ansv.net" NavigateUri="https://ansv.net/?utm_source=motiwall" />
+                    <HyperlinkButton Content="support@ansv.net" NavigateUri="mailto:support@ansv.net?subject=MotiWall%20Support" />
                 </StackPanel>
             </StackPanel>
         </ScrollViewer>
