@@ -1,6 +1,6 @@
 {
   "source": "NASA Public Domain (4K Curated)",
-  "count": 11,
+  "count": 17,
   "items": [
     {
       "id": "iss071e439624",
@@ -100,6 +100,60 @@
       "file": "nasa_11.jpg",
       "url": "https://motiwalls.com/wallpapers/nasa_11.jpg",
       "category": "cosmos"
+    },
+    {
+      "id": "LRC-2022-H1_P_X-59-3",
+      "title": "Forebody and Nose - Windtunnel Testing",
+      "orig": "6720x4480",
+      "resolution": "3840x2160",
+      "category": "mechanical",
+      "file": "mech_01.jpg",
+      "url": "https://motiwalls.com/wallpapers/mech_01.jpg"
+    },
+    {
+      "id": "LRC-2022-H1_P_X-59-2",
+      "title": "Forebody and Nose - Windtunnel Testing",
+      "orig": "6720x4480",
+      "resolution": "3840x2160",
+      "category": "mechanical",
+      "file": "mech_02.jpg",
+      "url": "https://motiwalls.com/wallpapers/mech_02.jpg"
+    },
+    {
+      "id": "MAF_20240711_CS2_MPTSlift_MD_11",
+      "title": "NASA’s SLS (Space Launch System) Core Stage Prepares for Move to Pegas",
+      "orig": "7552x5035",
+      "resolution": "3840x2160",
+      "category": "mechanical",
+      "file": "mech_03.jpg",
+      "url": "https://motiwalls.com/wallpapers/mech_03.jpg"
+    },
+    {
+      "id": "MAF_20240711_CS2_MPTSlift_MD_08",
+      "title": "NASA’s SLS (Space Launch System) Core Stage Prepares for Move to Pegas",
+      "orig": "7958x5305",
+      "resolution": "3840x2160",
+      "category": "mechanical",
+      "file": "mech_04.jpg",
+      "url": "https://motiwalls.com/wallpapers/mech_04.jpg"
+    },
+    {
+      "id": "SSC-20261021-s00941H",
+      "title": "NASA Conducts RS-25 Engine Test in Support of Future Artemis Missions",
+      "orig": "5550x3690",
+      "resolution": "3840x2160",
+      "category": "mechanical",
+      "file": "mech_05.jpg",
+      "url": "https://motiwalls.com/wallpapers/mech_05.jpg"
+    },
+    {
+      "id": "PIA23624",
+      "title": "Curiosity at the Hutton Drill Site",
+      "orig": "18030x11428",
+      "resolution": "3840x2160",
+      "category": "mechanical",
+      "file": "mech_06.jpg",
+      "url": "https://motiwalls.com/wallpapers/mech_06.jpg"
     }
   ],
   "categories": [
@@ -112,6 +166,11 @@
       "id": "cosmos",
       "zh": "ANSV 精选 · 宇宙与空间站",
       "en": "ANSV Curated · Space & ISS"
+    },
+    {
+      "id": "mechanical",
+      "zh": "ANSV 精选 · 精密机械与动力",
+      "en": "ANSV Curated · Mechanical & Aero"
     }
   ]
 }
