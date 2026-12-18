@@ -46,8 +46,8 @@
 
 | Variant | Size | Best For | GitHub Release | China Mirror (Baidu Netdisk, Code: `ANSV`) |
 | :--- | :---: | :--- | :--- | :--- |
-| **Self-Contained Portable** | ~252 MB | Locked-down / managed PCs or PCs without .NET 9 (zero runtime install) | [MotiWall-v1.0.0-win-x64.zip](https://github.com/tonychen5577-tech/MotiWall/releases/download/v1.0.0/MotiWall-v1.0.0-win-x64.zip) | [Baidu Link](https://pan.baidu.com/s/1bAeDSilgg8hvUMad1JP--Q?pwd=ANSV) |
-| **Lite Portable** | ~139 MB | Personal PCs with .NET 9 Desktop Runtime (auto-prompts .NET 9 download if missing) | [MotiWall-v1.0.0-win-x64-lite.zip](https://github.com/tonychen5577-tech/MotiWall/releases/download/v1.0.0/MotiWall-v1.0.0-win-x64-lite.zip) | [Baidu Link](https://pan.baidu.com/s/1C3YNbtnh2a8FbDMmXu-GpA?pwd=ANSV) |
+| **Self-Contained Portable** | ~252 MB | Locked-down / managed PCs or PCs without .NET 9 (zero runtime install) | [MotiWall-v1.0.3-win-x64.zip](https://github.com/tonychen5577-tech/MotiWall/releases/download/v1.0.3/MotiWall-v1.0.3-win-x64.zip) | [Baidu Link](https://pan.baidu.com/s/1bAeDSilgg8hvUMad1JP--Q?pwd=ANSV) |
+| **Lite Portable** | ~139 MB | Personal PCs with .NET 9 Desktop Runtime (auto-prompts .NET 9 download if missing) | [MotiWall-v1.0.3-win-x64-lite.zip](https://github.com/tonychen5577-tech/MotiWall/releases/download/v1.0.3/MotiWall-v1.0.3-win-x64-lite.zip) | [Baidu Link](https://pan.baidu.com/s/1C3YNbtnh2a8FbDMmXu-GpA?pwd=ANSV) |
 
 Extract the archive to a permanent folder and run `MotiWall.exe` (supports auto-start on boot and incremental GitHub updates).
 
