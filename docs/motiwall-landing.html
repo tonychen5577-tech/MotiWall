@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MotiWall — 免费开源 Windows 动态壁纸桌面工作台 | ANSV</title>
+  <meta name="description" content="MotiWall v1.0.0 免费开源动态壁纸桌面软件，绿色免安装。集成 29 组电机与机械工程单位换算、计算器快捷入口、后台求解/编译进程监控（Maxwell/Fluent/COMSOL/MATLAB）、硬件遥测与双时区天气，全屏工作自动休眠。" />
+  <meta name="keywords" content="MotiWall,motiwalls,ANSV桌面工作台,工程师桌面工具,仿真进程监控,Maxwell求解监控,电机单位换算,动态壁纸引擎,Windows绿色免安装" />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://motiwalls.com/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://motiwalls.com/" />
+  <meta property="og:title" content="MotiWall — 免费开源 Windows 动态壁纸桌面工作台 | ANSV" />
+  <meta property="og:description" content="集成 29 组电机工程单位换算、仿真进程守望、硬件遥测、双时区天气与全屏自动休眠的 Windows 绿色便携桌面工作台。" />
+  <meta property="og:image" content="https://motiwalls.com/images/showcase-panorama.png" />
+  <style>
+    :root {
+      --bg: #f3f4f6;
+      --surface: #ffffff;
+      --ink: #111827;
+      --muted: #4b5563;
+      --line: #d1d5db;
+      --accent: #ea580c;
+      --accent-soft: rgba(234, 88, 12, 0.08);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Microsoft YaHei", sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.65;
+    }
+    .mono {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      letter-spacing: 0.06em;
+    }
+    .container {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+    header {
+      border-bottom: 1px solid var(--line);
+      background: rgba(243, 244, 246, 0.92);
+      backdrop-filter: blur(8px);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 60px;
+      gap: 16px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 15px;
+      color: var(--ink);
+      text-decoration: none;
+    }
+    .brand-tag {
+      font-size: 11px;
+      padding: 2px 8px;
+      border: 1px solid var(--accent);
+      color: var(--accent);
+      border-radius: 4px;
+    }
+    .nav-links {
+      display: flex;
+      gap: 20px;
+      flex-wrap: wrap;
+      font-size: 14px;
+    }
+    .nav-links a {
+      color: var(--muted);
+      text-decoration: none;
+    }
+    .nav-links a:hover { color: var(--ink); }
+
+    .hero {
+      padding: 64px 0 48px;
+      border-bottom: 1px solid var(--line);
+    }
+    .eyebrow {
+      display: inline-block;
+      font-size: 12px;
+      color: var(--accent);
+      background: var(--accent-soft);
+      border: 1px solid rgba(234, 88, 12, 0.25);
+      padding: 4px 10px;
+      border-radius: 4px;
+      margin-bottom: 18px;
+    }
+    h1 {
+      font-size: clamp(28px, 4.2vw, 44px);
+      line-height: 1.18;
+      letter-spacing: -0.02em;
+      margin-bottom: 16px;
+      font-weight: 800;
+    }
+    .hero-desc {
+      font-size: 17px;
+      color: var(--muted);
+      max-width: 740px;
+      margin-bottom: 28px;
+    }
+    .cta-row {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 22px;
+      border-radius: 6px;
+      font-size: 14px;
+      font-weight: 600;
+      text-decoration: none;
+      border: 1px solid var(--line);
+      color: var(--ink);
+      background: var(--surface);
+      transition: transform 0.15s ease, border-color 0.15s ease;
+    }
+    .btn:hover { transform: translateY(-1px); border-color: var(--ink); }
+    .btn-primary {
+      background: var(--ink);
+      color: #ffffff;
+      border-color: var(--ink);
+    }
+    .btn-accent {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+    .meta-line {
+      margin-top: 16px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: 1.35fr 1.35fr 0.72fr;
+      gap: 16px;
+      align-items: start;
+    }
+    @media (max-width: 860px) {
+      .gallery-grid { grid-template-columns: 1fr; }
+    }
+    .shot-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      overflow: hidden;
+    }
+    .shot-card img {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+    .shot-cap {
+      padding: 10px 14px;
+      font-size: 13px;
+      color: var(--muted);
+      border-top: 1px solid var(--line);
+      background: #f9fafb;
+    }
+
+    .section {
+      padding: 52px 0;
+      border-bottom: 1px solid var(--line);
+    }
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+      margin-bottom: 28px;
+      flex-wrap: wrap;
+    }
+    .section-head h2 { font-size: 24px; font-weight: 700; }
+    .section-head span { font-size: 12px; color: var(--muted); }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 18px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 22px;
+    }
+    .card-num {
+      font-size: 12px;
+      color: var(--accent);
+      margin-bottom: 8px;
+      display: block;
+    }
+    .card h3 {
+      font-size: 17px;
+      margin-bottom: 8px;
+    }
+    .card p {
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    .spec-table {
+      width: 100%;
+      border-collapse: collapse;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      overflow: hidden;
+      font-size: 14px;
+    }
+    .spec-table th, .spec-table td {
+      padding: 13px 16px;
+      border-bottom: 1px solid var(--line);
+      text-align: left;
+    }
+    .spec-table th {
+      width: 220px;
+      background: #f9fafb;
+      font-weight: 600;
+      color: var(--ink);
+    }
+    .spec-table tr:last-child th, .spec-table tr:last-child td { border-bottom: none; }
+
+    .steps-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 16px;
+    }
+    .step-box {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 20px;
+    }
+    .step-box h3 {
+      font-size: 16px;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .step-badge {
+      font-size: 11px;
+      padding: 2px 7px;
+      border-radius: 4px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      border: 1px solid rgba(234, 88, 12, 0.25);
+    }
+    .step-box ul {
+      padding-left: 18px;
+      font-size: 13.5px;
+      color: var(--muted);
+    }
+    .step-box li { margin-bottom: 6px; }
+    .step-box code {
+      background: #f3f4f6;
+      padding: 1px 5px;
+      border-radius: 4px;
+      font-size: 12.5px;
+      color: var(--ink);
+    }
+
+    footer {
+      padding: 32px 0 48px;
+      font-size: 13px;
+      color: var(--muted);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    footer a { color: var(--ink); text-decoration: none; }
+    footer a:hover { color: var(--accent); }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a class="brand" href="https://ansv.net">
+        <span>ANSV.NET</span>
+        <span class="brand-tag mono">MOTIWALL // DESKTOP</span>
+      </a>
+      <nav class="nav-links">
+        <a href="https://ansv.net/?utm_source=motiwalls" target="_blank">ANSV 主站</a>
+        <a href="https://ansv.net/posts/motiwall-desktop-workbench/?utm_source=motiwalls" target="_blank">详细发布博客</a>
+        <a href="https://ansv.net/simulations/?utm_source=motiwalls" target="_blank">在线仿真</a>
+        <a href="https://ansv.net/knowledge-base/?utm_source=motiwalls" target="_blank">技术知识库</a>
+        <a href="https://github.com/tonychen5577-tech/MotiWall" target="_blank">GitHub</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <span class="eyebrow mono">ANSV LAB // ENGINEER DESKTOP WORKBENCH</span>
+      <h1>MotiWall — 面向工程师的桌面动态工作台</h1>
+      <p class="hero-desc">
+        将动态壁纸、硬件性能遥测、仿真/编译进程守望与电机工程单位换算整合进 Windows 桌面。
+        绿色便携免安装，全屏工作自动休眠，内置 ANSV 工业风与通用暗夜风双模式。
+      </p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="https://github.com/tonychen5577-tech/MotiWall/releases/download/v1.0.0/MotiWall-v1.0.0-win-x64.zip" target="_blank">
+          零依赖绿色版 (约 892 MB)
+        </a>
+        <a class="btn" href="https://github.com/tonychen5577-tech/MotiWall/releases/download/v1.0.0/MotiWall-v1.0.0-win-x64-lite.zip" target="_blank">
+          精简便携版 (约 442 MB，需 .NET 9)
+        </a>
+        <a class="btn btn-accent" href="https://github.com/tonychen5577-tech/MotiWall" target="_blank">
+          GitHub 开源仓库
+        </a>
+      </div>
+      <div class="meta-line mono">
+        Windows 10 / 11 (x64) · 受管控电脑推荐“零依赖绿色版”；个人电脑推荐“精简便携版”（缺 .NET 9 时会自动弹窗引导安装）· 反馈邮箱: support@ansv.net
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-head">
+        <h2>桌面实景与功能预览</h2>
+        <span class="mono">INTERFACE PREVIEW</span>
+      </div>
+      <div class="shot-card" style="margin-bottom: 18px;">
+        <img src="images/showcase-panorama.png" alt="MotiWall 16:9 桌面全景实景" />
+        <div class="shot-cap">MotiWall 桌面全景实景（右上角 5 卡工作台 + 全屏背景无缝融合）</div>
+      </div>
+      <div class="gallery-grid">
+        <div class="shot-card">
+          <img src="images/showcase-desktop.png" alt="MotiWall 桌面工作台全景" />
+          <div class="shot-cap">ANSV LAB 工作台 + 系统监控 + 音乐歌词同步</div>
+        </div>
+        <div class="shot-card">
+          <img src="images/showcase-settings.png" alt="MotiWall 扩展设置面板" />
+          <div class="shot-cap">双时区天气搜索、360/Bing 壁纸轮换与模式切换</div>
+        </div>
+        <div class="shot-card">
+          <img src="images/showcase-converter.png" alt="29 组工程单位换算速查" />
+          <div class="shot-cap">Gs↔mT / 电机力矩等 29 组工程换算</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-head">
+        <h2>为什么为仿真与硬件工程师做这款桌面工具？</h2>
+        <span class="mono">CORE MODULES</span>
+      </div>
+      <div class="grid">
+        <div class="card">
+          <span class="card-num mono">01 // SOLVER WATCHER</span>
+          <h3>仿真 / 编译进程守望</h3>
+          <p>自动监测 Maxwell、Fluent、HFSS、COMSOL、MAPDL、MATLAB、Python、MSBuild 等进程关键词，桌面实时显示“运行中 / 已完成”与累计耗时。</p>
+        </div>
+        <div class="card">
+          <span class="card-num mono">02 // UNIT CONVERTER</span>
+          <h3>29 组电机与机械单位速查</h3>
+          <p>内置 Gs ↔ mT、kOe ↔ kA/m、gf·cm ↔ mN·m、V/krpm ↔ N·m/A、RPM ↔ rad/s、MPa ↔ psi、dB 等双向一键换算，并可一键呼出系统计算器。</p>
+        </div>
+        <div class="card">
+          <span class="card-num mono">03 // SYSTEM TELEMETRY</span>
+          <h3>硬件负载与多网卡监控</h3>
+          <p>实时显示 CPU 占用与温度、GPU 负载、内存占用、全网卡/VPN 上下行网速及磁盘剩余空间与 I/O 吞吐。</p>
+        </div>
+        <div class="card">
+          <span class="card-num mono">04 // DESKTOP HUB</span>
+          <h3>全球双时区、音乐歌词与便签</h3>
+          <p>支持全球时区与城市天气自动定位、媒体播放控制与歌词频谱、桌面待办便签，以及 360 / Bing 壁纸自动轮换。</p>
+        </div>
+        <div class="card">
+          <span class="card-num mono">05 // ZERO WASTE</span>
+          <h3>极低资源占用与全屏自动休眠</h3>
+          <p>打开游戏、CAD 或仿真软件全屏/窗口遮挡桌面时自动暂停壁纸，CPU/GPU 占用瞬间归零；支持一键关闭音频频谱进一步省电。</p>
+        </div>
+        <div class="card">
+          <span class="card-num mono">06 // MULTI-DISPLAY</span>
+          <h3>多格式壁纸与多屏独立控制</h3>
+          <p>支持 MP4 视频（MPV 硬件解码）、交互式网页、Shadertoy 着色器与景深视差壁纸，支持多显示器独立设置或跨屏拼接。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-head">
+        <h2>30 秒上手：桌面设置与动态壁纸操作演示</h2>
+        <span class="mono">HOW IT WORKS · GIF</span>
+      </div>
+      <div class="grid">
+        <div class="shot-card">
+          <img src="images/desktop-hub-setup.gif" alt="桌面工作台设置与单位换算操作" />
+          <div class="shot-cap"><b>工作台设置</b>：点击右下角“扩展设置”即可开关模块、切换壁纸轮换、搜索城市天气与呼出 29 组工程换算</div>
+        </div>
+        <div class="shot-card">
+          <img src="images/main_preview.gif" alt="在壁纸库中预览与切换桌面壁纸" />
+          <div class="shot-cap"><b>壁纸库与自定义</b>：在主界面实时预览壁纸效果，一键应用或自定义调节壁纸参数</div>
+        </div>
+        <div class="shot-card">
+          <img src="images/main_dragdrop.gif" alt="拖放文件或链接即刻设为壁纸" />
+          <div class="shot-cap"><b>拖放即用</b>：直接把视频、GIF、HTML 或网页链接拖进窗口即可设为桌面壁纸</div>
+        </div>
+        <div class="shot-card">
+          <img src="images/wallpaper_video.gif" alt="高清视频壁纸硬件解码" />
+          <div class="shot-cap"><b>高清视频壁纸</b>：内置 MPV 硬件加速解码，全屏工作/游戏时自动暂停</div>
+        </div>
+        <div class="shot-card">
+          <img src="images/wallpaper_html.gif" alt="交互式网页与时钟壁纸" />
+          <div class="shot-cap"><b>交互式网页壁纸</b>：基于 WebView2 渲染，内存与 GPU 占用极低</div>
+        </div>
+        <div class="shot-card">
+          <img src="images/wallpaper_depth.gif" alt="AI 景深视差壁纸" />
+          <div class="shot-cap"><b>景深视差效果</b>：静态图片也能生成随鼠标移动的 3D 景深视差桌面</div>
+        </div>
+        <div class="shot-card">
+          <img src="images/taskbar_theme.gif" alt="任务栏自适应主题" />
+          <div class="shot-cap"><b>任务栏自适应</b>：自动匹配壁纸色调或切换透明/毛玻璃效果</div>
+        </div>
+        <div class="shot-card">
+          <img src="images/screen_saver.gif" alt="将动态壁纸设为 Windows 屏保" />
+          <div class="shot-cap"><b>一键设作屏保</b>：可将任意动态壁纸同步设为 Windows 屏幕保护程序</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-head">
+        <h2>详细操作指南（从解压到日常使用）</h2>
+        <span class="mono">STEP-BY-STEP GUIDE</span>
+      </div>
+      <div class="steps-list">
+        <div class="step-box">
+          <h3><span class="step-badge mono">STEP 01</span> 解压与启动</h3>
+          <ul>
+            <li><b>选版本下载</b>：公司受管控电脑下载 <code>MotiWall-v1.0.0-win-x64.zip</code>（零依赖）；个人电脑可下 <code>-lite.zip</code>（缺少 .NET 9 时首次打开会自动弹窗引导安装）。</li>
+            <li><b>解压运行</b>：右键“全部解压缩”到固定文件夹，双击 <code>MotiWall.exe</code> 即可启动（请勿在压缩包内直接双击）。</li>
+            <li><b>托盘控制</b>：启动后右下角系统托盘会出现 MotiWall 图标，右键可随时切换壁纸、暂停壁纸、打开主界面或检查更新。</li>
+          </ul>
+        </div>
+        <div class="step-box">
+          <h3><span class="step-badge mono">STEP 02</span> 桌面工作台卡片设置</h3>
+          <ul>
+            <li><b>展开设置</b>：点击桌面右下角 <code>⚙ 扩展设置</code> 按钮，即可弹出悬浮控制面板。</li>
+            <li><b>模块显示/隐藏</b>：点击面板中的 <code>时钟 / 硬件 / ANSV / 音乐 / 便签</code> 按钮，按需开关对应卡片。</li>
+            <li><b>自由拖拽与固定</b>：每张卡片右上角都有 <code>📌</code> 图标；解锁时可任意拖动位置，点亮 <code>📌</code> 即锁定防误触；点击 <code>重置</code> 一键恢复右上角默认排布。</li>
+            <li><b>模式与语言</b>：支持一键切换 <code>ANSV模式 / 通用模式</code>、<code>工业风 / 暗夜风</code> 及 <code>中文 / EN</code>。</li>
+          </ul>
+        </div>
+        <div class="step-box">
+          <h3><span class="step-badge mono">STEP 03</span> 时区、天气与壁纸轮换</h3>
+          <ul>
+            <li><b>全球双时区</b>：在设置面板分别选择“主时间”和“选区时间”的时区（支持单/双时区）。</li>
+            <li><b>城市天气</b>：下拉选择 <code>自动定位</code> 自动获取本地天气，或选 <code>搜索城市</code> 输入中英文地名（如 <code>昆山</code>、<code>Munich</code>）精确匹配。</li>
+            <li><b>壁纸自动切换</b>：选择 <code>360 壁纸（汽车机械 / 极简清新等）</code> 或 <code>Bing 每日壁纸</code>，设定自动更换间隔（如 1 小时），或点 <code>换一张</code> 立即刷新。</li>
+          </ul>
+        </div>
+        <div class="step-box">
+          <h3><span class="step-badge mono">STEP 04</span> 仿真守望、单位换算与视频壁纸</h3>
+          <ul>
+            <li><b>仿真 / 编译守望</b>：在关键词框内填写要盯防的进程名（逗号分隔，默认含 <code>matlab,fluent,maxwell,hfss,comsol,mapdl,python,msbuild</code>）。求解运行时自动显示 <code>运行中</code> 并计时，结束后显示总耗时。</li>
+            <li><b>工程单位速查</b>：输入数值后选择换算项（如 <code>Gs → mT</code>、<code>gf·cm → mN·m</code>），点击 <code>⇄</code> 对调方向，点击 <code>🧮</code> 呼出 Windows 计算器。</li>
+            <li><b>自定义视频/网页壁纸</b>：打开主窗口，把本地 <code>MP4/GIF/HTML</code> 文件或网址直接拖入即可设为壁纸；在“设置 → 常规”中可开启开机自启动。</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-head">
+        <h2>快速上手与运行规格</h2>
+        <span class="mono">SPECIFICATIONS</span>
+      </div>
+      <table class="spec-table">
+        <tr>
+          <th>系统要求</th>
+          <td>Windows 10 / Windows 11 (64 位)，内置 WebView2 运行时支持</td>
+        </tr>
+        <tr>
+          <th>安装方式</th>
+          <td>下载 <code>MotiWall-v1.0.0-win-x64.zip</code> 解压后直接运行 <code>MotiWall.exe</code>，支持一键开启开机自启动</td>
+        </tr>
+        <tr>
+          <th>主题与模式</th>
+          <td>支持 <b>ANSV 模式</b>（含工程工作台）与 <b>通用模式</b>（精简桌面看板），支持中文 / English 实时切换</td>
+        </tr>
+        <tr>
+          <th>开源与技术支持</th>
+          <td>GitHub Issues：<a href="https://github.com/tonychen5577-tech/MotiWall/issues" target="_blank">tonychen5577-tech/MotiWall</a> ｜ 邮件反馈：<a href="mailto:support@ansv.net">support@ansv.net</a> ｜ 更多仿真工具：<a href="https://ansv.net/simulations/?utm_source=motiwalls" target="_blank">ansv.net 在线仿真</a></td>
+        </tr>
+      </table>
+    </section>
+  </main>
+
+  <footer class="container">
+    <div>© ANSV.NET · 微型执行器数值仿真与验证平台</div>
+    <div>
+      <a href="https://ansv.net/?utm_source=motiwalls" target="_blank">ansv.net 主站</a> ·
+      <a href="https://ansv.net/posts/motiwall-desktop-workbench/?utm_source=motiwalls" target="_blank">发布博文</a> ·
+      <a href="https://ansv.net/simulations/?utm_source=motiwalls" target="_blank">在线仿真</a> ·
+      <a href="https://ansv.net/knowledge-base/?utm_source=motiwalls" target="_blank">技术知识库</a>
+    </div>
+  </footer>
+</body>
+</html>
