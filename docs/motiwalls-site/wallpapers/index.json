@@ -9,7 +9,7 @@
       "resolution": "3840x2160",
       "file": "nasa_01.jpg",
       "url": "https://motiwalls.com/wallpapers/nasa_01.jpg",
-      "category": "iss"
+      "category": "cosmos"
     },
     {
       "id": "iss042e146657",
@@ -18,7 +18,7 @@
       "resolution": "3840x2160",
       "file": "nasa_02.jpg",
       "url": "https://motiwalls.com/wallpapers/nasa_02.jpg",
-      "category": "iss"
+      "category": "cosmos"
     },
     {
       "id": "iss059e002710",
@@ -27,7 +27,7 @@
       "resolution": "3840x2160",
       "file": "nasa_03.jpg",
       "url": "https://motiwalls.com/wallpapers/nasa_03.jpg",
-      "category": "iss"
+      "category": "cosmos"
     },
     {
       "id": "iss044e012986",
@@ -36,7 +36,7 @@
       "resolution": "3840x2160",
       "file": "nasa_04.jpg",
       "url": "https://motiwalls.com/wallpapers/nasa_04.jpg",
-      "category": "iss"
+      "category": "cosmos"
     },
     {
       "id": "iss072e159172",
@@ -45,7 +45,7 @@
       "resolution": "3840x2160",
       "file": "nasa_05.jpg",
       "url": "https://motiwalls.com/wallpapers/nasa_05.jpg",
-      "category": "iss"
+      "category": "cosmos"
     },
     {
       "id": "KSC-20191031-PH-GEB01_0003",
@@ -63,7 +63,7 @@
       "resolution": "3840x2160",
       "file": "nasa_07.jpg",
       "url": "https://motiwalls.com/wallpapers/nasa_07.jpg",
-      "category": "iss"
+      "category": "cosmos"
     },
     {
       "id": "PIA06193",
@@ -81,7 +81,7 @@
       "resolution": "3840x2160",
       "file": "nasa_09.jpg",
       "url": "https://motiwalls.com/wallpapers/nasa_09.jpg",
-      "category": "launch"
+      "category": "cosmos"
     },
     {
       "id": "KSC-20250115-PH-FMX01_0004",
@@ -90,7 +90,7 @@
       "resolution": "3840x2160",
       "file": "nasa_10.jpg",
       "url": "https://motiwalls.com/wallpapers/nasa_10.jpg",
-      "category": "launch"
+      "category": "cosmos"
     },
     {
       "id": "GSFC_20171208_Archive_e002153",
@@ -109,19 +109,9 @@
       "en": "ANSV Curated · All 4K"
     },
     {
-      "id": "iss",
-      "zh": "ANSV 精选 · 空间站与地球",
-      "en": "ANSV Curated · ISS & Earth"
-    },
-    {
       "id": "cosmos",
-      "zh": "ANSV 精选 · 深空星云宇宙",
-      "en": "ANSV Curated · Deep Space"
-    },
-    {
-      "id": "launch",
-      "zh": "ANSV 精选 · 航天发射",
-      "en": "ANSV Curated · Launches"
+      "zh": "ANSV 精选 · 宇宙与空间站",
+      "en": "ANSV Curated · Space & ISS"
     }
   ]
 }
