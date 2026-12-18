@@ -10,6 +10,7 @@ using Lively.Views;
 using System;
 using System.Collections.Generic;
 using System.IO;
+using System.IO.Compression;
 using System.Linq;
 
 namespace Lively
@@ -79,6 +80,8 @@ namespace Lively
 
         private void HandleFirstRunOrUpdate(bool showSplash)
         {
+            EnsureDesktopHubInstalled();
+
             // Install any new asset collection if present, do this before restoring wallpaper incase wallpaper is updated.
             if (userSettings.Settings.IsUpdated || userSettings.Settings.IsFirstRun)
             {
@@ -100,17 +103,39 @@ namespace Lively
         private void InstallWallpaperBundles()
         {
             // Install default wallpapers or updates.
+            var wallpaperInstallDir = Path.Combine(userSettings.Settings.WallpaperDir, Constants.CommonPartialPaths.WallpaperInstallDir);
             var maxWallpaper = ZipExtract.ExtractAssetBundle(userSettings.Settings.WallpaperBundleVersion,
                 Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "bundle", "wallpapers"),
-                Path.Combine(userSettings.Settings.WallpaperDir, Constants.CommonPartialPaths.WallpaperInstallDir));
+                wallpaperInstallDir);
             var maxTheme = ZipExtract.ExtractAssetBundle(userSettings.Settings.ThemeBundleVersion,
                 Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "bundle", "themes"),
                 Path.Combine(Constants.CommonPaths.ThemeDir));
+
             if (maxTheme != userSettings.Settings.ThemeBundleVersion || maxWallpaper != userSettings.Settings.WallpaperBundleVersion)
             {
                 userSettings.Settings.WallpaperBundleVersion = maxWallpaper;
                 userSettings.Settings.ThemeBundleVersion = maxTheme;
                 userSettings.Save<SettingsModel>();
+            }
+        }
+
+        private void EnsureDesktopHubInstalled()
+        {
+            // Auto-import MotiWall Desktop Hub if not yet present in library.
+            try
+            {
+                var wallpaperInstallDir = Path.Combine(userSettings.Settings.WallpaperDir, Constants.CommonPartialPaths.WallpaperInstallDir);
+                var hubZip = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "custom-wallpapers", "desktop-hub.zip");
+                var hubTargetDir = Path.Combine(wallpaperInstallDir, "desktop-hub");
+                if (File.Exists(hubZip) && !File.Exists(Path.Combine(hubTargetDir, "LivelyInfo.json")))
+                {
+                    Directory.CreateDirectory(hubTargetDir);
+                    ZipFile.ExtractToDirectory(hubZip, hubTargetDir, true);
+                }
+            }
+            catch (Exception ex)
+            {
+                Logger.Warn($"Failed to auto-install desktop-hub.zip: {ex.Message}");
             }
         }
 

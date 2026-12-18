@@ -62,10 +62,13 @@ namespace Lively.Views
                 return;
             }
 
-            // Detach wallpaper window from this dialogue.
-            WindowUtil.TrySetParent(viewModel.Wallpaper.Handle, IntPtr.Zero);
-            // Move outside visibile region.
-            NativeMethods.SetWindowPos(viewModel.Wallpaper.Handle, 1, -9999, 0, 0, 0, 0x0002);
+            if (viewModel.Wallpaper?.Handle is IntPtr handle && handle != IntPtr.Zero)
+            {
+                // Detach wallpaper window from this dialogue.
+                WindowUtil.TrySetParent(handle, IntPtr.Zero);
+                // Move outside visibile region.
+                NativeMethods.SetWindowPos(handle, 1, -9999, 0, 0, 0, 0x0002);
+            }
         }
 
         private void Window_PreviewKeyDown(object sender, KeyEventArgs e)

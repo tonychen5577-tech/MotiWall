@@ -88,7 +88,7 @@ namespace Lively.Views
 
         private void Window_SizeChanged(object sender, SizeChangedEventArgs e)
         {
-            if (wallpaper is null)
+            if (wallpaper is null || wallpaper.Handle == IntPtr.Zero)
                 return;
 
             var item = PreviewBorder.GetAbsolutePlacement(true);
@@ -112,7 +112,8 @@ namespace Lively.Views
                 return;
 
             //Detach wallpaper window from this dialogue.
-            WindowUtil.TrySetParent(wallpaper.Handle, IntPtr.Zero);
+            if (wallpaper.Handle != IntPtr.Zero)
+                WindowUtil.TrySetParent(wallpaper.Handle, IntPtr.Zero);
             wallpaper.Close();
             wallpaper.Dispose();
         }

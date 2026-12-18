@@ -25,11 +25,14 @@ if (-not $SkipBuild) {
     if ($LASTEXITCODE -ne 0) {
         throw "MSBuild failed with exit code $LASTEXITCODE"
     }
-    if ($Configuration -eq "Release" -and -not $FrameworkDependent) {
-        Write-Host "[1b/3] Publishing self-contained MotiWall & WinUI (win-x64)..." -ForegroundColor Cyan
-        & dotnet publish (Join-Path $RepoRoot "src\Lively\Lively\Lively.csproj") -c Release -r win-x64 --self-contained true /p:Platform=x64
+    if ($Configuration -eq "Release") {
+        $scFlag = if ($FrameworkDependent) { "false" } else { "true" }
+        $coreOutArgs = if ($FrameworkDependent) { @("-o", (Join-Path $RepoRoot "src\Lively\Lively\bin\x64\Release\net9.0-windows10.0.18362.0\win-x64\publish-lite")) } else { @() }
+        $uiOutArgs = if ($FrameworkDependent) { @("-o", (Join-Path $RepoRoot "src\Lively\Lively.UI.WinUI\bin\x64\Release\net9.0-windows10.0.22621.0\win-x64\publish-lite")) } else { @() }
+        Write-Host "[1b/3] Publishing MotiWall & WinUI (win-x64, self-contained=$scFlag)..." -ForegroundColor Cyan
+        & dotnet publish (Join-Path $RepoRoot "src\Lively\Lively\Lively.csproj") -c Release -r win-x64 --self-contained $scFlag /p:Platform=x64 @coreOutArgs
         if ($LASTEXITCODE -ne 0) { throw "dotnet publish Lively failed with exit code $LASTEXITCODE" }
-        & dotnet publish (Join-Path $RepoRoot "src\Lively\Lively.UI.WinUI\Lively.UI.WinUI.csproj") -c Release -r win-x64 --self-contained true /p:Platform=x64
+        & dotnet publish (Join-Path $RepoRoot "src\Lively\Lively.UI.WinUI\Lively.UI.WinUI.csproj") -c Release -r win-x64 --self-contained $scFlag /p:Platform=x64 @uiOutArgs
         if ($LASTEXITCODE -ne 0) { throw "dotnet publish Lively.UI.WinUI failed with exit code $LASTEXITCODE" }
     }
 }
@@ -68,10 +71,11 @@ function Sync-FirstExisting($Candidates, $Target) {
 }
 
 # Core
-if ($Configuration -eq "Release" -and -not $FrameworkDependent) {
-    $CorePublish = Join-Path $RepoRoot "src\Lively\Lively\bin\x64\Release\net9.0-windows10.0.18362.0\win-x64\publish"
+if ($Configuration -eq "Release") {
+    $CorePublishSub = if ($FrameworkDependent) { "publish-lite" } else { "publish" }
+    $CorePublish = Join-Path $RepoRoot "src\Lively\Lively\bin\x64\Release\net9.0-windows10.0.18362.0\win-x64\$CorePublishSub"
     if (-not (Test-Path (Join-Path $CorePublish "MotiWall.exe"))) {
-        throw "Self-contained Core publish not found: $CorePublish"
+        throw "Core publish not found: $CorePublish"
     }
     Remove-Item (Join-Path $OutputDir "win-x64") -Recurse -Force -ErrorAction SilentlyContinue
     Sync-Folder $CorePublish $OutputDir
@@ -85,10 +89,11 @@ if ($Configuration -eq "Release" -and -not $FrameworkDependent) {
 
 # WinUI UI
 $UiDst = Join-Path $OutputDir "plugins\UI"
-if ($Configuration -eq "Release" -and -not $FrameworkDependent) {
-    $UiPublish = Join-Path $RepoRoot "src\Lively\Lively.UI.WinUI\bin\x64\Release\net9.0-windows10.0.22621.0\win-x64\publish"
+if ($Configuration -eq "Release") {
+    $UiPublishSub = if ($FrameworkDependent) { "publish-lite" } else { "publish" }
+    $UiPublish = Join-Path $RepoRoot "src\Lively\Lively.UI.WinUI\bin\x64\Release\net9.0-windows10.0.22621.0\win-x64\$UiPublishSub"
     if (-not (Test-Path (Join-Path $UiPublish "Lively.UI.WinUI.exe"))) {
-        throw "Self-contained UI publish not found: $UiPublish"
+        throw "UI publish not found: $UiPublish"
     }
     Remove-Item (Join-Path $UiDst "win-x64") -Recurse -Force -ErrorAction SilentlyContinue
     Sync-Folder $UiPublish $UiDst

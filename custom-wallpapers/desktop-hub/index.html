@@ -40,34 +40,55 @@
     -webkit-backdrop-filter: blur(12px);
     border: 1px solid var(--border);
     border-radius: 14px;
-    padding: 11px 15px;
+    padding: 9px 13px;
     box-shadow: 0 12px 32px rgba(0, 0, 0, 0.4);
     cursor: grab;
+    user-select: none;
+    -webkit-user-select: none;
   }
+  .card input { user-select: text; -webkit-user-select: text; }
   .card.dragging {
     cursor: grabbing;
     box-shadow: 0 18px 42px rgba(0, 0, 0, 0.6);
     z-index: 200;
   }
+  .card.dragging.snapped {
+    border-color: var(--accent);
+  }
+  @keyframes pinPulse {
+    0%, 100% { transform: scale(1); opacity: 0; }
+    40% { transform: scale(1.35); opacity: 1; color: #ef4444; background: rgba(239, 68, 68, 0.22); border-color: rgba(239, 68, 68, 0.5); }
+  }
+  .pin-btn.hint-locked { animation: pinPulse 0.55s ease; }
   .card.pinned { cursor: default; }
   .pin-btn {
     position: absolute;
     top: 8px;
     right: 8px;
-    background: transparent;
-    border: none;
-    color: rgba(148, 163, 184, 0.45);
+    background: rgba(234, 88, 12, 0.16);
+    border: 1px solid rgba(234, 88, 12, 0.38);
+    color: var(--accent);
     font-size: 11px;
     cursor: pointer;
-    padding: 2px 4px;
-    border-radius: 4px;
-    line-height: 1;
-    transition: color 0.15s ease, background 0.15s ease;
+    padding: 2px 5px;
+    border-radius: 5px;
+    line-height: 1.1;
+    opacity: 0.9;
+    transition: opacity 0.15s ease, color 0.15s ease, background 0.15s ease, border-color 0.15s ease;
   }
-  .pin-btn:hover { color: #e2e8f0; background: rgba(255, 255, 255, 0.1); }
+  .pin-btn:hover { opacity: 1; color: #ffffff; background: rgba(234, 88, 12, 0.32); }
   .card.pinned .pin-btn {
-    color: var(--accent);
-    background: rgba(124, 196, 250, 0.14);
+    opacity: 0;
+    background: transparent;
+    border-color: transparent;
+    color: rgba(226, 232, 240, 0.7);
+  }
+  .card.pinned:hover .pin-btn {
+    opacity: 0.45;
+  }
+  .card.pinned .pin-btn:hover {
+    opacity: 1;
+    background: rgba(255, 255, 255, 0.12);
   }
   /* Avoid expensive per-frame backdrop-filter recomposition on dynamic cards */
   #card-hardware, #card-music {
@@ -93,6 +114,7 @@
     overflow: hidden;
     text-overflow: ellipsis;
   }
+  .sub-clock .clock-label { padding-right: 20px; }
   .clock-time {
     font-size: 32px;
     font-weight: 600;
@@ -102,7 +124,7 @@
   }
   .sub-clock .clock-time { color: var(--accent); }
   .clock-date { margin-top: 4px; font-size: 11px; color: #94a3b8; }
-  .clock-weather { margin-top: 3px; font-size: 11px; color: #cbd5e1; opacity: 0.92; }
+  .clock-weather { margin-top: 3px; font-size: 11px; color: #cbd5e1; opacity: 0.92; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .divider { width: 1px; height: 74px; background: rgba(255, 255, 255, 0.16); flex-shrink: 0; }
 
   /* Hardware Card */
@@ -359,7 +381,7 @@
     gap: 10px;
     flex-direction: column;
     align-items: stretch;
-    width: 340px;
+    width: 392px;
   }
   .controls.open { display: flex; }
   .ctrl-row { display: flex; align-items: center; gap: 6px; position: relative; }
@@ -373,6 +395,7 @@
     font-size: 12px;
     outline: none;
     line-height: 1.3;
+    white-space: nowrap;
   }
   .btn, .cselect-btn { cursor: pointer; }
   .btn:hover:not(:disabled), .cselect-btn:hover { background: #2d3748; }
@@ -392,20 +415,45 @@
   .cselect-btn span { overflow: hidden; text-overflow: ellipsis; }
   .cselect-menu {
     display: none;
+    flex-direction: column;
     position: absolute;
     bottom: calc(100% + 4px);
     left: 0;
     min-width: 100%;
-    max-height: 200px;
-    overflow-y: auto;
     background: #181d27;
     border: 1px solid #475569;
     border-radius: 8px;
     box-shadow: 0 8px 24px rgba(0, 0, 0, 0.7);
     z-index: 10000;
     padding: 4px;
+    overflow: hidden;
   }
-  .cselect.open .cselect-menu { display: block; }
+  .cselect.open .cselect-menu { display: flex; }
+  .cselect-list {
+    max-height: 210px;
+    overflow-y: auto;
+    scrollbar-width: none;
+  }
+  .cselect-list::-webkit-scrollbar { display: none; }
+  #conv-mode-cs .cselect-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(114px, 1fr));
+    gap: 2px;
+    max-height: 280px;
+  }
+  .cselect-nav {
+    width: 100%;
+    background: #111622;
+    color: #94a3b8;
+    border: none;
+    padding: 3px 0;
+    font-size: 10px;
+    cursor: pointer;
+    border-radius: 4px;
+    text-align: center;
+    flex-shrink: 0;
+  }
+  .cselect-nav:hover { background: #263147; color: #fff; }
   .cselect-opt {
     display: block;
     width: 100%;
@@ -420,9 +468,36 @@
     white-space: nowrap;
   }
   .cselect-opt:hover, .cselect-opt.active { background: #2b3648; color: #fff; }
-  .city-custom-row { display: none; align-items: center; gap: 6px; padding-left: 62px; }
+  .city-custom-row { display: none; flex-direction: column; gap: 4px; padding-left: 62px; }
   .city-custom-row.visible { display: flex; }
+  .city-search-bar { display: flex; align-items: center; gap: 6px; width: 100%; }
   .city-input { flex: 1; min-width: 0; }
+  .city-results {
+    display: none;
+    flex-direction: column;
+    gap: 2px;
+    background: #131823;
+    border: 1px solid #3a4559;
+    border-radius: 6px;
+    padding: 3px;
+    max-height: 150px;
+    overflow-y: auto;
+  }
+  .city-results.visible { display: flex; }
+  .city-res-item {
+    text-align: left;
+    background: transparent;
+    border: none;
+    color: #e2e8f0;
+    font-size: 11.5px;
+    padding: 5px 7px;
+    border-radius: 4px;
+    cursor: pointer;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .city-res-item:hover { background: #263147; color: #fff; }
   .module-toggles { display: flex; gap: 6px; flex: 1; }
   .mod-btn {
     flex: 1;
@@ -434,6 +509,7 @@
     font-size: 11px;
     cursor: pointer;
     text-align: center;
+    white-space: nowrap;
   }
   .mod-btn.on {
     color: var(--accent);
@@ -451,6 +527,184 @@
     backdrop-filter: blur(6px);
   }
   .toggle-btn:hover { background: rgba(20, 24, 32, 0.95); color: #fff; }
+
+  /* Disk row & ANSV Lab Card */
+  .disk-row {
+    margin-top: 6px;
+    padding-top: 6px;
+    border-top: 1px dashed rgba(255, 255, 255, 0.08);
+    display: flex;
+    justify-content: space-between;
+    gap: 8px;
+    font-size: 11px;
+    color: #94a3b8;
+    font-variant-numeric: tabular-nums;
+  }
+  .disk-row span:first-child {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .ansv-badge {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 10px;
+    letter-spacing: 0.5px;
+    padding: 2px 6px;
+    border-radius: 4px;
+    background: rgba(234, 88, 12, 0.16);
+    color: #fb923c;
+    border: 1px solid rgba(234, 88, 12, 0.35);
+    text-decoration: none;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+  #ansv-clock-tag {
+    max-width: 145px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-size: 10.5px;
+  }
+  .ansv-section {
+    margin-top: 8px;
+    padding-top: 8px;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+  }
+  .ansv-watcher {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    font-size: 12px;
+  }
+  .ansv-status-pill {
+    padding: 2px 8px;
+    border-radius: 999px;
+    font-size: 11px;
+    background: rgba(148, 163, 184, 0.14);
+    color: #cbd5e1;
+  }
+  .ansv-status-pill.running {
+    background: rgba(34, 197, 94, 0.16);
+    color: #4ade80;
+    border: 1px solid rgba(34, 197, 94, 0.35);
+  }
+  .ansv-status-pill.done {
+    background: rgba(234, 88, 12, 0.18);
+    color: #fb923c;
+    border: 1px solid rgba(234, 88, 12, 0.4);
+  }
+  .ansv-proc-input {
+    margin-top: 6px;
+    width: 100%;
+    background: rgba(15, 23, 42, 0.55);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    color: #e2e8f0;
+    border-radius: 6px;
+    padding: 4px 8px;
+    font-size: 11px;
+    outline: none;
+  }
+  .ansv-conv-row {
+    display: flex;
+    gap: 4px;
+    align-items: center;
+    margin-top: 6px;
+  }
+  .ansv-conv-input {
+    width: 52px;
+    flex-shrink: 0;
+    background: rgba(15, 23, 42, 0.55);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    color: #f8fafc;
+    border-radius: 6px;
+    padding: 4px 5px;
+    font-size: 11.5px;
+    outline: none;
+  }
+  .ansv-conv-input::-webkit-inner-spin-button,
+  .ansv-conv-input::-webkit-outer-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+  }
+  #conv-mode-cs .cselect-btn {
+    padding: 4px 6px;
+    font-size: 11px;
+  }
+  .ansv-conv-out {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 11.5px;
+    color: var(--accent);
+    min-width: 56px;
+    text-align: right;
+    flex-shrink: 0;
+  }
+  .ansv-links {
+    display: flex;
+    justify-content: space-between;
+    gap: 8px;
+    margin-top: 6px;
+    font-size: 11px;
+  }
+  .ansv-links a {
+    color: #93c5fd;
+    text-decoration: none;
+  }
+  .ansv-links a:hover { text-decoration: underline; }
+
+  /* ANSV Industrial Light-Gray Theme */
+  body.theme-ansv {
+    --accent: #ea580c;
+  }
+  body.theme-ansv .card,
+  body.theme-ansv #card-hardware,
+  body.theme-ansv #card-music {
+    background: rgba(243, 244, 246, 0.90);
+    color: #111827;
+    border: 1px solid #d1d5db;
+    box-shadow: 0 10px 28px rgba(15, 23, 42, 0.16);
+  }
+  body.theme-ansv .card-title,
+  body.theme-ansv .clock-label,
+  body.theme-ansv .clock-date,
+  body.theme-ansv .hw-head,
+  body.theme-ansv .net-row,
+  body.theme-ansv .disk-row,
+  body.theme-ansv .track-artist,
+  body.theme-ansv .lyrics-line.next {
+    color: #4b5563;
+  }
+  body.theme-ansv .clock-time,
+  body.theme-ansv .hw-val,
+  body.theme-ansv .track-title,
+  body.theme-ansv .lyrics-line.active,
+  body.theme-ansv .todo-text {
+    color: #111827;
+  }
+  body.theme-ansv .clock-time.alt { color: #ea580c; }
+  body.theme-ansv .bar-bg { background: #e5e7eb; }
+  body.theme-ansv .ansv-section,
+  body.theme-ansv .disk-row { border-color: #d1d5db; }
+  body.theme-ansv .ansv-badge { background: #fff7ed; color: #ea580c; border-color: #fdba74; }
+  body.theme-ansv .ansv-proc-input,
+  body.theme-ansv .ansv-conv-input,
+  body.theme-ansv .ansv-conv-select,
+  body.theme-ansv .todo-input {
+    background: #ffffff;
+    color: #111827;
+    border-color: #d1d5db;
+  }
+  body.theme-ansv .ansv-links a { color: #ea580c; }
+  body.theme-ansv .pin-btn { color: #6b7280; }
+
+  /* Compact layout for small / high-DPI screens */
+  body.compact-layout .card { padding: 7px 11px; border-radius: 11px; }
+  body.compact-layout .clock-time { font-size: 28px; }
+  body.compact-layout .clock-date,
+  body.compact-layout .clock-weather { font-size: 11px; }
+  body.compact-layout .hw-grid { gap: 6px; margin-top: 4px; }
+  body.compact-layout .lyrics-box { margin-top: 4px; padding: 4px 6px; }
+  body.compact-layout .ansv-section { margin-top: 5px; padding-top: 5px; }
 </style>
 </head>
 <body>
@@ -466,8 +720,8 @@
         <div class="clock-date" id="left-date">--</div>
         <div class="clock-weather" id="left-weather">--</div>
       </div>
-      <div class="divider"></div>
-      <div class="clock-box sub-clock">
+      <div class="divider" id="clock-divider"></div>
+      <div class="clock-box sub-clock" id="right-clock-box">
         <div class="clock-label" id="right-label">美国太平洋时间</div>
         <div class="clock-time" id="right-time">00:00:00</div>
         <div class="clock-date" id="right-date">--</div>
@@ -480,7 +734,7 @@
   <div class="card" id="card-hardware">
     <button class="pin-btn" type="button" data-pin="card-hardware" title="固定 / 解锁此卡片位置">📌</button>
     <div class="card-title" style="padding-right: 22px;">
-      <span>SYSTEM MONITOR</span>
+      <span id="hw-card-title">系统监控</span>
       <span id="hw-status">等待系统数据</span>
     </div>
     <div class="hw-grid">
@@ -493,13 +747,17 @@
         <div class="bar-bg"><div class="bar-fill" id="gpu-bar"></div></div>
       </div>
       <div class="hw-item" style="grid-column: span 2;">
-        <div class="hw-head"><span>内存 (RAM)</span><span class="hw-val" id="ram-val">-- / -- GB</span></div>
+        <div class="hw-head"><span id="ram-label">内存 (RAM)</span><span class="hw-val" id="ram-val">-- / -- GB</span></div>
         <div class="bar-bg"><div class="bar-fill" id="ram-bar"></div></div>
       </div>
     </div>
     <div class="net-row">
       <span id="net-down">↓ 0 KB/s</span>
       <span id="net-up">↑ 0 KB/s</span>
+    </div>
+    <div class="disk-row">
+      <span id="disk-free">💾 --</span>
+      <span id="disk-io">I/O 0 KB/s</span>
     </div>
   </div>
 
@@ -533,7 +791,7 @@
   <div class="card" id="card-todo">
     <button class="pin-btn" type="button" data-pin="card-todo" title="固定 / 解锁此卡片位置">📌</button>
     <div class="card-title" style="padding-right: 22px;">
-      <span>NOTES / 待办</span>
+      <span id="todo-card-title">便签 / 待办</span>
       <div style="display:flex;gap:8px;align-items:center;">
         <span id="todo-count">0 待办</span>
         <button class="todo-clear-btn" type="button" id="todo-clear-done">清除已完成</button>
@@ -544,6 +802,35 @@
       <button class="btn" type="button" id="todo-add-btn">+</button>
     </div>
     <div class="todo-list" id="todo-list"></div>
+  </div>
+
+  <!-- 5. ANSV Lab Engineering Hub -->
+  <div class="card" id="card-ansv">
+    <button class="pin-btn" type="button" data-pin="card-ansv" title="固定 / 解锁此卡片位置">📌</button>
+    <div class="card-title" style="padding-right: 22px;">
+      <a class="ansv-badge" id="ansv-card-title" href="https://ansv.net/?utm_source=motiwall" target="_blank">ANSV LAB · 工作台</a>
+      <span id="ansv-clock-tag">待命</span>
+    </div>
+    <div class="ansv-watcher">
+      <span>仿真 / 编译守望</span>
+      <span class="ansv-status-pill" id="sim-status-pill">待命</span>
+    </div>
+    <input type="text" class="ansv-proc-input" id="sim-watch-input" placeholder="监控进程关键词（逗号分隔，如 matlab,ansys,python）" />
+    <div class="ansv-section">
+      <div style="font-size:11px;opacity:0.75;">工程换算速查</div>
+      <div class="ansv-conv-row">
+        <input type="text" inputmode="decimal" class="ansv-conv-input" id="conv-val" value="3000" />
+        <div class="cselect" id="conv-mode-cs"></div>
+        <button class="btn" type="button" id="conv-swap-btn" title="对调换算方向" style="padding:4px 7px;">⇄</button>
+        <span class="ansv-conv-out" id="conv-out">314.16</span>
+        <button class="btn" type="button" id="open-calc-btn" title="打开系统计算器" style="padding:4px 7px;">🧮</button>
+      </div>
+    </div>
+    <div class="ansv-section ansv-links">
+      <a href="https://ansv.net/?utm_source=motiwall" target="_blank">ansv.net 主站</a>
+      <a href="https://ansv.net/knowledge-base/?utm_source=motiwall" target="_blank">技术知识库</a>
+      <a href="https://ansv.net/simulations/?utm_source=motiwall" target="_blank">在线仿真</a>
+    </div>
   </div>
 </div>
 
@@ -556,8 +843,11 @@
       <div class="cselect weather-col" id="left-w-cs"></div>
     </div>
     <div class="city-custom-row" id="left-custom-row">
-      <input type="text" id="left-weather-custom" class="city-input" placeholder="输入城市名如 昆山" />
-      <button class="btn" id="left-custom-apply">确定</button>
+      <div class="city-search-bar">
+        <input type="text" id="left-weather-custom" class="city-input" placeholder="输入城市/区县/英文名 如 昆山、Munich" />
+        <button class="btn" type="button" id="left-custom-apply">搜索</button>
+      </div>
+      <div class="city-results" id="left-city-results"></div>
     </div>
 
     <div class="ctrl-row">
@@ -566,26 +856,40 @@
       <div class="cselect weather-col" id="right-w-cs"></div>
     </div>
     <div class="city-custom-row" id="right-custom-row">
-      <input type="text" id="right-weather-custom" class="city-input" placeholder="输入城市名如 昆山" />
-      <button class="btn" id="right-custom-apply">确定</button>
+      <div class="city-search-bar">
+        <input type="text" id="right-weather-custom" class="city-input" placeholder="输入城市/区县/英文名 如 昆山、Tokyo" />
+        <button class="btn" type="button" id="right-custom-apply">搜索</button>
+      </div>
+      <div class="city-results" id="right-city-results"></div>
     </div>
 
     <div class="ctrl-row">
       <label>背景壁纸</label>
       <div class="cselect" id="bg-mode-cs"></div>
+      <div class="cselect" id="bg-interval-cs" style="flex:0 0 86px;"></div>
       <button class="btn" id="next-bg">换一张</button>
     </div>
 
     <div class="ctrl-row">
-      <label>显示模块</label>
+      <label id="lbl-modules">显示模块</label>
       <div class="module-toggles">
         <button class="mod-btn on" type="button" id="mod-clock">时钟</button>
         <button class="mod-btn on" type="button" id="mod-hardware">硬件</button>
+        <button class="mod-btn on" type="button" id="mod-ansv">ANSV</button>
         <button class="mod-btn on" type="button" id="mod-music">音乐</button>
         <button class="mod-btn on" type="button" id="mod-todo">便签</button>
       </div>
-      <button class="btn" type="button" id="lock-all-btn" title="固定或解锁全部卡片">🔒</button>
-      <button class="btn" type="button" id="reset-pos-btn" title="恢复右上角默认排列">重置</button>
+    </div>
+
+    <div class="ctrl-row">
+      <label id="lbl-layout">界面设置</label>
+      <div class="module-toggles">
+        <button class="btn" type="button" id="profile-toggle-btn" title="切换 通用桌面模式 / ANSV 工程模式" style="padding:5px 7px;">通用模式</button>
+        <button class="btn" type="button" id="lang-toggle-btn" title="Switch Chinese / English" style="padding:5px 7px;">EN</button>
+        <button class="btn" type="button" id="theme-toggle-btn" title="切换 暗夜玻璃 / ANSV 工业极简风格" style="padding:5px 7px;">工业风</button>
+        <button class="btn" type="button" id="lock-all-btn" title="固定或解锁全部卡片" style="padding:5px 7px;">🔒</button>
+        <button class="btn" type="button" id="reset-pos-btn" title="恢复右上角默认排列" style="padding:5px 7px;">重置</button>
+      </div>
     </div>
   </div>
   <button class="toggle-btn" id="toggle-btn">⚙ 扩展设置</button>
@@ -602,14 +906,17 @@
   document.getElementById('btn-next').addEventListener('click', () => sendMediaCmd('media:next'));
 
   // --- Lively API Callbacks ---
+  let hwHasData = false;
   function livelySystemInformation(data) {
     try {
       const info = typeof data === 'string' ? JSON.parse(data) : data;
       if (!info) return;
-      document.getElementById('hw-status').textContent = '实时监控中';
+      hwHasData = true;
+      document.getElementById('hw-status').textContent = hubLang === 'en' ? 'LIVE' : '实时监控中';
 
       const cpu = Math.max(0, Math.min(100, Math.round(info.CurrentCpu || 0)));
-      document.getElementById('cpu-val').textContent = `${cpu}%`;
+      const temp = info.CurrentCpuTemp > 5 ? ` · ${Math.round(info.CurrentCpuTemp)}°C` : '';
+      document.getElementById('cpu-val').textContent = `${cpu}%${temp}`;
       document.getElementById('cpu-bar').style.width = `${cpu}%`;
 
       const gpu = Math.max(0, Math.min(100, Math.round(info.CurrentGpu3D || 0)));
@@ -625,6 +932,13 @@
 
       document.getElementById('net-down').textContent = `↓ ${formatSpeed(info.CurrentNetDown || 0)}`;
       document.getElementById('net-up').textContent = `↑ ${formatSpeed(info.CurrentNetUp || 0)}`;
+
+      if (info.DiskSummary) {
+        document.getElementById('disk-free').textContent = `💾 ${info.DiskSummary}`;
+      }
+      const diskIo = (info.CurrentDiskRead || 0) + (info.CurrentDiskWrite || 0);
+      document.getElementById('disk-io').textContent = `I/O ${formatSpeed(diskIo)}`;
+      updateSimWatcher(info.ActiveEngProcesses || '');
     } catch { }
   }
 
@@ -913,9 +1227,9 @@
     localStorage.setItem(storageKey, String(visible));
   }
 
-  function initModuleToggle(cardId, btnId, storageKey) {
+  function initModuleToggle(cardId, btnId, storageKey, defaultVisible = true) {
     const saved = localStorage.getItem(storageKey);
-    const visible = saved === null ? true : saved === 'true';
+    const visible = saved === null ? defaultVisible : saved === 'true';
     setModuleVisible(cardId, btnId, storageKey, visible);
     document.getElementById(btnId).addEventListener('click', () => {
       const next = document.getElementById(cardId).classList.contains('hidden');
@@ -923,10 +1237,222 @@
     });
   }
 
-  initModuleToggle('card-clock', 'mod-clock', 'lively_show_clock');
-  initModuleToggle('card-hardware', 'mod-hardware', 'lively_show_hardware');
-  initModuleToggle('card-music', 'mod-music', 'lively_show_music');
-  initModuleToggle('card-todo', 'mod-todo', 'lively_show_todo');
+  initModuleToggle('card-clock', 'mod-clock', 'lively_show_clock', true);
+  initModuleToggle('card-hardware', 'mod-hardware', 'lively_show_hardware', true);
+  initModuleToggle('card-music', 'mod-music', 'lively_show_music', true);
+  initModuleToggle('card-todo', 'mod-todo', 'lively_show_todo', true);
+  initModuleToggle('card-ansv', 'mod-ansv', 'lively_show_ansv_v2', true);
+
+  // --- Workspace Profile (General vs ANSV Engineering) ---
+  const PROFILE_KEY = 'lively_hub_profile_v2';
+  const profileBtn = document.getElementById('profile-toggle-btn');
+  function getProfile() {
+    return localStorage.getItem(PROFILE_KEY) || 'ansv';
+  }
+  function applyWorkspaceProfile(profile, switchModules = true) {
+    const isAnsv = profile === 'ansv';
+    try { localStorage.setItem(PROFILE_KEY, isAnsv ? 'ansv' : 'general'); } catch { }
+    if (switchModules) {
+      setModuleVisible('card-ansv', 'mod-ansv', 'lively_show_ansv_v2', isAnsv);
+    }
+    const en = localStorage.getItem('lively_hub_lang_v1') === 'en';
+    profileBtn.textContent = en ? (isAnsv ? 'ANSV' : 'General') : (isAnsv ? 'ANSV模式' : '通用模式');
+    profileBtn.style.borderColor = isAnsv ? 'var(--accent)' : '';
+    profileBtn.style.color = isAnsv ? 'var(--accent)' : '';
+  }
+  applyWorkspaceProfile(getProfile(), false);
+  profileBtn.addEventListener('click', () => {
+    const next = getProfile() === 'ansv' ? 'general' : 'ansv';
+    applyWorkspaceProfile(next, true);
+    if (!cardIds.some(id => loadCardPositions()[id])) applyDefaultCardPositions();
+  });
+
+  // --- ANSV Theme Toggle ---
+  const THEME_STORAGE_KEY = 'lively_ansv_theme_v1';
+  const themeBtn = document.getElementById('theme-toggle-btn');
+  function applyAnsvTheme(on) {
+    document.body.classList.toggle('theme-ansv', !!on);
+    themeBtn.textContent = on ? '暗夜风' : '工业风';
+    try { localStorage.setItem(THEME_STORAGE_KEY, on ? '1' : '0'); } catch { }
+  }
+  applyAnsvTheme(localStorage.getItem(THEME_STORAGE_KEY) === '1');
+  themeBtn.addEventListener('click', () => {
+    applyAnsvTheme(!document.body.classList.contains('theme-ansv'));
+  });
+
+  // --- Simulation / Build Process Watcher ---
+  const SIM_WATCH_KEY = 'lively_sim_watch_v1';
+  const simInput = document.getElementById('sim-watch-input');
+  const simPill = document.getElementById('sim-status-pill');
+  const ansvClockTag = document.getElementById('ansv-clock-tag');
+  simInput.value = localStorage.getItem(SIM_WATCH_KEY) || 'matlab,fluent,maxwell,hfss,comsol,mapdl,python,msbuild';
+  simInput.addEventListener('input', () => {
+    try { localStorage.setItem(SIM_WATCH_KEY, simInput.value); } catch { }
+  });
+
+  let simActiveStart = null;
+  let simLastMatched = '';
+  let lastSimCsv = '';
+  function formatElapsed(ms) {
+    const s = Math.max(0, Math.floor(ms / 1000));
+    const h = Math.floor(s / 3600);
+    const m = Math.floor((s % 3600) / 60);
+    const sec = s % 60;
+    return [h, m, sec].map(v => String(v).padStart(2, '0')).join(':');
+  }
+  function updateSimWatcher(activeCsv) {
+    lastSimCsv = activeCsv || '';
+    const en = typeof hubLang !== 'undefined' && hubLang === 'en';
+    const activeList = activeCsv ? activeCsv.split(',').map(x => x.trim()).filter(Boolean) : [];
+    const keywords = (simInput.value || '').split(',').map(x => x.trim().toLowerCase()).filter(Boolean);
+    const matched = activeList.filter(p => keywords.length === 0 || keywords.some(k => p.toLowerCase().includes(k)));
+    if (matched.length > 0) {
+      if (!simActiveStart) simActiveStart = Date.now();
+      simLastMatched = matched.slice(0, 2).join(', ');
+      const elapsed = formatElapsed(Date.now() - simActiveStart);
+      simPill.className = 'ansv-status-pill running';
+      simPill.textContent = en ? `RUNNING ${elapsed}` : `运行中 ${elapsed}`;
+      ansvClockTag.textContent = en ? 'RUNNING' : '运行中';
+    } else if (simActiveStart) {
+      const totalElapsed = formatElapsed(Date.now() - simActiveStart);
+      simActiveStart = null;
+      simPill.className = 'ansv-status-pill done';
+      simPill.textContent = en ? `DONE (${totalElapsed})` : `已完成 (${totalElapsed})`;
+      ansvClockTag.textContent = en ? 'DONE' : '已完成';
+    } else if (!simPill.classList.contains('done')) {
+      simPill.className = 'ansv-status-pill';
+      simPill.textContent = en ? 'IDLE' : '待命';
+      ansvClockTag.textContent = en ? 'IDLE' : '待命';
+    }
+  }
+
+  // --- Engineering Unit Converter ---
+  const convVal = document.getElementById('conv-val');
+  const convOut = document.getElementById('conv-out');
+  const convSwapBtn = document.getElementById('conv-swap-btn');
+  let convSwapped = false;
+  const CONV_PAIRS = [
+    { value: 'gs_mt', a: 'Gs', b: 'mT', fn: v => v * 0.1, inv: v => v * 10 },
+    { value: 't_gs', a: 'T', b: 'Gs', fn: v => v * 10000, inv: v => v / 10000 },
+    { value: 'koe_kam', a: 'kOe', b: 'kA/m', fn: v => v * 1000 / (4 * Math.PI), inv: v => v * 4 * Math.PI / 1000 },
+    { value: 'am_oe', a: 'A/m', b: 'Oe', fn: v => v * 4 * Math.PI / 1000, inv: v => v * 1000 / (4 * Math.PI) },
+    { value: 'rpm_rad', a: 'RPM', b: 'rad/s', fn: v => v * Math.PI / 30, inv: v => v * 30 / Math.PI },
+    { value: 'hz_rpm', a: 'Hz', b: 'RPM(2P)', fn: v => v * 60, inv: v => v / 60 },
+    { value: 'deg_rad', a: '° (deg)', b: 'rad', fn: v => v * Math.PI / 180, inv: v => v * 180 / Math.PI },
+    { value: 'deg_arcmin', a: '° (deg)', b: 'arcmin(′)', fn: v => v * 60, inv: v => v / 60 },
+    { value: 'n_kgf', a: 'N', b: 'kgf', fn: v => v / 9.80665, inv: v => v * 9.80665 },
+    { value: 'gf_mn', a: 'gf', b: 'mN', fn: v => v * 9.80665, inv: v => v / 9.80665 },
+    { value: 'mnm_nm', a: 'mN·m', b: 'N·m', fn: v => v / 1000, inv: v => v * 1000 },
+    { value: 'gfcm_mnm', a: 'gf·cm', b: 'mN·m', fn: v => v * 0.0980665, inv: v => v / 0.0980665 },
+    { value: 'kgfcm_nm', a: 'kgf·cm', b: 'N·m', fn: v => v * 0.0980665, inv: v => v / 0.0980665 },
+    { value: 'ozin_mnm', a: 'oz·in', b: 'mN·m', fn: v => v * 7.0615518, inv: v => v / 7.0615518 },
+    { value: 'lbfin_nm', a: 'lbf·in', b: 'N·m', fn: v => v * 0.112984829, inv: v => v / 0.112984829 },
+    { value: 'nm_kgfm', a: 'N·m', b: 'kgf·m', fn: v => v / 9.80665, inv: v => v * 9.80665 },
+    { value: 'ke_kt', a: 'V/krpm', b: 'N·m/A', fn: v => v * 30 / (1000 * Math.PI), inv: v => v * 1000 * Math.PI / 30 },
+    { value: 'kgcm2_gcm2', a: 'kg·cm²', b: 'g·cm²', fn: v => v * 1000, inv: v => v / 1000 },
+    { value: 'ms2_g', a: 'm/s²', b: 'g', fn: v => v / 9.80665, inv: v => v * 9.80665 },
+    { value: 'mpa_bar', a: 'MPa', b: 'bar', fn: v => v * 10, inv: v => v / 10 },
+    { value: 'mpa_psi', a: 'MPa', b: 'psi', fn: v => v * 145.037738, inv: v => v / 145.037738 },
+    { value: 'kpa_psi', a: 'kPa', b: 'psi', fn: v => v * 0.145037738, inv: v => v / 0.145037738 },
+    { value: 'kw_hp', a: 'kW', b: 'HP', fn: v => v * 1.341022, inv: v => v / 1.341022 },
+    { value: 'mm_in', a: 'mm', b: 'inch', fn: v => v / 25.4, inv: v => v * 25.4 },
+    { value: 'mm_mil', a: 'mm', b: 'mil', fn: v => v / 0.0254, inv: v => v * 0.0254 },
+    { value: 'db_ratio', a: 'dB(幅值)', b: '幅值比', fn: v => Math.pow(10, v / 20), inv: v => v > 0 ? 20 * Math.log10(v) : NaN },
+    { value: 'db_pow', a: 'dB(功率)', b: '功率比', fn: v => Math.pow(10, v / 10), inv: v => v > 0 ? 10 * Math.log10(v) : NaN },
+    { value: 'c_k', a: '°C', b: 'K', fn: v => v + 273.15, inv: v => v - 273.15 },
+    { value: 'c_f', a: '°C', b: '°F', fn: v => v * 9 / 5 + 32, inv: v => (v - 32) * 5 / 9 }
+  ];
+  const convOptions = CONV_PAIRS.map(p => ({ value: p.value, label: `${p.a} → ${p.b}` }));
+  const convModeSelect = createCustomSelect('conv-mode-cs', convOptions, 'rpm_rad', () => {
+    refreshConvLabels();
+    updateConverter();
+  });
+  function refreshConvLabels() {
+    const cs = document.getElementById('conv-mode-cs');
+    const btnSpan = cs.querySelector('.cselect-btn span');
+    const activePair = CONV_PAIRS.find(p => p.value === convModeSelect.value) || CONV_PAIRS[0];
+    if (btnSpan) btnSpan.textContent = convSwapped ? `${activePair.b} → ${activePair.a}` : `${activePair.a} → ${activePair.b}`;
+    cs.querySelectorAll('.cselect-opt').forEach(opt => {
+      const p = CONV_PAIRS.find(x => x.value === opt.dataset.val);
+      if (p) opt.textContent = convSwapped ? `${p.b} → ${p.a}` : `${p.a} → ${p.b}`;
+    });
+    convSwapBtn.style.borderColor = convSwapped ? 'var(--accent)' : '';
+    convSwapBtn.style.color = convSwapped ? 'var(--accent)' : '';
+  }
+  convSwapBtn.addEventListener('click', () => {
+    convSwapped = !convSwapped;
+    refreshConvLabels();
+    updateConverter();
+  });
+  function updateConverter() {
+    const v = parseFloat(convVal.value);
+    const pair = CONV_PAIRS.find(p => p.value === convModeSelect.value) || CONV_PAIRS[0];
+    const res = Number.isNaN(v) ? NaN : (convSwapped ? pair.inv(v) : pair.fn(v));
+    if (Number.isNaN(res)) { convOut.textContent = '--'; return; }
+    convOut.textContent = Math.abs(res) >= 10000 || (Math.abs(res) > 0 && Math.abs(res) < 0.01)
+      ? res.toExponential(3)
+      : res.toFixed(3).replace(/\.?0+$/, '');
+  }
+  convVal.addEventListener('input', updateConverter);
+  updateConverter();
+
+  document.getElementById('open-calc-btn').addEventListener('click', () => sendMediaCmd('app:calc'));
+
+  // --- Multi-Language (ZH / EN) ---
+  const HUB_LANG_KEY = 'lively_hub_lang_v1';
+  let hubLang = localStorage.getItem(HUB_LANG_KEY) || 'zh';
+  const langToggleBtn = document.getElementById('lang-toggle-btn');
+  function applyHubLanguage(lang) {
+    hubLang = lang === 'en' ? 'en' : 'zh';
+    try { localStorage.setItem(HUB_LANG_KEY, hubLang); } catch { }
+    const en = hubLang === 'en';
+    langToggleBtn.textContent = en ? '中文' : 'EN';
+    document.getElementById('toggle-btn').textContent = en ? '⚙ Settings' : '⚙ 扩展设置';
+    document.getElementById('lbl-modules').textContent = en ? 'Modules' : '显示模块';
+    document.getElementById('lbl-layout').textContent = en ? 'Layout' : '界面设置';
+    const isAnsvProf = (localStorage.getItem('lively_hub_profile_v1') || 'general') === 'ansv';
+    document.getElementById('profile-toggle-btn').textContent = en ? (isAnsvProf ? 'ANSV' : 'General') : (isAnsvProf ? 'ANSV模式' : '通用模式');
+    if (window.__bgModeReady) refreshBgModeLabels(en);
+    if (window.__bgIntervalReady) refreshBgIntervalLabels(en);
+    document.getElementById('mod-clock').textContent = en ? 'Clock' : '时钟';
+    document.getElementById('mod-hardware').textContent = en ? 'Stats' : '硬件';
+    document.getElementById('mod-music').textContent = en ? 'Music' : '音乐';
+    document.getElementById('mod-todo').textContent = en ? 'Notes' : '便签';
+    document.getElementById('reset-pos-btn').textContent = en ? 'Reset' : '重置';
+    document.getElementById('next-bg').textContent = en ? 'Next' : '换一张';
+    document.getElementById('todo-clear-done').textContent = en ? 'Clear Done' : '清除已完成';
+    document.getElementById('todo-input').placeholder = en ? 'Add a todo or note...' : '输入待办或便签，回车添加...';
+    document.getElementById('sim-watch-input').placeholder = en ? 'Process keywords (e.g. matlab,ansys)' : '监控进程关键词（逗号分隔，如 matlab,ansys,python）';
+    const isAnsv = document.body.classList.contains('theme-ansv');
+    themeBtn.textContent = en ? (isAnsv ? 'Dark' : 'ANSV') : (isAnsv ? '暗夜风' : '工业风');
+    const hwTitleEl = document.getElementById('hw-card-title');
+    if (hwTitleEl) hwTitleEl.textContent = en ? 'SYSTEM MONITOR' : '系统监控';
+    const hwStatusEl = document.getElementById('hw-status');
+    if (hwStatusEl) hwStatusEl.textContent = en ? (hwHasData ? 'LIVE' : 'Waiting...') : (hwHasData ? '实时监控中' : '等待系统数据');
+    const ramLabelEl = document.getElementById('ram-label');
+    if (ramLabelEl) ramLabelEl.textContent = en ? 'RAM' : '内存 (RAM)';
+    const specBtnEl = document.getElementById('btn-spec');
+    if (specBtnEl) specBtnEl.textContent = en ? 'Spec' : '频谱';
+    const todoTitleEl = document.getElementById('todo-card-title');
+    if (todoTitleEl) todoTitleEl.textContent = en ? 'NOTES / TODO' : '便签 / 待办';
+    const ansvTitleEl = document.getElementById('ansv-card-title');
+    if (ansvTitleEl) ansvTitleEl.textContent = en ? 'ANSV LAB · WORKBENCH' : 'ANSV LAB · 工作台';
+    if (typeof updateSimWatcher === 'function') updateSimWatcher(lastSimCsv);
+    if (window.__todosReady && typeof renderTodos === 'function') renderTodos();
+    const simTitleEl = document.querySelector('.ansv-watcher > span:first-child');
+    if (simTitleEl) simTitleEl.textContent = en ? 'Sim / Build Watcher' : '仿真 / 编译守望';
+    const convTitleEl = document.querySelector('#card-ansv .ansv-section > div');
+    if (convTitleEl) convTitleEl.textContent = en ? 'Engineering Converter' : '工程换算速查';
+    const links = document.querySelectorAll('#card-ansv .ansv-links a');
+    if (links.length >= 3) {
+      links[0].textContent = en ? 'ansv.net' : 'ansv.net 主站';
+      links[1].textContent = en ? 'Knowledge Base' : '技术知识库';
+      links[2].textContent = en ? 'Simulations' : '在线仿真';
+    }
+    if (window.__pinsReady && typeof applyCardPins === 'function') applyCardPins();
+  }
+  langToggleBtn.addEventListener('click', () => applyHubLanguage(hubLang === 'zh' ? 'en' : 'zh'));
+  applyHubLanguage(hubLang);
 
   function livelyPropertyListener(name, val) {
     if (name === 'showClock') setModuleVisible('card-clock', 'mod-clock', 'lively_show_clock', !!val);
@@ -943,6 +1469,7 @@
     todoItems = JSON.parse(localStorage.getItem(TODO_STORAGE_KEY) || '[]');
     if (!Array.isArray(todoItems)) todoItems = [];
   } catch { todoItems = []; }
+  window.__todosReady = true;
 
   function saveTodos() {
     try { localStorage.setItem(TODO_STORAGE_KEY, JSON.stringify(todoItems)); } catch { }
@@ -953,7 +1480,7 @@
     const countEl = document.getElementById('todo-count');
     listEl.innerHTML = '';
     const activeCount = todoItems.filter(x => !x.done).length;
-    countEl.textContent = `${activeCount} 待办`;
+    countEl.textContent = hubLang === 'en' ? `${activeCount} tasks` : `${activeCount} 待办`;
 
     todoItems.forEach((item, idx) => {
       const row = document.createElement('div');
@@ -1015,12 +1542,20 @@
   renderTodos();
 
   // --- Free-Drag Card Positioning ---
-  const POS_STORAGE_KEY = 'lively_card_pos_v1';
-  const PIN_STORAGE_KEY = 'lively_card_pinned_v1';
-  const cardIds = ['card-clock', 'card-hardware', 'card-music', 'card-todo'];
+  const POS_STORAGE_KEY = 'lively_card_pos_v5';
+  const PIN_STORAGE_KEY = 'lively_card_pinned_v2';
+  const cardIds = ['card-clock', 'card-hardware', 'card-ansv', 'card-music', 'card-todo'];
 
   function loadCardPins() {
-    try { return JSON.parse(localStorage.getItem(PIN_STORAGE_KEY) || '{}'); } catch { return {}; }
+    try {
+      const raw = localStorage.getItem(PIN_STORAGE_KEY);
+      if (raw === null) {
+        const defaults = {};
+        cardIds.forEach(id => { defaults[id] = true; });
+        return defaults;
+      }
+      return JSON.parse(raw || '{}');
+    } catch { return {}; }
   }
 
   function saveCardPins(pinMap) {
@@ -1035,10 +1570,18 @@
       if (!el) continue;
       const isPinned = !!pins[id];
       el.classList.toggle('pinned', isPinned);
+      const pinBtn = el.querySelector('.pin-btn');
+      if (pinBtn) {
+        pinBtn.textContent = isPinned ? '🔒' : '🔓';
+        pinBtn.title = isPinned ? '已锁定（点击解锁后可拖动）' : '已解锁（可自由拖动，点击锁定）';
+      }
       if (!isPinned) allPinned = false;
     }
     const lockAllBtn = document.getElementById('lock-all-btn');
-    if (lockAllBtn) lockAllBtn.textContent = allPinned ? '🔓' : '🔒';
+    if (lockAllBtn) {
+      const en = typeof hubLang !== 'undefined' && hubLang === 'en';
+      lockAllBtn.textContent = allPinned ? (en ? '🔓 Unlock' : '🔓 解锁') : (en ? '🔒 Lock' : '🔒 锁定');
+    }
   }
 
   function loadCardPositions() {
@@ -1050,14 +1593,24 @@
   }
 
   function applyDefaultCardPositions() {
-    let top = 20;
+    document.body.classList.remove('compact-layout');
+    let totalH = 12;
+    for (const id of cardIds) {
+      const el = document.getElementById(id);
+      if (el && !el.classList.contains('hidden')) totalH += el.offsetHeight + 6;
+    }
+    if (totalH > window.innerHeight - 28) {
+      document.body.classList.add('compact-layout');
+    }
+
+    let top = 12;
     const rightMargin = 20;
-    const gap = 8;
+    const gap = document.body.classList.contains('compact-layout') ? 5 : 6;
     for (const id of cardIds) {
       const el = document.getElementById(id);
       if (!el) continue;
-      const left = Math.max(8, window.innerWidth - el.offsetWidth - rightMargin);
-      el.style.left = `${left}px`;
+      el.style.left = 'auto';
+      el.style.right = `${rightMargin}px`;
       el.style.top = `${top}px`;
       if (!el.classList.contains('hidden')) {
         top += el.offsetHeight + gap;
@@ -1071,22 +1624,46 @@
       applyDefaultCardPositions();
     }
   });
+  if (typeof ResizeObserver !== 'undefined') {
+    let roTimer = null;
+    const cardRO = new ResizeObserver(() => {
+      if (cardIds.some(id => loadCardPositions()[id])) return;
+      clearTimeout(roTimer);
+      roTimer = setTimeout(applyDefaultCardPositions, 30);
+    });
+    cardIds.forEach(id => {
+      const el = document.getElementById(id);
+      if (el) cardRO.observe(el);
+    });
+  }
 
   function initCardDrag() {
     const saved = loadCardPositions();
     const hasAnySaved = cardIds.some(id => saved[id]);
     if (!hasAnySaved) {
       applyDefaultCardPositions();
+      [250, 800, 1500].forEach(ms => setTimeout(() => {
+        if (!cardIds.some(id => loadCardPositions()[id])) {
+          applyDefaultCardPositions();
+        }
+      }, ms));
     } else {
       applyDefaultCardPositions();
       for (const id of cardIds) {
         const el = document.getElementById(id);
         const p = saved[id];
-        if (el && p && typeof p.left === 'number' && typeof p.top === 'number') {
-          const maxL = Math.max(8, window.innerWidth - el.offsetWidth - 8);
+        if (el && p && typeof p.top === 'number') {
           const maxT = Math.max(8, window.innerHeight - el.offsetHeight - 8);
-          el.style.left = `${Math.min(maxL, Math.max(8, p.left))}px`;
           el.style.top = `${Math.min(maxT, Math.max(8, p.top))}px`;
+          if (typeof p.right === 'number') {
+            const maxR = Math.max(8, window.innerWidth - el.offsetWidth - 8);
+            el.style.left = 'auto';
+            el.style.right = `${Math.min(maxR, Math.max(8, p.right))}px`;
+          } else if (typeof p.left === 'number') {
+            const maxL = Math.max(8, window.innerWidth - el.offsetWidth - 8);
+            el.style.right = 'auto';
+            el.style.left = `${Math.min(maxL, Math.max(8, p.left))}px`;
+          }
         }
       }
     }
@@ -1098,23 +1675,82 @@
       let startX = 0, startY = 0, origL = 0, origT = 0;
 
       el.addEventListener('mousedown', (e) => {
-        if (el.classList.contains('pinned')) return;
         if (e.button !== 0 || e.target.closest('button, input, a, .cselect')) return;
+        if (el.classList.contains('pinned')) {
+          const pinBtn = el.querySelector('.pin-btn');
+          if (pinBtn) {
+            pinBtn.classList.remove('hint-locked');
+            void pinBtn.offsetWidth;
+            pinBtn.classList.add('hint-locked');
+          }
+          return;
+        }
         dragging = true;
         startX = e.clientX;
         startY = e.clientY;
-        origL = parseFloat(el.style.left) || el.getBoundingClientRect().left;
-        origT = parseFloat(el.style.top) || el.getBoundingClientRect().top;
+        origL = el.getBoundingClientRect().left;
+        origT = el.getBoundingClientRect().top;
         el.classList.add('dragging');
         e.preventDefault();
       });
 
       window.addEventListener('mousemove', (e) => {
         if (!dragging) return;
-        const maxL = Math.max(8, window.innerWidth - el.offsetWidth - 8);
-        const maxT = Math.max(8, window.innerHeight - el.offsetHeight - 8);
-        const nextL = Math.min(maxL, Math.max(8, origL + (e.clientX - startX)));
-        const nextT = Math.min(maxT, Math.max(8, origT + (e.clientY - startY)));
+        const myW = el.offsetWidth;
+        const myH = el.offsetHeight;
+        const maxL = Math.max(8, window.innerWidth - myW - 8);
+        const maxT = Math.max(8, window.innerHeight - myH - 8);
+        let nextL = Math.min(maxL, Math.max(8, origL + (e.clientX - startX)));
+        let nextT = Math.min(maxT, Math.max(8, origT + (e.clientY - startY)));
+
+        const gap = document.body.classList.contains('compact-layout') ? 5 : 6;
+        let snappedX = false;
+        let snappedY = false;
+
+        // 1. Snap horizontally to right margin (20px) or sibling cards
+        const defaultL = Math.max(8, window.innerWidth - myW - 20);
+        if (Math.abs(nextL - defaultL) <= 14) {
+          nextL = defaultL;
+          snappedX = true;
+        } else {
+          let bestDistX = 13;
+          for (const otherId of cardIds) {
+            if (otherId === id) continue;
+            const other = document.getElementById(otherId);
+            if (!other || other.classList.contains('hidden')) continue;
+            const oRect = other.getBoundingClientRect();
+            const dL = Math.abs(nextL - oRect.left);
+            if (dL < bestDistX) { bestDistX = dL; nextL = oRect.left; snappedX = true; }
+          }
+          if (!snappedX) nextL = Math.round(nextL / 8) * 8;
+        }
+
+        // 2. Snap vertically to top margin (12px) or equal-gap above/below sibling cards
+        if (Math.abs(nextT - 12) <= 12) {
+          nextT = 12;
+          snappedY = true;
+        } else {
+          let bestDistY = 13;
+          let snapY = nextT;
+          for (const otherId of cardIds) {
+            if (otherId === id) continue;
+            const other = document.getElementById(otherId);
+            if (!other || other.classList.contains('hidden')) continue;
+            const oRect = other.getBoundingClientRect();
+            const belowT = oRect.bottom + gap;
+            const aboveT = oRect.top - myH - gap;
+            const alignT = oRect.top;
+            if (Math.abs(nextT - belowT) < bestDistY) { bestDistY = Math.abs(nextT - belowT); snapY = belowT; snappedY = true; }
+            if (Math.abs(nextT - aboveT) < bestDistY) { bestDistY = Math.abs(nextT - aboveT); snapY = aboveT; snappedY = true; }
+            if (Math.abs(nextT - alignT) < bestDistY) { bestDistY = Math.abs(nextT - alignT); snapY = alignT; snappedY = true; }
+          }
+          nextT = snappedY ? snapY : Math.round(nextT / 8) * 8;
+        }
+
+        nextL = Math.min(maxL, Math.max(8, nextL));
+        nextT = Math.min(maxT, Math.max(8, nextT));
+        el.classList.toggle('snapped', snappedX || snappedY);
+        el.style.right = 'auto';
         el.style.left = `${nextL}px`;
         el.style.top = `${nextT}px`;
       });
@@ -1122,9 +1758,13 @@
       window.addEventListener('mouseup', () => {
         if (!dragging) return;
         dragging = false;
-        el.classList.remove('dragging');
+        el.classList.remove('dragging', 'snapped');
         const map = loadCardPositions();
-        map[id] = { left: parseFloat(el.style.left) || 0, top: parseFloat(el.style.top) || 0 };
+        const curLeft = parseFloat(el.style.left);
+        const rightVal = !isNaN(curLeft) ? Math.max(8, Math.round(window.innerWidth - (curLeft + el.offsetWidth))) : 20;
+        map[id] = { right: rightVal, top: parseFloat(el.style.top) || 0 };
+        el.style.left = 'auto';
+        el.style.right = `${rightVal}px`;
         saveCardPositions(map);
       });
     }
@@ -1157,20 +1797,74 @@
     applyDefaultCardPositions();
   });
 
+  window.__pinsReady = true;
   applyCardPins();
   initCardDrag();
 
   // --- Clock, Weather & Wallpaper Controls ---
   const zones = [
-    { tz: "Asia/Shanghai", name: "北京时间 (中国标准时间)" },
-    { tz: "America/Los_Angeles", name: "美国太平洋时间 (洛杉矶)" },
-    { tz: "America/New_York", name: "美国东部时间 (纽约)" },
-    { tz: "America/Chicago", name: "美国中部时间 (芝加哥)" },
-    { tz: "Europe/London", name: "英国时间 (伦敦)" },
-    { tz: "Europe/Berlin", name: "欧洲中部时间 (柏林)" },
-    { tz: "Asia/Tokyo", name: "日本时间 (东京)" },
-    { tz: "Asia/Singapore", name: "新加坡时间" },
-    { tz: "Australia/Sydney", name: "澳大利亚东部时间 (悉尼)" }
+    { tz: "Asia/Shanghai", name: "UTC+08 北京时间 (中国标准时间)" },
+    { tz: "America/Los_Angeles", name: "UTC-08 美国太平洋时间 (洛杉矶)" },
+    { tz: "America/New_York", name: "UTC-05 美国东部时间 (纽约)" },
+    { tz: "America/Chicago", name: "UTC-06 美国中部时间 (芝加哥)" },
+    { tz: "Europe/London", name: "UTC+00 英国时间 (伦敦)" },
+    { tz: "Europe/Berlin", name: "UTC+01 欧洲中部时间 (柏林/巴黎)" },
+    { tz: "Asia/Tokyo", name: "UTC+09 日本时间 (东京)" },
+    { tz: "Asia/Singapore", name: "UTC+08 新加坡时间" },
+    { tz: "Australia/Sydney", name: "UTC+10 澳大利亚东部 (悉尼)" },
+    { tz: "Pacific/Midway", name: "UTC-11 中途岛 / 萨摩亚" },
+    { tz: "Pacific/Honolulu", name: "UTC-10 夏威夷 (檀香山)" },
+    { tz: "America/Anchorage", name: "UTC-09 阿拉斯加 (安克雷奇)" },
+    { tz: "America/Denver", name: "UTC-07 美国山地时间 (丹佛)" },
+    { tz: "America/Phoenix", name: "UTC-07 亚利桑那 (菲尼克斯)" },
+    { tz: "America/Mexico_City", name: "UTC-06 墨西哥城" },
+    { tz: "America/Toronto", name: "UTC-05 加拿大东部 (多伦多)" },
+    { tz: "America/Bogota", name: "UTC-05 哥伦比亚 (波哥大)" },
+    { tz: "America/Halifax", name: "UTC-04 加拿大大西洋 (哈利法克斯)" },
+    { tz: "America/Santiago", name: "UTC-04 智利 (圣地亚哥)" },
+    { tz: "America/Sao_Paulo", name: "UTC-03 巴西 (圣保罗)" },
+    { tz: "America/Argentina/Buenos_Aires", name: "UTC-03 阿根廷 (布宜诺斯艾利斯)" },
+    { tz: "Atlantic/Azores", name: "UTC-01 亚速尔群岛" },
+    { tz: "UTC", name: "UTC+00 世界协调时 (UTC)" },
+    { tz: "Europe/Lisbon", name: "UTC+00 葡萄牙 (里斯本)" },
+    { tz: "Africa/Casablanca", name: "UTC+01 摩洛哥 (卡萨布兰卡)" },
+    { tz: "Europe/Zurich", name: "UTC+01 瑞士 (苏黎世)" },
+    { tz: "Europe/Rome", name: "UTC+01 意大利 (罗马)" },
+    { tz: "Europe/Stockholm", name: "UTC+01 瑞典 (斯德哥尔摩)" },
+    { tz: "Africa/Lagos", name: "UTC+01 西非时间 (拉各斯)" },
+    { tz: "Europe/Athens", name: "UTC+02 希腊 (雅典)" },
+    { tz: "Africa/Cairo", name: "UTC+02 埃及 (开罗)" },
+    { tz: "Africa/Johannesburg", name: "UTC+02 南非 (约翰内斯堡)" },
+    { tz: "Asia/Jerusalem", name: "UTC+02 以色列 (耶路撒冷)" },
+    { tz: "Europe/Moscow", name: "UTC+03 俄罗斯 (莫斯科)" },
+    { tz: "Europe/Istanbul", name: "UTC+03 土耳其 (伊斯坦布尔)" },
+    { tz: "Asia/Riyadh", name: "UTC+03 沙特阿拉伯 (利雅得)" },
+    { tz: "Africa/Nairobi", name: "UTC+03 东非时间 (内罗毕)" },
+    { tz: "Asia/Tehran", name: "UTC+03:30 伊朗 (德黑兰)" },
+    { tz: "Asia/Dubai", name: "UTC+04 阿联酋 (迪拜)" },
+    { tz: "Asia/Baku", name: "UTC+04 阿塞拜疆 (巴库)" },
+    { tz: "Asia/Kabul", name: "UTC+04:30 阿富汗 (喀布尔)" },
+    { tz: "Asia/Karachi", name: "UTC+05 巴基斯坦 (卡拉奇)" },
+    { tz: "Asia/Tashkent", name: "UTC+05 乌兹别克斯坦 (塔什干)" },
+    { tz: "Asia/Kolkata", name: "UTC+05:30 印度 (新德里/孟买)" },
+    { tz: "Asia/Kathmandu", name: "UTC+05:45 尼泊尔 (加德满都)" },
+    { tz: "Asia/Dhaka", name: "UTC+06 孟加拉国 (达卡)" },
+    { tz: "Asia/Almaty", name: "UTC+06 哈萨克斯坦 (阿拉木图)" },
+    { tz: "Asia/Yangon", name: "UTC+06:30 缅甸 (仰光)" },
+    { tz: "Asia/Bangkok", name: "UTC+07 泰国 (曼谷)" },
+    { tz: "Asia/Ho_Chi_Minh", name: "UTC+07 越南 (胡志明市)" },
+    { tz: "Asia/Jakarta", name: "UTC+07 印尼西部 (雅加达)" },
+    { tz: "Asia/Hong_Kong", name: "UTC+08 中国香港" },
+    { tz: "Asia/Taipei", name: "UTC+08 中国台北" },
+    { tz: "Asia/Kuala_Lumpur", name: "UTC+08 马来西亚 (吉隆坡)" },
+    { tz: "Australia/Perth", name: "UTC+08 澳大利亚西部 (珀斯)" },
+    { tz: "Asia/Seoul", name: "UTC+09 韩国 (首尔)" },
+    { tz: "Australia/Adelaide", name: "UTC+09:30 澳大利亚中部 (阿德莱德)" },
+    { tz: "Pacific/Guam", name: "UTC+10 关岛" },
+    { tz: "Pacific/Noumea", name: "UTC+11 新喀里多尼亚" },
+    { tz: "Pacific/Auckland", name: "UTC+12 新西兰 (奥克兰)" },
+    { tz: "Pacific/Tongatapu", name: "UTC+13 汤加" },
+    { tz: "Pacific/Kiritimati", name: "UTC+14 基里巴斯" }
   ];
 
   const controlsPanel = document.getElementById('controls-panel');
@@ -1205,30 +1899,67 @@
     btn.append(labelSpan, arrowSpan);
     const menu = document.createElement('div');
     menu.className = 'cselect-menu';
+    const listEl = document.createElement('div');
+    listEl.className = 'cselect-list';
+    const useNav = options.length > 7 && containerId !== 'conv-mode-cs';
+    let navUp = null, navDown = null;
+    if (useNav) {
+      navUp = document.createElement('button');
+      navUp.type = 'button';
+      navUp.className = 'cselect-nav';
+      navUp.textContent = '▲ 上翻';
+      navUp.addEventListener('click', (e) => { e.stopPropagation(); listEl.scrollTop -= 96; });
+      menu.appendChild(navUp);
+    }
+    menu.appendChild(listEl);
+    if (useNav) {
+      navDown = document.createElement('button');
+      navDown.type = 'button';
+      navDown.className = 'cselect-nav';
+      navDown.textContent = '▼ 下翻';
+      navDown.addEventListener('click', (e) => { e.stopPropagation(); listEl.scrollTop += 96; });
+      menu.appendChild(navDown);
+    }
+    menu.addEventListener('wheel', (e) => {
+      e.preventDefault();
+      e.stopPropagation();
+      listEl.scrollTop += e.deltaY;
+    }, { passive: false });
+
     let currentVal = initialVal;
+    let opts = options;
+    function renderOptButtons() {
+      listEl.innerHTML = '';
+      opts.forEach(o => {
+        const optBtn = document.createElement('button');
+        optBtn.type = 'button';
+        optBtn.className = 'cselect-opt';
+        optBtn.textContent = o.label;
+        optBtn.dataset.val = o.value;
+        optBtn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          closeAllSelects();
+          state.setValue(o.value, false);
+        });
+        listEl.appendChild(optBtn);
+      });
+    }
     const state = {
       get value() { return currentVal; },
       setValue(val, silent = true) {
         currentVal = val;
-        const found = options.find(o => o.value === val) || options[0];
+        const found = opts.find(o => o.value === val) || opts[0];
         if (found) labelSpan.textContent = found.label;
-        menu.querySelectorAll('.cselect-opt').forEach(opt => opt.classList.toggle('active', opt.dataset.val === val));
+        listEl.querySelectorAll('.cselect-opt').forEach(opt => opt.classList.toggle('active', opt.dataset.val === val));
         if (!silent && onChange) onChange(val);
+      },
+      setOptions(newOptions) {
+        opts = newOptions;
+        renderOptButtons();
+        state.setValue(currentVal, true);
       }
     };
-    options.forEach(o => {
-      const optBtn = document.createElement('button');
-      optBtn.type = 'button';
-      optBtn.className = 'cselect-opt';
-      optBtn.textContent = o.label;
-      optBtn.dataset.val = o.value;
-      optBtn.addEventListener('click', (e) => {
-        e.stopPropagation();
-        closeAllSelects();
-        state.setValue(o.value, false);
-      });
-      menu.appendChild(optBtn);
-    });
+    renderOptButtons();
     btn.addEventListener('click', (e) => {
       e.stopPropagation();
       const willOpen = !container.classList.contains('open');
@@ -1241,38 +1972,171 @@
   }
 
   const zoneOptions = zones.map(z => ({ value: `${z.tz}|${z.name}`, label: z.name }));
+  const rightZoneOptions = [{ value: 'single|单时区', label: '🚫 关闭 (只显示主时间)' }, ...zoneOptions];
   const leftSelect = createCustomSelect('left-tz-cs', zoneOptions,
     localStorage.getItem('lively_left_tz') || "Asia/Shanghai|北京时间 (中国标准时间)",
     (val) => { localStorage.setItem('lively_left_tz', val); updateClocks(); refreshWeather(false); }
   );
-  const rightSelect = createCustomSelect('right-tz-cs', zoneOptions,
+  const rightSelect = createCustomSelect('right-tz-cs', rightZoneOptions,
     localStorage.getItem('lively_right_tz') || "America/Los_Angeles|美国太平洋时间 (洛杉矶)",
     (val) => { localStorage.setItem('lively_right_tz', val); updateClocks(); refreshWeather(false); }
   );
-  const bgModeSelect = createCustomSelect('bg-mode-cs', [
-    { value: 'bing_daily', label: '必应今日壁纸' },
-    { value: 'bing_history', label: '必应历史轮换 (近8天)' },
-    { value: 'wh_111', label: 'Wallhaven 热门 (全部)' },
-    { value: 'wh_100', label: 'Wallhaven 综合/风景' },
-    { value: 'wh_010', label: 'Wallhaven 动漫二次元' },
-    { value: 'wh_001', label: 'Wallhaven 人物/写真' },
-    { value: 'dark', label: '纯黑极简' }
-  ], localStorage.getItem('lively_bg_mode') || "bing_daily",
+  const BG_MODE_OPTS = [
+    { value: 'ansv_all', zh: 'ANSV 精选 · 全部 4K', en: 'ANSV Curated · All 4K' },
+    { value: 'ansv_cosmos', zh: 'ANSV 精选 · 宇宙与空间站', en: 'ANSV Curated · Space & ISS' },
+    { value: 'ansv_mechanical', zh: 'ANSV 精选 · 精密机械与动力', en: 'ANSV Curated · Mechanical & Aero' },
+    { value: 'bing_daily', zh: '必应今日壁纸', en: 'Bing Daily' },
+    { value: 'bing_history', zh: '必应历史轮换 (近8天)', en: 'Bing History (8 Days)' },
+    { value: '360_36', zh: '360 壁纸 · 4K 精选', en: '360 · 4K Ultra' },
+    { value: '360_9', zh: '360 壁纸 · 风景大片', en: '360 · Scenery' },
+    { value: '360_26', zh: '360 壁纸 · 动漫二次元', en: '360 · Anime' },
+    { value: '360_15', zh: '360 壁纸 · 极简清新', en: '360 · Minimal & Fresh' },
+    { value: '360_12', zh: '360 壁纸 · 汽车机械', en: '360 · Cars & Tech' },
+    { value: 'wh_111', zh: 'Wallhaven 热门 (全部)', en: 'Wallhaven Top (All)' },
+    { value: 'wh_100', zh: 'Wallhaven 综合/风景', en: 'Wallhaven General' },
+    { value: 'wh_010', zh: 'Wallhaven 动漫二次元', en: 'Wallhaven Anime' },
+    { value: 'wh_001', zh: 'Wallhaven 人物/写真', en: 'Wallhaven People' },
+    { value: 'dark', zh: '纯黑极简', en: 'Pure Dark' }
+  ];
+  const bgModeSelect = createCustomSelect('bg-mode-cs',
+    BG_MODE_OPTS.map(o => ({ value: o.value, label: o.zh })),
+    localStorage.getItem('lively_bg_mode') || "bing_daily",
     (val) => { localStorage.setItem('lively_bg_mode', val); applyWallpaper(false); }
   );
+  function refreshBgModeLabels(en) {
+    const cs = document.getElementById('bg-mode-cs');
+    if (!cs) return;
+    const active = BG_MODE_OPTS.find(o => o.value === bgModeSelect.value) || BG_MODE_OPTS[0];
+    const span = cs.querySelector('.cselect-btn span');
+    if (span) span.textContent = en ? active.en : active.zh;
+    cs.querySelectorAll('.cselect-opt').forEach(opt => {
+      const o = BG_MODE_OPTS.find(x => x.value === opt.dataset.val);
+      if (o) opt.textContent = en ? o.en : o.zh;
+    });
+  }
+  window.__bgModeReady = true;
+  refreshBgModeLabels((localStorage.getItem('lively_hub_lang_v1') || 'zh') === 'en');
   let bingIdx = parseInt(localStorage.getItem('lively_bing_idx') || '0', 10);
+
+  const BG_INTERVAL_KEY = 'lively_bg_interval_v1';
+  const BG_INTERVAL_OPTS = [
+    { value: '0', zh: '不自动', en: 'Manual' },
+    { value: '0.5', zh: '30分钟', en: '30 min' },
+    { value: '1', zh: '1小时', en: '1 hour' },
+    { value: '2', zh: '2小时', en: '2 hours' },
+    { value: '4', zh: '4小时', en: '4 hours' },
+    { value: '12', zh: '12小时', en: '12 hours' },
+    { value: '24', zh: '24小时', en: '24 hours' }
+  ];
+  let bgAutoTimer = null;
+  function restartBgAutoTimer(hoursStr) {
+    if (bgAutoTimer) { clearInterval(bgAutoTimer); bgAutoTimer = null; }
+    const hours = parseFloat(hoursStr);
+    if (!Number.isNaN(hours) && hours > 0) {
+      bgAutoTimer = setInterval(() => applyWallpaper(true), hours * 3600 * 1000);
+    }
+  }
+  const bgIntervalSelect = createCustomSelect('bg-interval-cs',
+    BG_INTERVAL_OPTS.map(o => ({ value: o.value, label: o.zh })),
+    localStorage.getItem(BG_INTERVAL_KEY) || '4',
+    (val) => { localStorage.setItem(BG_INTERVAL_KEY, val); restartBgAutoTimer(val); }
+  );
+  function refreshBgIntervalLabels(en) {
+    const cs = document.getElementById('bg-interval-cs');
+    if (!cs) return;
+    const active = BG_INTERVAL_OPTS.find(o => o.value === bgIntervalSelect.value) || BG_INTERVAL_OPTS[4];
+    const span = cs.querySelector('.cselect-btn span');
+    if (span) span.textContent = en ? active.en : active.zh;
+    cs.querySelectorAll('.cselect-opt').forEach(opt => {
+      const o = BG_INTERVAL_OPTS.find(x => x.value === opt.dataset.val);
+      if (o) opt.textContent = en ? o.en : o.zh;
+    });
+  }
+  window.__bgIntervalReady = true;
+  refreshBgIntervalLabels((localStorage.getItem('lively_hub_lang_v1') || 'zh') === 'en');
+  restartBgAutoTimer(bgIntervalSelect.value);
+
+  let ansvManifest = null;
+  function mergeRemoteAnsvCategories(data) {
+    if (!data || !Array.isArray(data.categories) || data.categories.length === 0) return;
+    const remote = data.categories
+      .filter(c => c && c.id)
+      .map(c => ({ value: 'ansv_' + c.id, zh: c.zh || c.id, en: c.en || c.id }));
+    if (remote.length === 0) return;
+    // Remove static ansv_* entries and prepend remote ones
+    for (let i = BG_MODE_OPTS.length - 1; i >= 0; i--) {
+      if (BG_MODE_OPTS[i].value.startsWith('ansv_')) BG_MODE_OPTS.splice(i, 1);
+    }
+    for (let i = remote.length - 1; i >= 0; i--) {
+      BG_MODE_OPTS.unshift(remote[i]);
+    }
+    const en = (localStorage.getItem('lively_hub_lang_v1') || 'zh') === 'en';
+    bgModeSelect.setOptions(BG_MODE_OPTS.map(o => ({ value: o.value, label: en ? o.en : o.zh })));
+  }
+  async function loadAnsvManifest() {
+    if (ansvManifest) return ansvManifest;
+    for (const u of [`https://motiwall.cache/ansv_index.json?t=${Date.now()}`, `https://motiwalls.com/wallpapers/index.json?t=${Date.now()}`]) {
+      try {
+        const r = await fetch(u);
+        if (r.ok) {
+          ansvManifest = await r.json();
+          mergeRemoteAnsvCategories(ansvManifest);
+          return ansvManifest;
+        }
+      } catch { }
+    }
+    return null;
+  }
+  loadAnsvManifest();
 
   function getWallpaperCandidates(mode, idx) {
     const t = Date.now();
+    if (mode === 'ansv_aero' || mode.startsWith('ansv_')) {
+      const cat = mode === 'ansv_aero' ? 'all' : mode.slice(5);
+      const allItems = (ansvManifest && Array.isArray(ansvManifest.items)) ? ansvManifest.items : [];
+      const matching = [];
+      allItems.forEach((it, origIdx) => {
+        if (cat === 'all' || (it.category || 'cosmos') === cat) {
+          matching.push({ origIdx, url: it.url });
+        }
+      });
+      if (matching.length > 0) {
+        const pick = matching[((idx % matching.length) + matching.length) % matching.length];
+        return [
+          `https://motiwall.cache/ansv_aero_${pick.origIdx}.jpg?t=${t}`,
+          `../cache/ansv_aero_${pick.origIdx}.jpg?t=${t}`,
+          pick.url
+        ];
+      }
+      const i = ((idx % 11) + 11) % 11;
+      return [
+        `https://motiwall.cache/ansv_aero_${i}.jpg?t=${t}`,
+        `../cache/ansv_aero_${i}.jpg?t=${t}`,
+        `https://motiwalls.com/wallpapers/nasa_${String(i + 1).padStart(2, '0')}.jpg`
+      ];
+    }
+    if (mode.startsWith('360_')) {
+      const cid = mode.slice(4);
+      return [
+        `https://motiwall.cache/360_${cid}_${idx}.jpg?t=${t}`,
+        `../cache/360_${cid}_${idx}.jpg?t=${t}`,
+        `https://motiwall.cache/bing_${idx}.jpg?t=${t}`,
+        `../cache/bing_${idx}.jpg?t=${t}`,
+        `https://bing.biturl.top/?resolution=1920&format=image&index=${idx}&mkt=zh-CN&t=${t}`
+      ];
+    }
     if (mode.startsWith('wh_')) {
       const cat = mode.slice(3);
       return [
+        `https://motiwall.cache/wh_${cat}_${idx}.jpg?t=${t}`,
         `../cache/wh_${cat}_${idx}.jpg?t=${t}`,
+        `https://motiwall.cache/bing_${idx}.jpg?t=${t}`,
         `../cache/bing_${idx}.jpg?t=${t}`,
         `https://bing.biturl.top/?resolution=1920&format=image&index=${idx}&mkt=zh-CN&t=${t}`
       ];
     }
     return [
+      `https://motiwall.cache/bing_${idx}.jpg?t=${t}`,
       `../cache/bing_${idx}.jpg?t=${t}`,
       `https://bing.biturl.top/?resolution=1920&format=image&index=${idx}&mkt=zh-CN&t=${t}`,
       `https://bingw.jasonzeng.dev/?index=${idx}&t=${t}`
@@ -1325,19 +2189,30 @@
     };
   }
 
+  function shortClockLabel(name) {
+    return (name || '').replace(/\s*[（(].*?[）)]/g, '').trim();
+  }
+
   function updateClocks() {
     const now = new Date();
     const [lTz, lName] = leftSelect.value.split('|');
     const left = formatPart(now, lTz);
-    document.getElementById('left-label').textContent = lName;
+    document.getElementById('left-label').textContent = shortClockLabel(lName);
     document.getElementById('left-time').textContent = left.timeStr;
     document.getElementById('left-date').textContent = left.dateStr;
 
-    const [rTz, rName] = rightSelect.value.split('|');
-    const right = formatPart(now, rTz);
-    document.getElementById('right-label').textContent = rName;
-    document.getElementById('right-time').textContent = right.timeStr;
-    document.getElementById('right-date').textContent = right.dateStr;
+    const isSingle = rightSelect.value.startsWith('single|');
+    const dividerEl = document.getElementById('clock-divider');
+    const rightBoxEl = document.getElementById('right-clock-box');
+    if (dividerEl) dividerEl.style.display = isSingle ? 'none' : '';
+    if (rightBoxEl) rightBoxEl.style.display = isSingle ? 'none' : '';
+    if (!isSingle) {
+      const [rTz, rName] = rightSelect.value.split('|');
+      const right = formatPart(now, rTz);
+      document.getElementById('right-label').textContent = shortClockLabel(rName);
+      document.getElementById('right-time').textContent = right.timeStr;
+      document.getElementById('right-date').textContent = right.dateStr;
+    }
   }
 
   const CITY_COORDS = {
@@ -1349,28 +2224,79 @@
     "Europe/Berlin": { lat: 52.5200, lon: 13.4050 },
     "Asia/Tokyo": { lat: 35.6762, lon: 139.6503 },
     "Asia/Singapore": { lat: 1.3521, lon: 103.8198 },
-    "Australia/Sydney": { lat: -33.8688, lon: 151.2093 }
+    "Australia/Sydney": { lat: -33.8688, lon: 151.2093 },
+    "Pacific/Midway": { lat: 28.2072, lon: -177.3735 },
+    "Pacific/Honolulu": { lat: 21.3069, lon: -157.8583 },
+    "America/Anchorage": { lat: 61.2181, lon: -149.9003 },
+    "America/Denver": { lat: 39.7392, lon: -104.9903 },
+    "America/Phoenix": { lat: 33.4484, lon: -112.0740 },
+    "America/Mexico_City": { lat: 19.4326, lon: -99.1332 },
+    "America/Toronto": { lat: 43.6532, lon: -79.3832 },
+    "America/Bogota": { lat: 4.7110, lon: -74.0721 },
+    "America/Halifax": { lat: 44.6488, lon: -63.5752 },
+    "America/Santiago": { lat: -33.4489, lon: -70.6693 },
+    "America/Sao_Paulo": { lat: -23.5505, lon: -46.6333 },
+    "America/Argentina/Buenos_Aires": { lat: -34.6037, lon: -58.3816 },
+    "Atlantic/Azores": { lat: 37.7412, lon: -25.6756 },
+    "UTC": { lat: 51.4769, lon: -0.0005 },
+    "Europe/Lisbon": { lat: 38.7223, lon: -9.1393 },
+    "Africa/Casablanca": { lat: 33.5731, lon: -7.5898 },
+    "Europe/Zurich": { lat: 47.3769, lon: 8.5417 },
+    "Europe/Rome": { lat: 41.9028, lon: 12.4964 },
+    "Europe/Stockholm": { lat: 59.3293, lon: 18.0686 },
+    "Africa/Lagos": { lat: 6.5244, lon: 3.3792 },
+    "Europe/Athens": { lat: 37.9838, lon: 23.7275 },
+    "Africa/Cairo": { lat: 30.0444, lon: 31.2357 },
+    "Africa/Johannesburg": { lat: -26.2041, lon: 28.0473 },
+    "Asia/Jerusalem": { lat: 31.7683, lon: 35.2137 },
+    "Europe/Moscow": { lat: 55.7558, lon: 37.6173 },
+    "Europe/Istanbul": { lat: 41.0082, lon: 28.9784 },
+    "Asia/Riyadh": { lat: 24.7136, lon: 46.6753 },
+    "Africa/Nairobi": { lat: -1.2921, lon: 36.8219 },
+    "Asia/Tehran": { lat: 35.6892, lon: 51.3890 },
+    "Asia/Dubai": { lat: 25.2048, lon: 55.2708 },
+    "Asia/Baku": { lat: 40.4093, lon: 49.8671 },
+    "Asia/Kabul": { lat: 34.5553, lon: 69.2075 },
+    "Asia/Karachi": { lat: 24.8607, lon: 67.0011 },
+    "Asia/Tashkent": { lat: 41.2995, lon: 69.2401 },
+    "Asia/Kolkata": { lat: 28.6139, lon: 77.2090 },
+    "Asia/Kathmandu": { lat: 27.7172, lon: 85.3240 },
+    "Asia/Dhaka": { lat: 23.8103, lon: 90.4125 },
+    "Asia/Almaty": { lat: 43.2220, lon: 76.8512 },
+    "Asia/Yangon": { lat: 16.8661, lon: 96.1951 },
+    "Asia/Bangkok": { lat: 13.7563, lon: 100.5018 },
+    "Asia/Ho_Chi_Minh": { lat: 10.8231, lon: 106.6297 },
+    "Asia/Jakarta": { lat: -6.2088, lon: 106.8456 },
+    "Asia/Hong_Kong": { lat: 22.3193, lon: 114.1694 },
+    "Asia/Taipei": { lat: 25.0330, lon: 121.5654 },
+    "Asia/Kuala_Lumpur": { lat: 3.1390, lon: 101.6869 },
+    "Australia/Perth": { lat: -31.9505, lon: 115.8605 },
+    "Asia/Seoul": { lat: 37.5665, lon: 126.9780 },
+    "Australia/Adelaide": { lat: -34.9285, lon: 138.6007 },
+    "Pacific/Guam": { lat: 13.4443, lon: 144.7937 },
+    "Pacific/Noumea": { lat: -22.2758, lon: 166.4580 },
+    "Pacific/Auckland": { lat: -36.8485, lon: 174.7633 },
+    "Pacific/Tongatapu": { lat: -21.1789, lon: -175.1982 },
+    "Pacific/Kiritimati": { lat: 1.8721, lon: -157.4278 }
   };
   const WEATHER_PRESETS = [
     { value: "auto", label: "天气: 跟随" },
-    { value: "昆山|31.3856|120.9807", label: "昆山" },
-    { value: "苏州|31.2990|120.5853", label: "苏州" },
-    { value: "上海|31.2304|121.4737", label: "上海" },
-    { value: "杭州|30.2741|120.1551", label: "杭州" },
-    { value: "南京|32.0603|118.7969", label: "南京" },
-    { value: "北京|39.9042|116.4074", label: "北京" },
-    { value: "深圳|22.5431|114.0579", label: "深圳" },
-    { value: "成都|30.5728|104.0668", label: "成都" },
-    { value: "custom", label: "自定义..." }
+    { value: "geo", label: "📍 自动定位 (当前地区)" },
+    { value: "custom", label: "🔍 搜索城市 (全球/区县)" }
   ];
+  const AUTO_GEO_KEY = 'lively_auto_geo_v1';
+  const AUTO_GEO_TTL_MS = 2 * 3600 * 1000;
   const WEATHER_CACHE_KEY = 'lively_weather_cache_v1';
   const WEATHER_TTL_MS = 30 * 60 * 1000;
 
-  function initWeatherSelect(containerId, customRowEl, customInputEl, applyBtnId, storageKey) {
+  function initWeatherSelect(containerId, customRowEl, customInputEl, applyBtnId, resultsId, storageKey) {
+    const resultsEl = document.getElementById(resultsId);
     let initialVal = 'auto';
     try {
       const obj = JSON.parse(localStorage.getItem(storageKey) || 'null');
-      if (obj?.mode === 'custom' && obj.name) {
+      if (obj?.mode === 'geo') {
+        initialVal = 'geo';
+      } else if (obj?.mode === 'custom' && obj.name) {
         initialVal = 'custom';
         customInputEl.value = obj.name;
         customRowEl.classList.add('visible');
@@ -1379,35 +2305,125 @@
       }
     } catch { }
     createCustomSelect(containerId, WEATHER_PRESETS, initialVal, (val) => {
-      if (val === 'custom') { customRowEl.classList.add('visible'); customInputEl.focus(); return; }
+      if (val === 'custom') {
+        customRowEl.classList.add('visible');
+        setTimeout(() => customInputEl.focus(), 30);
+        return;
+      }
       customRowEl.classList.remove('visible');
+      resultsEl.classList.remove('visible');
       if (val === 'auto') localStorage.removeItem(storageKey);
+      else if (val === 'geo') localStorage.setItem(storageKey, JSON.stringify({ mode: 'geo' }));
       else {
         const [name, lat, lon] = val.split('|');
         localStorage.setItem(storageKey, JSON.stringify({ mode: 'preset', presetVal: val, name, lat: parseFloat(lat), lon: parseFloat(lon) }));
       }
       refreshWeather(false);
     });
-    async function applyCustomCity() {
-      const q = customInputEl.value.trim();
-      if (!q) return;
-      customInputEl.disabled = true;
-      try {
-        const resp = await fetch(`https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(q)}&count=1&language=zh&format=json`);
-        const hit = (await resp.json()).results?.[0];
-        if (hit) {
-          localStorage.setItem(storageKey, JSON.stringify({ mode: 'custom', name: hit.name || q, lat: hit.latitude, lon: hit.longitude }));
-          customInputEl.value = hit.name || q;
-          refreshWeather(true);
-        } else customInputEl.value = '未找到城市';
-      } catch { customInputEl.value = '查询失败'; }
-      finally { customInputEl.disabled = false; }
+
+    const hostGeoCallbacks = new Map();
+    window.onHostGeoSearchResult = (reqId, jsonStr) => {
+      const cb = hostGeoCallbacks.get(reqId);
+      if (cb) {
+        hostGeoCallbacks.delete(reqId);
+        cb(jsonStr);
+      }
+    };
+    function queryHostNominatim(query, lang) {
+      return new Promise((resolve) => {
+        if (!window.chrome?.webview) { resolve([]); return; }
+        const reqId = `${Date.now()}_${Math.random().toString(36).slice(2, 7)}`;
+        const timer = setTimeout(() => { hostGeoCallbacks.delete(reqId); resolve([]); }, 9000);
+        hostGeoCallbacks.set(reqId, (jsonStr) => {
+          clearTimeout(timer);
+          try { resolve(JSON.parse(jsonStr || '[]') || []); } catch { resolve([]); }
+        });
+        window.chrome.webview.postMessage(`geo:search:${reqId}|${lang}|${query}`);
+      });
     }
-    document.getElementById(applyBtnId).addEventListener('click', applyCustomCity);
-    customInputEl.addEventListener('keydown', (e) => { if (e.key === 'Enter') applyCustomCity(); });
+
+    async function searchCityCandidates() {
+      const raw = customInputEl.value.trim();
+      if (!raw) { resultsEl.classList.remove('visible'); return; }
+      const isZhInput = /[\u4e00-\u9fa5]/.test(raw) || (localStorage.getItem('lively_hub_lang_v1') || 'zh') === 'zh';
+      const langParam = isZhInput ? 'zh-CN' : 'en';
+      resultsEl.innerHTML = `<div style="padding:4px 7px;font-size:11px;color:#94a3b8;">${isZhInput ? '正在搜索...' : 'Searching...'}</div>`;
+      resultsEl.classList.add('visible');
+      try {
+        let hits = [];
+        const nomData = await queryHostNominatim(raw, langParam);
+        if (nomData.length > 0) {
+          hits = nomData
+            .filter(x => x.class === 'boundary' || x.class === 'place')
+            .map(x => {
+              const addr = x.address || {};
+              const name = x.name || addr.city || addr.county || addr.town || raw;
+              const admin1 = (addr.state || addr.province || '').split(';')[0];
+              const country = (addr.country || '').split(';')[0];
+              return { name, admin1, country, latitude: parseFloat(x.lat), longitude: parseFloat(x.lon) };
+            }).filter(x => !Number.isNaN(x.latitude) && !Number.isNaN(x.longitude));
+        }
+
+        if (hits.length === 0) {
+          const phLang = isZhInput ? 'default' : 'en';
+          const phResp = await fetch(`https://photon.komoot.io/api/?q=${encodeURIComponent(raw)}&lang=${phLang}&limit=6`);
+          const phData = await phResp.json();
+          hits = (phData.features || [])
+            .filter(f => ['city', 'county', 'town', 'village', 'administrative', 'state'].includes(f.properties?.osm_value || ''))
+            .map(f => ({
+              name: f.properties?.name || raw,
+              admin1: f.properties?.state || '',
+              country: f.properties?.country || '',
+              latitude: f.geometry?.coordinates?.[1],
+              longitude: f.geometry?.coordinates?.[0]
+            })).filter(x => typeof x.latitude === 'number' && typeof x.longitude === 'number');
+        }
+
+        // Deduplicate by display label
+        const seen = new Set();
+        hits = hits.filter(h => {
+          const key = `${h.name}|${h.admin1}|${h.country}`;
+          if (seen.has(key)) return false;
+          seen.add(key);
+          return true;
+        });
+
+        resultsEl.innerHTML = '';
+        if (hits.length === 0) {
+          resultsEl.innerHTML = `<div style="padding:4px 7px;font-size:11px;color:#fca5a5;">${isZhInput ? '未找到匹配地区，请尝试输入完整城市名' : 'No matching city found'}</div>`;
+          return;
+        }
+        hits.forEach(hit => {
+          const shortName = hit.admin1 && hit.admin1 !== hit.name ? `${hit.admin1}·${hit.name}` : hit.name;
+          const display = [hit.name, hit.admin1, hit.country].filter((v, i, a) => v && a.indexOf(v) === i).join(' · ');
+          const item = document.createElement('button');
+          item.type = 'button';
+          item.className = 'city-res-item';
+          item.textContent = display;
+          item.addEventListener('click', (e) => {
+            e.stopPropagation();
+            localStorage.setItem(storageKey, JSON.stringify({ mode: 'custom', name: shortName, lat: hit.latitude, lon: hit.longitude }));
+            customInputEl.value = shortName;
+            resultsEl.classList.remove('visible');
+            refreshWeather(true);
+          });
+          resultsEl.appendChild(item);
+        });
+      } catch {
+        resultsEl.innerHTML = `<div style="padding:4px 7px;font-size:11px;color:#fca5a5;">${isZhInput ? '搜索失败，请检查网络' : 'Search failed'}</div>`;
+      }
+    }
+
+    let searchTimer = null;
+    customInputEl.addEventListener('input', () => {
+      clearTimeout(searchTimer);
+      searchTimer = setTimeout(searchCityCandidates, 380);
+    });
+    document.getElementById(applyBtnId).addEventListener('click', (e) => { e.stopPropagation(); searchCityCandidates(); });
+    customInputEl.addEventListener('keydown', (e) => { if (e.key === 'Enter') searchCityCandidates(); });
   }
-  initWeatherSelect('left-w-cs', leftCustomRow, leftWeatherCustom, 'left-custom-apply', 'lively_left_weather_city');
-  initWeatherSelect('right-w-cs', rightCustomRow, rightWeatherCustom, 'right-custom-apply', 'lively_right_weather_city');
+  initWeatherSelect('left-w-cs', leftCustomRow, leftWeatherCustom, 'left-custom-apply', 'left-city-results', 'lively_left_weather_city');
+  initWeatherSelect('right-w-cs', rightCustomRow, rightWeatherCustom, 'right-custom-apply', 'right-city-results', 'lively_right_weather_city');
 
   function formatWeatherCode(code) {
     if (code === 0) return '☀️ 晴';
@@ -1425,9 +2441,35 @@
   }
   function loadWeatherCache() { try { return JSON.parse(localStorage.getItem(WEATHER_CACHE_KEY) || '{}'); } catch { return {}; } }
   function saveWeatherCache(c) { try { localStorage.setItem(WEATHER_CACHE_KEY, JSON.stringify(c)); } catch { } }
-  function resolveWeatherTarget(tz, key) {
+  async function getAutoGeoTarget() {
+    try {
+      const cached = JSON.parse(localStorage.getItem(AUTO_GEO_KEY) || 'null');
+      if (cached && (Date.now() - cached.ts) < AUTO_GEO_TTL_MS && typeof cached.lat === 'number') {
+        return { cacheKey: `geo:${cached.label}`, label: cached.label, lat: cached.lat, lon: cached.lon };
+      }
+    } catch { }
+    for (const url of ['https://ipwho.is/', 'https://ipapi.co/json/']) {
+      try {
+        const r = await fetch(url);
+        const d = await r.json();
+        const lat = Number(d.latitude);
+        const lon = Number(d.longitude);
+        if (!Number.isNaN(lat) && !Number.isNaN(lon)) {
+          const label = d.region && d.city && d.region !== d.city ? `${d.region}·${d.city}` : (d.city || d.region || '本地');
+          try { localStorage.setItem(AUTO_GEO_KEY, JSON.stringify({ label, lat, lon, ts: Date.now() })); } catch { }
+          return { cacheKey: `geo:${label}`, label, lat, lon };
+        }
+      } catch { }
+    }
+    return null;
+  }
+  async function resolveWeatherTarget(tz, key) {
     try {
       const obj = JSON.parse(localStorage.getItem(key) || 'null');
+      if (obj?.mode === 'geo') {
+        const g = await getAutoGeoTarget();
+        if (g) return g;
+      }
       if (typeof obj?.lat === 'number' && typeof obj?.lon === 'number' && obj.name)
         return { cacheKey: `city:${obj.name}`, label: obj.name, lat: obj.lat, lon: obj.lon };
     } catch { }
@@ -1438,7 +2480,8 @@
     if (!target) return '--';
     const cache = loadWeatherCache();
     const cached = cache[target.cacheKey];
-    const prefix = target.label ? `${target.label} ` : '';
+    const shortLabel = target.label ? target.label.split('·').pop().trim() : '';
+    const prefix = shortLabel ? `${shortLabel} ` : '';
     if (!force && cached && (Date.now() - cached.ts) < WEATHER_TTL_MS) return prefix + cached.text;
     try {
       const resp = await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${target.lat}&longitude=${target.lon}&current_weather=true&timezone=auto`);
@@ -1451,15 +2494,15 @@
     } catch { return cached ? (prefix + cached.text) : '--'; }
   }
   async function refreshWeather(force = false) {
-    const lT = resolveWeatherTarget(leftSelect.value.split('|')[0], 'lively_left_weather_city');
-    const rT = resolveWeatherTarget(rightSelect.value.split('|')[0], 'lively_right_weather_city');
-    const [lText, rText] = await Promise.all([fetchCityWeather(lT, force), fetchCityWeather(rT, force)]);
+    const lT = await resolveWeatherTarget(leftSelect.value.split('|')[0], 'lively_left_weather_city');
+    const isSingle = rightSelect.value.startsWith('single|');
+    const rT = isSingle ? null : await resolveWeatherTarget(rightSelect.value.split('|')[0], 'lively_right_weather_city');
+    const [lText, rText] = await Promise.all([fetchCityWeather(lT, force), isSingle ? Promise.resolve('') : fetchCityWeather(rT, force)]);
     document.getElementById('left-weather').textContent = lText;
-    document.getElementById('right-weather').textContent = rText;
+    if (!isSingle) document.getElementById('right-weather').textContent = rText;
   }
 
   setInterval(updateClocks, 1000);
-  setInterval(() => applyWallpaper(false), 4 * 3600 * 1000);
   setInterval(() => refreshWeather(true), WEATHER_TTL_MS);
   updateClocks();
   applyWallpaper(false);

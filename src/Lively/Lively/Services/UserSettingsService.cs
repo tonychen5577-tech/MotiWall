@@ -139,45 +139,57 @@ namespace Lively.Services
 
         private static LivelyMediaPlayer GetAvailableVideoPlayerOrDefault(LivelyMediaPlayer mp)
         {
-            var isAvailable  = mp switch
+            var hasMpv = File.Exists(Path.Combine(AppDomain.CurrentDomain.BaseDirectory, Constants.PlayerPartialPaths.MpvPath));
+            var hasVlc = File.Exists(Path.Combine(AppDomain.CurrentDomain.BaseDirectory, Constants.PlayerPartialPaths.VlcPath));
+            var hasLibVlc = File.Exists(Path.Combine(AppDomain.CurrentDomain.BaseDirectory, Constants.PlayerPartialPaths.LibVlcPath));
+            var isAvailable = mp switch
             {
                 LivelyMediaPlayer.libvlc => false, //depreciated
                 LivelyMediaPlayer.libmpv => false, //depreciated
                 LivelyMediaPlayer.wmf => File.Exists(Path.Combine(AppDomain.CurrentDomain.BaseDirectory, Constants.PlayerPartialPaths.WmfPath)),
-                LivelyMediaPlayer.libvlcExt => File.Exists(Path.Combine(AppDomain.CurrentDomain.BaseDirectory, Constants.PlayerPartialPaths.LibVlcPath)),
+                LivelyMediaPlayer.libvlcExt => hasLibVlc,
                 LivelyMediaPlayer.libmpvExt => false, //depreciated
-                LivelyMediaPlayer.mpv => File.Exists(Path.Combine(AppDomain.CurrentDomain.BaseDirectory, Constants.PlayerPartialPaths.MpvPath)),
-                LivelyMediaPlayer.vlc => File.Exists(Path.Combine(AppDomain.CurrentDomain.BaseDirectory, Constants.PlayerPartialPaths.VlcPath)),
+                LivelyMediaPlayer.mpv => hasMpv,
+                LivelyMediaPlayer.vlc => hasVlc,
                 _ => false,
             };
-            // Assume default is always available.
-            return isAvailable ? mp : Constants.AppDefaults.VideoPlayer;
+            if (isAvailable) return mp;
+            if (hasMpv) return LivelyMediaPlayer.mpv;
+            if (hasVlc) return LivelyMediaPlayer.vlc;
+            if (hasLibVlc) return LivelyMediaPlayer.libvlcExt;
+            return LivelyMediaPlayer.wmf;
         }
 
         private static LivelyGifPlayer GetAvailableGifPlayerOrDefault(LivelyGifPlayer gp)
         {
+            var hasMpv = File.Exists(Path.Combine(AppDomain.CurrentDomain.BaseDirectory, Constants.PlayerPartialPaths.MpvPath));
+            var hasLibVlc = File.Exists(Path.Combine(AppDomain.CurrentDomain.BaseDirectory, Constants.PlayerPartialPaths.LibVlcPath));
             var isAvailable = gp switch
             {
                 LivelyGifPlayer.win10Img => false, //xaml island
                 LivelyGifPlayer.libmpvExt => false, //depreciated
-                LivelyGifPlayer.mpv => File.Exists(Path.Combine(AppDomain.CurrentDomain.BaseDirectory, Constants.PlayerPartialPaths.MpvPath)),
-                LivelyGifPlayer.libvlcExt => File.Exists(Path.Combine(AppDomain.CurrentDomain.BaseDirectory, Constants.PlayerPartialPaths.LibVlcPath)),
+                LivelyGifPlayer.mpv => hasMpv,
+                LivelyGifPlayer.libvlcExt => hasLibVlc,
                 _ => false,
             };
-            return isAvailable ? gp : Constants.AppDefaults.GifPlayer;
+            if (isAvailable) return gp;
+            if (hasMpv) return LivelyGifPlayer.mpv;
+            if (hasLibVlc) return LivelyGifPlayer.libvlcExt;
+            return Constants.AppDefaults.GifPlayer;
         }
 
         private static LivelyPicturePlayer GetAvailablePicturePlayerOrDefault(LivelyPicturePlayer pp)
         {
+            var hasMpv = File.Exists(Path.Combine(AppDomain.CurrentDomain.BaseDirectory, Constants.PlayerPartialPaths.MpvPath));
             var isAvailable = pp switch
             {
                 LivelyPicturePlayer.picture => false,
-                LivelyPicturePlayer.winApi => false,
-                LivelyPicturePlayer.mpv => File.Exists(Path.Combine(AppDomain.CurrentDomain.BaseDirectory, Constants.PlayerPartialPaths.MpvPath)),
-                LivelyPicturePlayer.wmf => false,
+                LivelyPicturePlayer.winApi => true,
+                LivelyPicturePlayer.mpv => hasMpv,
+                LivelyPicturePlayer.wmf => File.Exists(Path.Combine(AppDomain.CurrentDomain.BaseDirectory, Constants.PlayerPartialPaths.WmfPath)),
                 _ => false,
             };
-            return isAvailable ? pp : Constants.AppDefaults.PicturePlayer;
+            return isAvailable ? pp : (hasMpv ? LivelyPicturePlayer.mpv : LivelyPicturePlayer.winApi);
         }
 
         private static LivelyWebBrowser GetAvailableWebPlayerOrDefault(LivelyWebBrowser wp)

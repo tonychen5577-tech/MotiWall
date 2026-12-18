@@ -1,0 +1,21 @@
+{
+  "AppVersion": "1.0.0.0",
+  "Title": "MotiWall 桌面扩展中心",
+  "Thumbnail": "thumbnail.jpg",
+  "Preview": "thumbnail.jpg",
+  "Desc": "集成世界时钟、实时天气、仿真进程守望、硬件遥测与 29 组电机工程单位换算的交互式桌面工作台。",
+  "Author": "ANSV",
+  "License": "GPL-3.0",
+  "Contact": "https://motiwalls.com",
+  "Type": 1,
+  "FileName": "index.html",
+  "Arguments": null,
+  "IsAbsolutePath": false,
+  "Id": null,
+  "Tags": [
+    "desktop-hub",
+    "engineering",
+    "workbench"
+  ],
+  "Version": 0
+}

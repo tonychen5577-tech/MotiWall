@@ -142,6 +142,8 @@ namespace Lively.Factories
                         case LivelyPicturePlayer.winApi:
                         return new PictureWinApi(model.FilePath, model, display, arrangement, userSettings.Settings.WallpaperScaling);
                         case LivelyPicturePlayer.mpv:
+                            if (!System.IO.File.Exists(System.IO.Path.Combine(System.AppDomain.CurrentDomain.BaseDirectory, Lively.Common.Constants.PlayerPartialPaths.MpvPath)))
+                                return new PictureWinApi(model.FilePath, model, display, arrangement, userSettings.Settings.WallpaperScaling);
                             return new VideoMpvPlayer(model.FilePath,
                                 model,
                                 display,

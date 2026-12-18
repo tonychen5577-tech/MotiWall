@@ -12,6 +12,8 @@ using System;
 using System.IO;
 using System.Threading.Tasks;
 using System.Windows;
+using System.Windows.Media;
+using System.Windows.Media.Imaging;
 
 namespace Lively.ViewModels
 {
@@ -80,15 +82,26 @@ namespace Lively.ViewModels
                     previewPath);
 
                 // Start capturing wallpaper preview in-memory.
-                var createPreviewTask = CreateThumbnailAndPreview(CaptureArea,
-                    CapturePosition,
-                    thumbnailPath,
-                    previewPath,
-                    previewAnimationDelay,
-                    previewSaveAnimationDelay,
-                    previewTotalFrames,
-                    userSettings.Settings.GifCapture && Wallpaper.Category != WallpaperType.picture,
-                    new Progress<int>(percent => CurrentProgress = percent - 1));
+                Task createPreviewTask;
+                if (Wallpaper.Category == WallpaperType.picture &&
+                    Wallpaper.Handle == IntPtr.Zero &&
+                    TryCreateImageThumbnail(Wallpaper.Model.FilePath, thumbnailPath))
+                {
+                    CurrentProgress = 100;
+                    createPreviewTask = Task.CompletedTask;
+                }
+                else
+                {
+                    createPreviewTask = CreateThumbnailAndPreview(CaptureArea,
+                        CapturePosition,
+                        thumbnailPath,
+                        previewPath,
+                        previewAnimationDelay,
+                        previewSaveAnimationDelay,
+                        previewTotalFrames,
+                        userSettings.Settings.GifCapture && Wallpaper.Category != WallpaperType.picture,
+                        new Progress<int>(percent => CurrentProgress = percent - 1));
+                }
 
                 // Copy files to destination, ie Absolute path -> Relative path.
                 // If editing existing wallpaper, convertion also takes place.
@@ -120,6 +133,38 @@ namespace Lively.ViewModels
             Author = model.Author;
             Description = model.Desc;
             Url = model.Contact;
+        }
+
+        private static bool TryCreateImageThumbnail(string sourcePath, string thumbnailFilePath)
+        {
+            try
+            {
+                if (string.IsNullOrWhiteSpace(sourcePath) || !File.Exists(sourcePath))
+                    return false;
+
+                using var fs = new FileStream(sourcePath, FileMode.Open, FileAccess.Read, FileShare.ReadWrite);
+                var decoder = BitmapDecoder.Create(fs, BitmapCreateOptions.PreservePixelFormat, BitmapCacheOption.OnLoad);
+                if (decoder.Frames.Count == 0)
+                    return false;
+
+                BitmapSource frame = decoder.Frames[0];
+                const double targetWidth = 480.0;
+                if (frame.PixelWidth > targetWidth)
+                {
+                    var scale = targetWidth / frame.PixelWidth;
+                    frame = new TransformedBitmap(frame, new ScaleTransform(scale, scale));
+                }
+
+                var encoder = new JpegBitmapEncoder { QualityLevel = 90 };
+                encoder.Frames.Add(BitmapFrame.Create(frame));
+                using var outFs = new FileStream(thumbnailFilePath, FileMode.Create, FileAccess.Write, FileShare.None);
+                encoder.Save(outFs);
+                return File.Exists(thumbnailFilePath);
+            }
+            catch
+            {
+                return false;
+            }
         }
 
         private static async Task CreateThumbnailAndPreview(Size area,

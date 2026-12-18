@@ -893,6 +893,21 @@ namespace Lively.Core
             try
             {
                 var wallpaperLayout = userSettings.WallpaperLayout;
+                if (wallpaperLayout.Count == 0)
+                {
+                    var hubDir = Path.Combine(userSettings.Settings.WallpaperDir, Constants.CommonPartialPaths.WallpaperInstallDir, "desktop-hub");
+                    if (File.Exists(Path.Combine(hubDir, "LivelyInfo.json")))
+                    {
+                        var hubItem = wallpaperLibraryFactory.CreateFromDirectory(hubDir);
+                        if (hubItem != null)
+                        {
+                            Logger.Info("No saved wallpaper layout; auto-applying desktop-hub.");
+                            _ = SetWallpaperAsync(hubItem, userSettings.Settings.SelectedDisplay ?? displayManager.PrimaryDisplayMonitor);
+                            return;
+                        }
+                    }
+                }
+
                 if (userSettings.Settings.WallpaperArrangement == WallpaperArrangement.span ||
                     userSettings.Settings.WallpaperArrangement == WallpaperArrangement.duplicate)
                 {
