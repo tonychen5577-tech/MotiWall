@@ -46,8 +46,8 @@
 
 | 版本 | 体积 | 适用场景 | GitHub 官方下载 | 国内百度网盘分流（提取码 `ANSV`） |
 | :--- | :---: | :--- | :--- | :--- |
-| **零依赖绿色版** | ~252 MB | 未安装 .NET 9 的电脑 / 公司受管控电脑 / 无管理员权限（内置 .NET 9，解压即用） | [MotiWall-v1.0.0-win-x64.zip](https://github.com/tonychen5577-tech/MotiWall/releases/download/v1.0.0/MotiWall-v1.0.0-win-x64.zip) | [百度网盘下载](https://pan.baidu.com/s/1iyetFcb1VXSRF4gXaEO8Cg?pwd=ANSV) |
-| **精简便携版** | ~139 MB | 已安装 .NET 9 运行时的个人电脑（体积更小，缺 .NET 9 时首次打开自动弹窗引导安装） | [MotiWall-v1.0.0-win-x64-lite.zip](https://github.com/tonychen5577-tech/MotiWall/releases/download/v1.0.0/MotiWall-v1.0.0-win-x64-lite.zip) | [百度网盘下载](https://pan.baidu.com/s/1psfvzhjrEf1T_NQ_1g-qQw?pwd=ANSV) |
+| **零依赖绿色版** | ~252 MB | 未安装 .NET 9 的电脑 / 公司受管控电脑 / 无管理员权限（内置 .NET 9，解压即用） | [MotiWall-v1.0.0-win-x64.zip](https://github.com/tonychen5577-tech/MotiWall/releases/download/v1.0.0/MotiWall-v1.0.0-win-x64.zip) | [百度网盘下载](https://pan.baidu.com/s/1bAeDSilgg8hvUMad1JP--Q?pwd=ANSV) |
+| **精简便携版** | ~139 MB | 已安装 .NET 9 运行时的个人电脑（体积更小，缺 .NET 9 时首次打开自动弹窗引导安装） | [MotiWall-v1.0.0-win-x64-lite.zip](https://github.com/tonychen5577-tech/MotiWall/releases/download/v1.0.0/MotiWall-v1.0.0-win-x64-lite.zip) | [百度网盘下载](https://pan.baidu.com/s/1C3YNbtnh2a8FbDMmXu-GpA?pwd=ANSV) |
 
 解压到固定目录后直接双击 `MotiWall.exe` 运行；更多图文操作与自制视频/仿真壁纸教程请访问官网 **[https://motiwalls.com/](https://motiwalls.com/)** 或查看 [自制壁纸指南](docs/motiwall-diy-wallpaper-guide.md)。
 
