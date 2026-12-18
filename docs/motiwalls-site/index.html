@@ -8,6 +8,24 @@
   <meta name="keywords" content="MotiWall,motiwalls,ANSV桌面工作台,工程师桌面工具,仿真进程监控,Maxwell求解监控,电机单位换算,动态壁纸引擎,Windows绿色免安装" />
   <meta name="robots" content="index, follow" />
   <link rel="canonical" href="https://motiwalls.com/" />
+  <link rel="alternate" hreflang="zh-CN" href="https://motiwalls.com/" />
+  <link rel="alternate" hreflang="en" href="https://motiwalls.com/en/" />
+  <link rel="icon" href="/favicon.ico" />
+  <link rel="icon" type="image/png" href="/images/logo.png" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "MotiWall",
+    "operatingSystem": "Windows 10, Windows 11",
+    "applicationCategory": "UtilitiesApplication",
+    "softwareVersion": "1.0.0",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+    "url": "https://motiwalls.com/",
+    "downloadUrl": "https://github.com/tonychen5577-tech/MotiWall/releases/tag/v1.0.0",
+    "author": { "@type": "Person", "name": "Tony Chen", "url": "https://ansv.net/" }
+  }
+  </script>
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://motiwalls.com/" />
   <meta property="og:title" content="MotiWall — 免费开源 Windows 动态壁纸桌面工作台 | ANSV" />
@@ -81,6 +99,25 @@
       text-decoration: none;
     }
     .nav-links a:hover { color: var(--ink); }
+    .lang-switch {
+      display: inline-flex;
+      align-items: center;
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      overflow: hidden;
+      font-size: 12px;
+      font-weight: 600;
+      background: var(--surface);
+    }
+    .lang-switch a {
+      padding: 4px 9px;
+      text-decoration: none;
+      color: var(--muted);
+    }
+    .lang-switch a.active {
+      background: var(--ink);
+      color: #ffffff;
+    }
 
     .hero {
       padding: 64px 0 48px;
@@ -302,6 +339,10 @@
         <a href="https://ansv.net/simulations/?utm_source=motiwalls" target="_blank">在线仿真</a>
         <a href="https://ansv.net/knowledge-base/?utm_source=motiwalls" target="_blank">技术知识库</a>
         <a href="https://github.com/tonychen5577-tech/MotiWall" target="_blank">GitHub</a>
+        <span class="lang-switch">
+          <a href="/" class="active">中</a>
+          <a href="/en/" hreflang="en">EN</a>
+        </span>
       </nav>
     </div>
   </header>
