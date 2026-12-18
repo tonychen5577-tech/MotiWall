@@ -55,9 +55,7 @@ namespace Lively.UI.Shared.ViewModels
 
         public string LastCheckChangelog => appUpdater.LastCheckChangelog ?? string.Empty;
 
-        public string LatestVersionText => appUpdater.LastCheckVersion != null && appUpdater.LastCheckVersion.Major > 0
-            ? $"v{appUpdater.LastCheckVersion}"
-            : "-";
+        public string LatestVersionText => FormatShortVersion(appUpdater.LastCheckVersion);
 
         public bool IsWinStore => PackageUtil.IsRunningAsPackaged;
 
@@ -69,13 +67,22 @@ namespace Lively.UI.Shared.ViewModels
         {
             get
             {
-                var ver = "v" + desktopCore.AssemblyVersion;
+                var ver = FormatShortVersion(desktopCore.AssemblyVersion);
                 if (IsBetaBuild)
                     ver += "(b)";
                 else if (IsWinStore)
                     ver += $" {i18n.GetString("Store/Header")}";
                 return ver;
             }
+        }
+
+        private static string FormatShortVersion(Version v)
+        {
+            if (v == null || (v.Major <= 0 && v.Minor <= 0 && v.Build <= 0 && v.Revision <= 0))
+                return "-";
+            return v.Revision > 0
+                ? $"v{v.Major}.{v.Minor}.{Math.Max(0, v.Build)}.{v.Revision}"
+                : $"v{v.Major}.{v.Minor}.{Math.Max(0, v.Build)}";
         }
 
         [ObservableProperty]

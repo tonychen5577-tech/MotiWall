@@ -208,7 +208,23 @@ namespace Lively.UI.Shared.ViewModels
                     : "ansv:all";
 
                 if (key.StartsWith("ansv:", StringComparison.Ordinal))
-                    return await FetchAnsvWallpapersAsync(key.Substring(5), pageIndex, cancellationToken);
+                {
+                    try
+                    {
+                        var ansvItems = await FetchAnsvWallpapersAsync(key.Substring(5), pageIndex, cancellationToken);
+                        if (ansvItems.Count > 0 || pageIndex > 0)
+                            return ansvItems;
+                    }
+                    catch (OperationCanceledException) when (cancellationToken.IsCancellationRequested)
+                    {
+                        return Array.Empty<GalleryModel>();
+                    }
+                    catch (Exception ex)
+                    {
+                        Debug.WriteLine($"ANSV fetch failed, falling back to Bing: {ex.Message}");
+                    }
+                    return await FetchBingWallpapersAsync(pageIndex, cancellationToken);
+                }
                 if (key == "bing")
                     return await FetchBingWallpapersAsync(pageIndex, cancellationToken);
                 if (key.StartsWith("360:", StringComparison.Ordinal))
@@ -261,7 +277,7 @@ namespace Lively.UI.Shared.ViewModels
                 return new List<GalleryModel>();
 
             var client = httpClientFactory.CreateClient();
-            client.Timeout = TimeSpan.FromSeconds(12);
+            client.Timeout = TimeSpan.FromSeconds(25);
             client.DefaultRequestHeaders.UserAgent.ParseAdd("MotiWall/1.0 (+https://motiwalls.com)");
             using var response = await client.GetAsync(AnsvCuratedIndexUrl, cancellationToken);
             response.EnsureSuccessStatusCode();
@@ -443,7 +459,7 @@ namespace Lively.UI.Shared.ViewModels
                 : $"http://wallpaper.apc.360.cn/index.php?c=WallPaper&a=search&kw={Uri.EscapeDataString(kw)}&start={start}&count={count}&from=360chrome";
 
             var client = httpClientFactory.CreateClient();
-            client.Timeout = TimeSpan.FromSeconds(12);
+            client.Timeout = TimeSpan.FromSeconds(25);
             client.DefaultRequestHeaders.UserAgent.ParseAdd("MotiWall/1.0 (+https://github.com/tonychen5577-tech/MotiWall)");
             using var response = await client.GetAsync(url, cancellationToken);
             response.EnsureSuccessStatusCode();
@@ -502,7 +518,7 @@ namespace Lively.UI.Shared.ViewModels
                 return new List<GalleryModel>();
 
             var client = httpClientFactory.CreateClient();
-            client.Timeout = TimeSpan.FromSeconds(12);
+            client.Timeout = TimeSpan.FromSeconds(25);
             client.DefaultRequestHeaders.UserAgent.ParseAdd("MotiWall/1.0 (+https://github.com/tonychen5577-tech/MotiWall)");
 
             var hosts = IsZh ? new[] { BingCnBaseUrl, BingBaseUrl } : new[] { BingBaseUrl, BingCnBaseUrl };
