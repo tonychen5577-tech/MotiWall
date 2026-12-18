@@ -58,9 +58,9 @@
                     <HyperlinkButton x:Uid="AttributionLink" NavigateUri="https://github.com/tonychen5577-tech/MotiWall#readme" />
                     <HyperlinkButton x:Uid="LicenseLink" NavigateUri="https://github.com/tonychen5577-tech/MotiWall/blob/custom-dev/LICENSE" />
                     <HyperlinkButton x:Uid="PrivacyPolicyLink" NavigateUri="https://github.com/tonychen5577-tech/MotiWall/blob/custom-dev/PRIVACY.md" />
-                    <HyperlinkButton Content="MotiWall — 免费开源 Windows 动态壁纸桌面工作台 | ANSV (motiwalls.com)" NavigateUri="https://motiwalls.com/" />
-                    <HyperlinkButton Content="https://ansv.net" NavigateUri="https://ansv.net/?utm_source=motiwall" />
-                    <HyperlinkButton Content="support@ansv.net" NavigateUri="mailto:support@ansv.net?subject=MotiWall%20Support" />
+                    <HyperlinkButton Content="官方网站：motiwalls.com" NavigateUri="https://motiwalls.com/" />
+                    <HyperlinkButton Content="ANSV 仿真平台：ansv.net" NavigateUri="https://ansv.net/?utm_source=motiwall" />
+                    <HyperlinkButton Content="反馈邮箱：support@ansv.net" NavigateUri="mailto:support@ansv.net?subject=MotiWall%20Support" />
                 </StackPanel>
             </StackPanel>
         </ScrollViewer>

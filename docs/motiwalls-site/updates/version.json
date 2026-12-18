@@ -1,6 +1,6 @@
 {
-  "version": "1.0.2",
-  "fileName": "MotiWall-update-v1.0.2.zip",
-  "url": "https://motiwalls.com/updates/MotiWall-update-v1.0.2.zip",
-  "changelog": "## MotiWall v1.0.2\n\n- 优化：版本号精简显示为 v1.0.2（去掉末尾冗余 .0）\n- 修复：增强在线壁纸加载超时容错与自动回退，解决偶发加载失败问题"
+  "version": "1.0.3",
+  "fileName": "MotiWall-update-v1.0.3.zip",
+  "url": "https://motiwalls.com/updates/MotiWall-update-v1.0.3.zip",
+  "changelog": "## MotiWall v1.0.3\n\n- 修复：补全桌面扩展中心系统监控与音乐频谱启动参数，解决“等待系统数据”问题\n- 优化：精简“关于”页面官网与 ANSV 平台链接排版，避免文字截断"
 }

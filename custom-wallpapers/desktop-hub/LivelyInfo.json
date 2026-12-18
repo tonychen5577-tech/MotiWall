@@ -9,7 +9,7 @@
   "Contact": "https://motiwalls.com",
   "Type": 1,
   "FileName": "index.html",
-  "Arguments": null,
+  "Arguments": "--system-information true --system-nowplaying true --audio true",
   "IsAbsolutePath": false,
   "Id": null,
   "Tags": [

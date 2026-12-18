@@ -127,7 +127,10 @@ namespace Lively
                 var wallpaperInstallDir = Path.Combine(userSettings.Settings.WallpaperDir, Constants.CommonPartialPaths.WallpaperInstallDir);
                 var hubZip = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "custom-wallpapers", "desktop-hub.zip");
                 var hubTargetDir = Path.Combine(wallpaperInstallDir, "desktop-hub");
-                if (File.Exists(hubZip) && !File.Exists(Path.Combine(hubTargetDir, "LivelyInfo.json")))
+                var hubInfoPath = Path.Combine(hubTargetDir, "LivelyInfo.json");
+                var needsHubUpdate = !File.Exists(hubInfoPath) ||
+                    !File.ReadAllText(hubInfoPath).Contains("system-information", StringComparison.OrdinalIgnoreCase);
+                if (File.Exists(hubZip) && needsHubUpdate)
                 {
                     Directory.CreateDirectory(hubTargetDir);
                     ZipFile.ExtractToDirectory(hubZip, hubTargetDir, true);
