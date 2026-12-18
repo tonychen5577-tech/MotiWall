@@ -1,6 +1,9 @@
 {
   "version": "1.0.3",
+  "minPatchVersion": "1.0.0",
   "fileName": "MotiWall-update-v1.0.3.zip",
   "url": "https://motiwalls.com/updates/MotiWall-update-v1.0.3.zip",
+  "fullFileName": "MotiWall-v1.0.3-win-x64.zip",
+  "fullUrl": "https://github.com/tonychen5577-tech/MotiWall/releases/download/v1.0.3/MotiWall-v1.0.3-win-x64.zip",
   "changelog": "## MotiWall v1.0.3\n\n- 修复：补全桌面扩展中心系统监控与音乐频谱启动参数，解决“等待系统数据”问题\n- 优化：精简“关于”页面官网与 ANSV 平台链接排版，避免文字截断"
 }

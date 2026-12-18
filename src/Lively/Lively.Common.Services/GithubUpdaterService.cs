@@ -97,6 +97,20 @@ namespace Lively.Common.Services
                     Status = remoteVersion > currentVersion
                         ? AppUpdateStatus.available
                         : AppUpdateStatus.uptodate;
+
+                    if (Status == AppUpdateStatus.available &&
+                        lastMinPatchVersion != null &&
+                        currentVersion < NormalizeVersion(lastMinPatchVersion) &&
+                        lastFullUri != null &&
+                        !string.IsNullOrWhiteSpace(lastFullFileName))
+                    {
+                        LastCheckUri = lastFullUri;
+                        LastCheckFileName = lastFullFileName;
+                        LastCheckChangelog =
+                            "> ⚠️ 当前版本过旧，无法直接应用增量包，已自动切换为完整包升级（也可前往 https://motiwalls.com/ 下载）。\n" +
+                            "> ⚠️ Current version is below the minimum patch baseline; switched to full package update.\n\n" +
+                            LastCheckChangelog;
+                    }
                 }
             }
             catch (Exception ex)
@@ -141,6 +155,10 @@ namespace Lively.Common.Services
             return (string.IsNullOrEmpty(url) ? null : new Uri(url), fileName, version, gitRelease.Body ?? string.Empty);
         }
 
+        private Version lastMinPatchVersion;
+        private Uri lastFullUri;
+        private string lastFullFileName;
+
         private async Task<(Uri Url, string FileName, Version Version, string Changelog)> FetchFallbackManifestAsync()
         {
             var json = await httpClient.GetStringAsync(FallbackManifestUrl);
@@ -150,6 +168,13 @@ namespace Lively.Common.Services
             var urlStr = obj["url"]?.ToString();
             var fileName = obj["fileName"]?.ToString();
             var changelog = obj["changelog"]?.ToString() ?? string.Empty;
+
+            var minPatchStr = Regex.Replace(obj["minPatchVersion"]?.ToString() ?? "", "[A-Za-z ]", "");
+            lastMinPatchVersion = Version.TryParse(minPatchStr, out var minParsed) ? minParsed : null;
+            var fullUrlStr = obj["fullUrl"]?.ToString();
+            lastFullUri = string.IsNullOrWhiteSpace(fullUrlStr) ? null : new Uri(fullUrlStr);
+            lastFullFileName = obj["fullFileName"]?.ToString();
+
             return (string.IsNullOrEmpty(urlStr) ? null : new Uri(urlStr), fileName, version, changelog);
         }
 
