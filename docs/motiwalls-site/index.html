@@ -81,6 +81,11 @@
       color: var(--ink);
       text-decoration: none;
     }
+    .brand img {
+      width: 24px;
+      height: 24px;
+      border-radius: 5px;
+    }
     .brand-tag {
       font-size: 11px;
       padding: 2px 8px;
@@ -176,6 +181,28 @@
       border-color: var(--accent);
       color: var(--accent);
     }
+    .mirror-row {
+      margin-top: 12px;
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      align-items: center;
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .mirror-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: 6px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      color: var(--ink);
+      text-decoration: none;
+      font-weight: 500;
+    }
+    .mirror-link:hover { border-color: var(--accent); color: var(--accent); }
     .meta-line {
       margin-top: 16px;
       font-size: 13px;
@@ -329,15 +356,16 @@
 <body>
   <header>
     <div class="container nav">
-      <a class="brand" href="https://ansv.net">
-        <span>ANSV.NET</span>
-        <span class="brand-tag mono">MOTIWALL // DESKTOP</span>
+      <a class="brand" href="/">
+        <img src="images/logo.png" alt="MotiWall Logo" />
+        <span>MotiWall</span>
+        <span class="brand-tag mono">BY ANSV.NET</span>
       </a>
       <nav class="nav-links">
         <a href="https://ansv.net/?utm_source=motiwalls" target="_blank">ANSV 主站</a>
-        <a href="https://ansv.net/posts/motiwall-desktop-workbench/?utm_source=motiwalls" target="_blank">详细发布博客</a>
+        <a href="https://ansv.net/posts/motiwall-desktop-workbench/?utm_source=motiwalls" target="_blank">技术博文</a>
         <a href="https://ansv.net/simulations/?utm_source=motiwalls" target="_blank">在线仿真</a>
-        <a href="https://ansv.net/knowledge-base/?utm_source=motiwalls" target="_blank">技术知识库</a>
+        <a href="https://ansv.net/knowledge-base/?utm_source=motiwalls" target="_blank">知识库</a>
         <a href="https://github.com/tonychen5577-tech/MotiWall" target="_blank">GitHub</a>
         <span class="lang-switch">
           <a href="/" class="active">中</a>
@@ -357,14 +385,19 @@
       </p>
       <div class="cta-row">
         <a class="btn btn-primary" href="https://github.com/tonychen5577-tech/MotiWall/releases/download/v1.0.0/MotiWall-v1.0.0-win-x64.zip" target="_blank">
-          零依赖绿色版 (约 892 MB)
+          GitHub 零依赖绿色版 (892 MB)
         </a>
         <a class="btn" href="https://github.com/tonychen5577-tech/MotiWall/releases/download/v1.0.0/MotiWall-v1.0.0-win-x64-lite.zip" target="_blank">
-          精简便携版 (约 442 MB，需 .NET 9)
+          GitHub 精简便携版 (442 MB)
         </a>
         <a class="btn btn-accent" href="https://github.com/tonychen5577-tech/MotiWall" target="_blank">
           GitHub 开源仓库
         </a>
+      </div>
+      <div class="mirror-row">
+        <span>国内百度网盘分流（提取码 <code>ANSV</code>）：</span>
+        <a class="mirror-link" href="https://pan.baidu.com/s/1-X3jXFQ1CO_Szb3FFmg_xQ?pwd=ANSV" target="_blank">零依赖绿色版 (网盘)</a>
+        <a class="mirror-link" href="https://pan.baidu.com/s/1q8dqvXeg8dso9P0yoObRrA?pwd=ANSV" target="_blank">精简便携版 (网盘)</a>
       </div>
       <div class="meta-line mono">
         Windows 10 / 11 (x64) · 受管控电脑推荐“零依赖绿色版”；个人电脑推荐“精简便携版”（缺 .NET 9 时会自动弹窗引导安装）· 反馈邮箱: support@ansv.net

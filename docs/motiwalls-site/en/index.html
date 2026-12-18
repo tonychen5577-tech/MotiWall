@@ -81,6 +81,11 @@
       color: var(--ink);
       text-decoration: none;
     }
+    .brand img {
+      width: 24px;
+      height: 24px;
+      border-radius: 5px;
+    }
     .brand-tag {
       font-size: 11px;
       padding: 2px 8px;
@@ -177,6 +182,28 @@
       border-color: var(--accent);
       color: var(--accent);
     }
+    .mirror-row {
+      margin-top: 12px;
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      align-items: center;
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .mirror-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: 6px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      color: var(--ink);
+      text-decoration: none;
+      font-weight: 500;
+    }
+    .mirror-link:hover { border-color: var(--accent); color: var(--accent); }
     .meta-line {
       margin-top: 16px;
       font-size: 13px;
@@ -330,9 +357,10 @@
 <body>
   <header>
     <div class="container nav">
-      <a class="brand" href="https://ansv.net/en/?utm_source=motiwalls">
-        <span>ANSV.NET</span>
-        <span class="brand-tag mono">MOTIWALL // DESKTOP</span>
+      <a class="brand" href="/en/">
+        <img src="../images/logo.png" alt="MotiWall Logo" />
+        <span>MotiWall</span>
+        <span class="brand-tag mono">BY ANSV.NET</span>
       </a>
       <nav class="nav-links">
         <a href="https://ansv.net/en/?utm_source=motiwalls" target="_blank">ANSV Home</a>
@@ -358,14 +386,19 @@
       </p>
       <div class="cta-row">
         <a class="btn btn-primary" href="https://github.com/tonychen5577-tech/MotiWall/releases/download/v1.0.0/MotiWall-v1.0.0-win-x64.zip" target="_blank">
-          Self-Contained Portable (~892 MB)
+          GitHub Self-Contained (892 MB)
         </a>
         <a class="btn" href="https://github.com/tonychen5577-tech/MotiWall/releases/download/v1.0.0/MotiWall-v1.0.0-win-x64-lite.zip" target="_blank">
-          Lite Portable (~442 MB, .NET 9)
+          GitHub Lite Portable (442 MB)
         </a>
         <a class="btn btn-accent" href="https://github.com/tonychen5577-tech/MotiWall" target="_blank">
           GitHub Repository
         </a>
+      </div>
+      <div class="mirror-row">
+        <span>China Mirror / Baidu Netdisk (Code: <code>ANSV</code>):</span>
+        <a class="mirror-link" href="https://pan.baidu.com/s/1-X3jXFQ1CO_Szb3FFmg_xQ?pwd=ANSV" target="_blank">Self-Contained (Baidu)</a>
+        <a class="mirror-link" href="https://pan.baidu.com/s/1q8dqvXeg8dso9P0yoObRrA?pwd=ANSV" target="_blank">Lite Portable (Baidu)</a>
       </div>
       <div class="meta-line mono">
         Windows 10 / 11 (x64) · Self-Contained needs zero runtime install · Lite prompts .NET 9 download if missing · Support: support@ansv.net
