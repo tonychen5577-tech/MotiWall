@@ -2,6 +2,7 @@ param(
     [ValidateSet("Debug", "Release")]
     [string]$Configuration = "Debug",
     [string]$OutputDir = "",
+    [switch]$FrameworkDependent,
     [switch]$SkipBuild,
     [switch]$Launch
 )
@@ -24,6 +25,13 @@ if (-not $SkipBuild) {
     if ($LASTEXITCODE -ne 0) {
         throw "MSBuild failed with exit code $LASTEXITCODE"
     }
+    if ($Configuration -eq "Release" -and -not $FrameworkDependent) {
+        Write-Host "[1b/3] Publishing self-contained MotiWall & WinUI (win-x64)..." -ForegroundColor Cyan
+        & dotnet publish (Join-Path $RepoRoot "src\Lively\Lively\Lively.csproj") -c Release -r win-x64 --self-contained true /p:Platform=x64
+        if ($LASTEXITCODE -ne 0) { throw "dotnet publish Lively failed with exit code $LASTEXITCODE" }
+        & dotnet publish (Join-Path $RepoRoot "src\Lively\Lively.UI.WinUI\Lively.UI.WinUI.csproj") -c Release -r win-x64 --self-contained true /p:Platform=x64
+        if ($LASTEXITCODE -ne 0) { throw "dotnet publish Lively.UI.WinUI failed with exit code $LASTEXITCODE" }
+    }
 }
 
 Write-Host "[2/3] Stopping running MotiWall/Lively processes (if any)..." -ForegroundColor Cyan
@@ -39,43 +47,64 @@ function Sync-Folder($Source, $Target) {
         return
     }
     New-Item -ItemType Directory -Force -Path $Target | Out-Null
-    $null = robocopy $Source $Target /E /R:2 /W:1 /NFL /NDL /NJH /NJS /NP
+    $xdArgs = if ($FrameworkDependent) { @("/XD", (Join-Path $Source "win-x64")) } else { @() }
+    $null = robocopy $Source $Target /E @xdArgs /R:2 /W:1 /NFL /NDL /NJH /NJS /NP
     if ($LASTEXITCODE -ge 8) {
         throw "robocopy failed ($LASTEXITCODE): $Source -> $Target"
     }
 }
 
 function Sync-FirstExisting($Candidates, $Target) {
-    foreach ($src in $Candidates) {
-        if (Test-Path $src) {
-            Sync-Folder $src $Target
-            return
-        }
+    $existing = @($Candidates | Where-Object { Test-Path $_ })
+    if ($existing.Count -eq 0) {
+        Write-Warning "No source found for $Target"
+        return
     }
-    Write-Warning "No source found for $Target"
+    $best = $existing | Sort-Object {
+        $latest = Get-ChildItem -Path $_ -File -Include *.dll,*.exe -ErrorAction SilentlyContinue | Sort-Object LastWriteTimeUtc -Descending | Select-Object -First 1
+        if ($latest) { $latest.LastWriteTimeUtc } else { [datetime]::MinValue }
+    } -Descending | Select-Object -First 1
+    Sync-Folder $best $Target
 }
 
 # Core
-Sync-FirstExisting @(
-    (Join-Path $RepoRoot "src\Lively\Lively\bin\x64\$Configuration\net9.0-windows10.0.18362.0"),
-    (Join-Path $RepoRoot "src\Lively\Lively\bin\$Configuration\net9.0-windows10.0.18362.0")
-) $OutputDir
+if ($Configuration -eq "Release" -and -not $FrameworkDependent) {
+    $CorePublish = Join-Path $RepoRoot "src\Lively\Lively\bin\x64\Release\net9.0-windows10.0.18362.0\win-x64\publish"
+    if (-not (Test-Path (Join-Path $CorePublish "MotiWall.exe"))) {
+        throw "Self-contained Core publish not found: $CorePublish"
+    }
+    Remove-Item (Join-Path $OutputDir "win-x64") -Recurse -Force -ErrorAction SilentlyContinue
+    Sync-Folder $CorePublish $OutputDir
+} else {
+    $CoreCandidates = @(
+        (Join-Path $RepoRoot "src\Lively\Lively\bin\x64\$Configuration\net9.0-windows10.0.18362.0"),
+        (Join-Path $RepoRoot "src\Lively\Lively\bin\$Configuration\net9.0-windows10.0.18362.0")
+    )
+    Sync-FirstExisting $CoreCandidates $OutputDir
+}
 
 # WinUI UI
-Sync-FirstExisting @(
-    (Join-Path $RepoRoot "src\Lively\Lively.UI.WinUI\bin\x64\$Configuration\net9.0-windows10.0.22621.0"),
-    (Join-Path $RepoRoot "src\Lively\Lively.UI.WinUI\bin\$Configuration\net9.0-windows10.0.22621.0")
-) (Join-Path $OutputDir "plugins\UI")
+$UiDst = Join-Path $OutputDir "plugins\UI"
+if ($Configuration -eq "Release" -and -not $FrameworkDependent) {
+    $UiPublish = Join-Path $RepoRoot "src\Lively\Lively.UI.WinUI\bin\x64\Release\net9.0-windows10.0.22621.0\win-x64\publish"
+    if (-not (Test-Path (Join-Path $UiPublish "Lively.UI.WinUI.exe"))) {
+        throw "Self-contained UI publish not found: $UiPublish"
+    }
+    Remove-Item (Join-Path $UiDst "win-x64") -Recurse -Force -ErrorAction SilentlyContinue
+    Sync-Folder $UiPublish $UiDst
+} else {
+    $UiCandidates = @(
+        (Join-Path $RepoRoot "src\Lively\Lively.UI.WinUI\bin\x64\$Configuration\net9.0-windows10.0.22621.0"),
+        (Join-Path $RepoRoot "src\Lively\Lively.UI.WinUI\bin\$Configuration\net9.0-windows10.0.22621.0")
+    )
+    Sync-FirstExisting $UiCandidates $UiDst
+}
 
 # Players & Watchdog
 Sync-FirstExisting @(
     (Join-Path $RepoRoot "src\Lively\Lively.Player.WebView2\bin\x64\$Configuration"),
     (Join-Path $RepoRoot "src\Lively\Lively.Player.WebView2\bin\$Configuration")
 ) (Join-Path $OutputDir "plugins\webview2")
-Sync-FirstExisting @(
-    (Join-Path $RepoRoot "src\Lively\Lively.Player.CefSharp\bin\x64\$Configuration"),
-    (Join-Path $RepoRoot "src\Lively\Lively.Player.CefSharp\bin\$Configuration")
-) (Join-Path $OutputDir "plugins\cef")
 Sync-FirstExisting @(
     (Join-Path $RepoRoot "src\Lively\Lively.Player.Wmf\bin\x64\$Configuration"),
     (Join-Path $RepoRoot "src\Lively\Lively.Player.Wmf\bin\$Configuration")
@@ -89,14 +118,39 @@ Sync-FirstExisting @(
     (Join-Path $RepoRoot "src\Lively\Lively.Utility.Watchdog\bin\$Configuration")
 ) (Join-Path $OutputDir "plugins\Watchdog")
 
+# Slim down portable build: remove unused CEF (405MB), 32-bit VLC (win-x86), and Release PDBs
+Remove-Item (Join-Path $OutputDir "plugins\cef") -Recurse -Force -ErrorAction SilentlyContinue
+Remove-Item (Join-Path $OutputDir "plugins\vlc\libvlc\win-x86") -Recurse -Force -ErrorAction SilentlyContinue
+if ($Configuration -eq "Release") {
+    Get-ChildItem -Path $OutputDir -Recurse -Filter "*.pdb" -File -ErrorAction SilentlyContinue | Remove-Item -Force -ErrorAction SilentlyContinue
+}
+
 # Custom HTML wallpapers (without runtime cache)
+$CustomSrcHub = Join-Path $RepoRoot "custom-wallpapers\desktop-hub"
+$CustomSrcHubZip = Join-Path $RepoRoot "custom-wallpapers\desktop-hub.zip"
+if (Test-Path $CustomSrcHub) {
+    Remove-Item $CustomSrcHubZip -Force -ErrorAction SilentlyContinue
+    Push-Location $CustomSrcHub
+    tar.exe -a -c -f $CustomSrcHubZip *
+    Pop-Location
+}
 $CustomDst = Join-Path $OutputDir "custom-wallpapers"
 New-Item -ItemType Directory -Force -Path $CustomDst | Out-Null
 Copy-Item (Join-Path $RepoRoot "custom-wallpapers\*.html") $CustomDst -Force -ErrorAction SilentlyContinue
-Sync-Folder (Join-Path $RepoRoot "custom-wallpapers\desktop-hub") (Join-Path $CustomDst "desktop-hub")
+Copy-Item $CustomSrcHubZip $CustomDst -Force -ErrorAction SilentlyContinue
+Sync-Folder $CustomSrcHub (Join-Path $CustomDst "desktop-hub")
 
 # Remove legacy Lively.exe if present after rename to MotiWall.exe
 Remove-Item (Join-Path $OutputDir "Lively.exe"), (Join-Path $OutputDir "Lively.dll"), (Join-Path $OutputDir "Lively.pdb"), (Join-Path $OutputDir "Lively.deps.json"), (Join-Path $OutputDir "Lively.runtimeconfig.json") -ErrorAction SilentlyContinue
+
+# Verify self-contained runtimeconfig.json when building Release portable
+if ($Configuration -eq "Release" -and -not $FrameworkDependent) {
+    foreach ($rc in @((Join-Path $OutputDir "MotiWall.runtimeconfig.json"), (Join-Path $UiDst "Lively.UI.WinUI.runtimeconfig.json"))) {
+        if (-not ((Get-Content $rc -Raw) -match '"includedFrameworks"')) {
+            throw "Expected self-contained runtimeconfig.json (includedFrameworks) at $rc"
+        }
+    }
+}
 
 $ExePath = Join-Path $OutputDir "MotiWall.exe"
 Write-Host "Portable build ready: $ExePath" -ForegroundColor Green

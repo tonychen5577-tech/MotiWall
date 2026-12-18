@@ -46,7 +46,7 @@
 
 | 版本 | 体积 | 适用场景 | GitHub 官方下载 | 国内百度网盘分流（提取码 `ANSV`） |
 | :--- | :---: | :--- | :--- | :--- |
-| **零依赖绿色版** | ~892 MB | 公司受管控电脑 / 无管理员权限（内置 .NET 9，解压即用） | [MotiWall-v1.0.0-win-x64.zip](https://github.com/tonychen5577-tech/MotiWall/releases/download/v1.0.0/MotiWall-v1.0.0-win-x64.zip) | [百度网盘下载](https://pan.baidu.com/s/18IOKB6HF5me5iVWavAGOFw?pwd=ANSV) |
+| **零依赖绿色版** | ~252 MB | 公司受管控电脑 / 无管理员权限（内置 .NET 9，解压即用） | [MotiWall-v1.0.0-win-x64.zip](https://github.com/tonychen5577-tech/MotiWall/releases/download/v1.0.0/MotiWall-v1.0.0-win-x64.zip) | [百度网盘下载](https://pan.baidu.com/s/18IOKB6HF5me5iVWavAGOFw?pwd=ANSV) |
 | **精简便携版** | ~442 MB | 个人电脑（体积小一半，缺 .NET 9 时首次打开自动弹窗引导安装） | [MotiWall-v1.0.0-win-x64-lite.zip](https://github.com/tonychen5577-tech/MotiWall/releases/download/v1.0.0/MotiWall-v1.0.0-win-x64-lite.zip) | [百度网盘下载](https://pan.baidu.com/s/1u6NuP34o0V_jqzb4ngGAIA?pwd=ANSV) |
 
 解压到固定目录后直接双击 `MotiWall.exe` 运行；更多图文操作与自制视频/仿真壁纸教程请访问官网 **[https://motiwalls.com/](https://motiwalls.com/)** 或查看 [自制壁纸指南](docs/motiwall-diy-wallpaper-guide.md)。
