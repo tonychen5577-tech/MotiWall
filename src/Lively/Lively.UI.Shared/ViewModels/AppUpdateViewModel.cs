@@ -48,11 +48,16 @@ namespace Lively.UI.Shared.ViewModels
             appUpdater.UpdateChecked += AppUpdater_UpdateChecked;
             i18n.CultureChanged += I18n_CultureChanged;
 
-            // Upstream update check on UI startup disabled.
-            // if (appUpdater.Status == AppUpdateStatus.notchecked)
-            //     _ = CheckUpdate();
+            if (appUpdater.Status == AppUpdateStatus.notchecked)
+                _ = CheckUpdate();
            
         }
+
+        public string LastCheckChangelog => appUpdater.LastCheckChangelog ?? string.Empty;
+
+        public string LatestVersionText => appUpdater.LastCheckVersion != null && appUpdater.LastCheckVersion.Major > 0
+            ? $"v{appUpdater.LastCheckVersion}"
+            : "-";
 
         public bool IsWinStore => PackageUtil.IsRunningAsPackaged;
 
@@ -143,8 +148,10 @@ namespace Lively.UI.Shared.ViewModels
                     CurrentProgress = (float)(progress.downloaded * 100 / progress.total);
                 }), downloadCts.Token);
 
-                if (!downloadCts.Token.IsCancellationRequested)
+                if (!downloadCts.Token.IsCancellationRequested && File.Exists(filePath))
                     IsUpdateDownloaded = true;
+                else if (!downloadCts.Token.IsCancellationRequested)
+                    throw new FileNotFoundException("Update package was not saved.", filePath);
             }
             catch (Exception ex)
             {

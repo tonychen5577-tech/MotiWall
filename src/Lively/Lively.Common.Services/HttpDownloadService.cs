@@ -32,7 +32,7 @@ namespace Lively.Common.Services
                     progress?.Report((downloadedInMB, totalInMB));
                 });
             }
-            catch (OperationCanceledException)
+            catch (OperationCanceledException) when (cancellationToken.IsCancellationRequested)
             {
                 try
                 {
@@ -72,7 +72,9 @@ namespace Lively.Common.Services
                 throw new ArgumentNullException(nameof(toStream));
 
             using var client = httpClientFactory.CreateClient();
+            client.Timeout = TimeSpan.FromMinutes(5);
             using HttpResponseMessage response = await client.GetAsync(uri, HttpCompletionOption.ResponseHeadersRead, cancellationToken).ConfigureAwait(false);
+            response.EnsureSuccessStatusCode();
 
             if (progressCallback != null)
             {

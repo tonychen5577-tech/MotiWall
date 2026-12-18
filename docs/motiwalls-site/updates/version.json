@@ -1,0 +1,6 @@
+{
+  "version": "1.0.1.0",
+  "fileName": "MotiWall-update-v1.0.1.zip",
+  "url": "https://motiwalls.com/updates/MotiWall-update-v1.0.1.zip",
+  "changelog": "## MotiWall v1.0.1\n\n- 新增：设置 → 常规 支持一键创建桌面快捷方式 (`MotiWall.lnk`)\n- 新增：关于与帮助页面加入官方网站入口 (`https://motiwalls.com/`)\n- 优化：国内优先通过 motiwalls.com CDN 下载增量更新包，修复下载超时导致找不到更新包的异常"
+}

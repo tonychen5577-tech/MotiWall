@@ -1,8 +1,12 @@
 ﻿using Lively.Common.Helpers;
 using Lively.Models.Services;
+using Newtonsoft.Json.Linq;
 using System;
 using System.Diagnostics;
+using System.Net.Http;
+using System.Reflection;
 using System.Runtime.InteropServices;
+using System.Text.RegularExpressions;
 using System.Threading.Tasks;
 using Timer = System.Timers.Timer;
 
@@ -10,17 +14,24 @@ namespace Lively.Common.Services
 {
     public sealed class GithubUpdaterService : IAppUpdaterService
     {
+        private const string GitHubOwner = "tonychen5577-tech";
+        private const string GitHubRepo = "MotiWall";
+        // Cloudflare Pages static manifest primary URL (fast CDN in China & global).
+        // Expected JSON format: { "version": "1.0.1", "fileName": "MotiWall-update-v1.0.1.zip", "url": "https://...", "changelog": "..." }
+        private const string FallbackManifestUrl = "https://motiwalls.com/updates/version.json";
+
         //in milliseconds
         private readonly int fetchDelayError = 30 * 60 * 1000; //30min
         private readonly int fetchDelayRepeat = 12 * 60 * 60 * 1000; //12hr
         private readonly Timer retryTimer = new Timer();
+        private static readonly HttpClient httpClient = new HttpClient { Timeout = TimeSpan.FromSeconds(15) };
         private static Architecture ProcessArch => RuntimeInformation.ProcessArchitecture;
 
         //public
         public AppUpdateStatus Status { get; private set; } = AppUpdateStatus.notchecked;
         public DateTime LastCheckTime { get; private set; } = DateTime.MinValue;
         public Version LastCheckVersion { get; private set; } = new Version(0, 0, 0, 0);
-        public string LastCheckChangelog { get; private set; }
+        public string LastCheckChangelog { get; private set; } = string.Empty;
         public Uri LastCheckUri { get; private set; }
         public string LastCheckFileName { get; private set; }
 
@@ -31,8 +42,6 @@ namespace Lively.Common.Services
             retryTimer.Elapsed += RetryTimer_Elapsed;
             //giving the retry delay is not reliable since it will reset if system sleeps/suspends.
             retryTimer.Interval = 5 * 60 * 1000;
-
-            Debug.WriteLine("App Update checking is disabled in DEBUG mode.");
         }
 
         /// <summary>
@@ -62,35 +71,95 @@ namespace Lively.Common.Services
             }
         }
 
-        public Task<AppUpdateStatus> CheckUpdate(int fetchDelay)
+        public async Task<AppUpdateStatus> CheckUpdate(int fetchDelay)
         {
-            // Upstream GitHub update checks disabled for custom build.
-            Status = AppUpdateStatus.uptodate;
-            LastCheckTime = DateTime.Now;
+            try
+            {
+                if (fetchDelay > 0)
+                    await Task.Delay(fetchDelay);
+
+                var (url, fileName, version, changelog) = await FetchLatestPackageAsync();
+                LastCheckTime = DateTime.Now;
+
+                if (version == null || url == null || string.IsNullOrEmpty(fileName))
+                {
+                    Status = AppUpdateStatus.uptodate;
+                }
+                else
+                {
+                    LastCheckVersion = version;
+                    LastCheckUri = url;
+                    LastCheckFileName = fileName;
+                    LastCheckChangelog = changelog ?? string.Empty;
+
+                    var currentVersion = NormalizeVersion(Assembly.GetEntryAssembly()?.GetName().Version ?? new Version(1, 0, 0, 0));
+                    var remoteVersion = NormalizeVersion(version);
+                    Status = remoteVersion > currentVersion
+                        ? AppUpdateStatus.available
+                        : AppUpdateStatus.uptodate;
+                }
+            }
+            catch (Exception ex)
+            {
+                Debug.WriteLine($"Update check failed: {ex.Message}");
+                LastCheckTime = DateTime.Now;
+                Status = AppUpdateStatus.error;
+            }
+
             UpdateChecked?.Invoke(this, new AppUpdaterEventArgs(Status, LastCheckVersion, LastCheckTime, LastCheckUri, LastCheckFileName));
-            return Task.FromResult(Status);
+            return Status;
         }
 
         public async Task<(Uri Url, string FileName, Version AppVersion)> GetLatestRelease(bool isBeta)
         {
-            var userName = "rocksdanister";
-            var repositoryName = isBeta ? "lively-beta" : "lively";
-            var gitRelease = await GithubUtil.GetLatestRelease(userName, repositoryName);
-            Version version = GithubUtil.GetVersion(gitRelease);
+            var (url, fileName, version, _) = await FetchLatestPackageAsync();
+            return (url, fileName, version);
+        }
 
-            // Get latest installer file
-            var arch = GetArchSetupString(ProcessArch);
-            // Format: lively_setup_ARCH_full_vXXXX.exe, XXXX - 4 digit version no and ARCH - x86, arm64
-            var (fileName, url) = GithubUtil.GetAssetUrl(gitRelease, $"lively_setup_{arch}_full");
-            if (fileName == null && ProcessArch == Architecture.X64)
+        private async Task<(Uri Url, string FileName, Version Version, string Changelog)> FetchLatestPackageAsync()
+        {
+            if (!string.IsNullOrWhiteSpace(FallbackManifestUrl))
             {
-                // Fallback, old updater has hardcoded arch value so for backward compatibility initially x64 setup will be named x86.
-                // In the future make an x86 installer that downloads x64 installer and installs.
-                // Lively v2.1 onwards only x64 version is available.
-                (fileName, url) = GithubUtil.GetAssetUrl(gitRelease, $"lively_setup_x86_full");
+                try
+                {
+                    var manifest = await FetchFallbackManifestAsync();
+                    if (manifest.Url != null && manifest.Version != null)
+                        return manifest;
+                }
+                catch { /* Fallback to GitHub Releases */ }
             }
 
-            return (url is null ? null : new Uri(url), fileName, version);
+            var gitRelease = await GithubUtil.GetLatestRelease(GitHubOwner, GitHubRepo);
+            var version = GithubUtil.GetVersion(gitRelease);
+            // Prefer incremental patch archive (e.g. MotiWall-update-v1.0.1.zip), fallback to portable zip.
+            var (fileName, url) = GithubUtil.GetAssetUrl(gitRelease, "MotiWall-update-");
+            if (string.IsNullOrEmpty(url))
+            {
+                var arch = GetArchSetupString(ProcessArch);
+                (fileName, url) = GithubUtil.GetAssetUrl(gitRelease, $"win-{arch}.zip");
+            }
+            return (string.IsNullOrEmpty(url) ? null : new Uri(url), fileName, version, gitRelease.Body ?? string.Empty);
+        }
+
+        private async Task<(Uri Url, string FileName, Version Version, string Changelog)> FetchFallbackManifestAsync()
+        {
+            var json = await httpClient.GetStringAsync(FallbackManifestUrl);
+            var obj = JObject.Parse(json);
+            var verStr = Regex.Replace(obj["version"]?.ToString() ?? "0.0.0.0", "[A-Za-z ]", "");
+            var version = Version.TryParse(verStr, out var parsed) ? parsed : null;
+            var urlStr = obj["url"]?.ToString();
+            var fileName = obj["fileName"]?.ToString();
+            var changelog = obj["changelog"]?.ToString() ?? string.Empty;
+            return (string.IsNullOrEmpty(urlStr) ? null : new Uri(urlStr), fileName, version, changelog);
+        }
+
+        private static Version NormalizeVersion(Version v)
+        {
+            return new Version(
+                Math.Max(0, v.Major),
+                Math.Max(0, v.Minor),
+                Math.Max(0, v.Build),
+                Math.Max(0, v.Revision));
         }
 
         private static string GetArchSetupString(Architecture arch)
