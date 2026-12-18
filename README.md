@@ -1,12 +1,16 @@
 <p align="center">
-  <img src="docs/images/logo.png" alt="MotiWall Logo" width="128" />
+  <img src="docs/motiwalls-site/images/logo.png" alt="MotiWall Logo" width="112" />
 </p>
 
 <h1 align="center">MotiWall</h1>
 
 <p align="center">
-  A lightweight, extensible Windows live wallpaper and desktop enhancement engine<br/>
-  <b>English</b> | <a href="README.zh-CN.md">简体中文</a>
+  Open-Source Windows Dynamic Wallpaper &amp; Engineering Desktop Workbench<br/>
+  <b>English</b> | <a href="README.zh-CN.md">简体中文</a><br/><br/>
+  <a href="https://motiwalls.com/en/"><b>Official Website (motiwalls.com)</b></a> ·
+  <a href="https://github.com/tonychen5577-tech/MotiWall/releases/tag/v1.0.0"><b>Download v1.0.0</b></a> ·
+  <a href="https://ansv.net/en/posts/motiwall-desktop-workbench/"><b>Release Blog</b></a> ·
+  <a href="https://ansv.net/en/simulations/"><b>ANSV Online Simulations</b></a>
 </p>
 
 > **Open Source Attribution**
@@ -15,69 +19,42 @@
 
 ---
 
+## Desktop Showcase
+
+![MotiWall Desktop Panorama](docs/motiwalls-site/images/showcase-panorama.png)
+
+| Workbench + Telemetry + Lyrics | Quick Settings Panel | 29 Engineering Unit Pairs |
+| :---: | :---: | :---: |
+| ![Workbench](docs/motiwalls-site/images/showcase-desktop.png) | ![Settings](docs/motiwalls-site/images/showcase-settings.png) | ![Converter](docs/motiwalls-site/images/showcase-converter.png) |
+
+---
+
 ## Key Features
 
-- **Flexible Live Wallpapers**: Supports interactive HTML5 / WebGL webpages (WebView2 / CefSharp), videos & GIFs (WMF / VLC / libVlc / MPV), and Windows screensaver mode.
-- **Built-in Gallery (No Login Required)**:
-  - Browse and search **Wallhaven** (`sorting=toplist`, keyword search) and **Bing** featured wallpapers.
-  - One-click download and automatic import into your local wallpaper library.
-- **Background Wallpaper Cache Service**:
-  - Automatically syncs Bing daily wallpapers (last 8 days, 1920x1080) and Wallhaven popular categories (`All`, `General`, `Anime`, `People`) every 4 hours into `custom-wallpapers/cache/` for instant switching.
-- **Custom Dual-Timezone Clock & Weather Wallpapers** (`custom-wallpapers/`):
-  - `desktop-clock.html` (compact top-right desktop clock) & `dual-clock.html` (centered screensaver clock).
-  - Powered by **Open-Meteo** weather & geocoding APIs with preset/custom city selection and 30-minute local caching.
-  - Pure HTML control panel for seamless desktop interaction (timezones, weather cities, and Bing/Wallhaven backgrounds).
-- **One-Click Plugin Installer**:
-  - Automatically downloads and extracts optional `mpv` and `libVlc` backends directly inside **Settings → Wallpaper**.
+- **Solver &amp; Build Process Watcher**: Real-time monitoring for `matlab, fluent, maxwell, hfss, comsol, mapdl, python, msbuild` (customizable keywords), displaying `RUNNING / DONE` status and elapsed time directly on your desktop.
+- **29 Motor &amp; Mechanical Unit Conversions**: Bidirectional lookup for `Gs ↔ mT`, `kOe ↔ kA/m`, `gf·cm ↔ mN·m`, `V/krpm ↔ N·m/A`, `RPM ↔ rad/s`, `MPa ↔ psi`, `dB`, and more, plus one-click Windows Calculator launch.
+- **Hardware &amp; Multi-NIC Telemetry**: Live CPU load &amp; temperature, GPU usage, RAM utilization, multi-adapter/VPN network throughput, and disk free space + I/O speed.
+- **Global Dual-Timezone &amp; City Weather**: Auto-locates or searches cities worldwide in English/Chinese (`Open-Meteo`), with single-clock or dual-clock modes.
+- **Music Controls, Lyrics &amp; Todo Notes**: Synced desktop lyrics, toggleable audio spectrum visualizer, and persistent desktop notes/todo list.
+- **Free-Drag, Magnetic Snap &amp; Lock**: Default right-aligned stack with equal spacing; unlock any card to drag with 8px grid &amp; equal-gap magnetic snapping, then lock to hide the lock icon.
+- **Ultra-Low Overhead &amp; Auto-Pause**: Automatically pauses live wallpapers when fullscreen apps, games, or CAD/solvers are active; supports hardware-accelerated MP4 (MPV), WebView2 HTML, 3D depth parallax, adaptive taskbar themes, and screensaver mode.
+- **360 &amp; Bing Wallpaper Rotation**: Built-in `360 Wallpapers` and `Bing Daily` sources with scheduled auto-rotation, plus dual **ANSV / General** modes and live **EN / 中文** switching.
 
 ---
 
-## Screenshots
+## Download (Windows 10 / 11 x64 Portable)
 
-**Desktop Dual-Timezone Clock + Real-Time Weather + Cached Bing Wallpaper:**
+| Variant | Size | Best For | GitHub Release | China Mirror (Baidu Netdisk, Code: `ANSV`) |
+| :--- | :---: | :--- | :--- | :--- |
+| **Self-Contained Portable** | ~892 MB | Locked-down / managed PCs (zero runtime install) | [MotiWall-v1.0.0-win-x64.zip](https://github.com/tonychen5577-tech/MotiWall/releases/download/v1.0.0/MotiWall-v1.0.0-win-x64.zip) | [Baidu Link](https://pan.baidu.com/s/1-X3jXFQ1CO_Szb3FFmg_xQ?pwd=ANSV) |
+| **Lite Portable** | ~442 MB | Personal PCs (auto-prompts .NET 9 download if missing) | [MotiWall-v1.0.0-win-x64-lite.zip](https://github.com/tonychen5577-tech/MotiWall/releases/download/v1.0.0/MotiWall-v1.0.0-win-x64-lite.zip) | [Baidu Link](https://pan.baidu.com/s/1q8dqvXeg8dso9P0yoObRrA?pwd=ANSV) |
 
-![MotiWall Desktop Preview](docs/images/desktop-preview.jpg)
-
-**Local Wallpaper Library:**
-
-![MotiWall Library](docs/images/library-preview.png)
-
-**Built-in Gallery — Wallhaven Popular & Search:**
-
-![MotiWall Gallery Wallhaven](docs/images/gallery-wallhaven.jpg)
-
-**Built-in Gallery — Bing Featured Wallpapers:**
-
-![MotiWall Gallery Bing](docs/images/gallery-bing.jpg)
+Extract the archive to a permanent folder and run `MotiWall.exe` (supports auto-start on boot and incremental GitHub updates).
 
 ---
 
-## Download
+## Support &amp; Links
 
-Download the latest portable release from **[Releases](https://github.com/tonychen5577-tech/MotiWall/releases)** (e.g. `MotiWall-v1.0.0-win-x64.zip`), extract, and run `MotiWall.exe`.
-
----
-
-## Build from Source
-
-### Prerequisites
-- Windows 10 / 11 (x64)
-- Visual Studio 2022 / 2026 with **.NET desktop development** & **WinUI application development** workloads
-- **.NET 9.0 SDK** & **.NET Framework 4.7.2 Developer Pack**
-
-### One-Click Portable Build
-```powershell
-powershell -ExecutionPolicy Bypass -File "scripts\build-portable.ps1" -Launch
-```
-
-For an optimized Release build:
-```powershell
-powershell -ExecutionPolicy Bypass -File "scripts\build-portable.ps1" -Configuration Release -Launch
-```
-Output executable: `dist\MotiWall\MotiWall.exe`
-
----
-
-## License
-
-This project is licensed under the **GPL-3.0 License** — see [LICENSE](LICENSE) for details.
+- **Official Website**: https://motiwalls.com/en/
+- **ANSV Platform**: https://ansv.net/en/ · [Simulations](https://ansv.net/en/simulations/) · [Knowledge Base](https://ansv.net/en/knowledge-base/)
+- **Bug Reports**: [GitHub Issues](https://github.com/tonychen5577-tech/MotiWall/issues) or email `support@ansv.net`

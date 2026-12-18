@@ -1,82 +1,60 @@
 <p align="center">
-  <img src="docs/images/logo.png" alt="MotiWall Logo" width="128" />
+  <img src="docs/motiwalls-site/images/logo.png" alt="MotiWall Logo" width="112" />
 </p>
 
 <h1 align="center">MotiWall</h1>
 
 <p align="center">
-  轻量、可扩展的 Windows 动态壁纸与桌面增强引擎<br/>
-  <a href="README.md">English</a> | <b>简体中文</b>
+  免费开源 Windows 动态壁纸桌面软件与工程师桌面工作台<br/>
+  <a href="README.md">English</a> | <b>简体中文</b><br/><br/>
+  <a href="https://motiwalls.com/"><b>官方网站 (motiwalls.com)</b></a> ·
+  <a href="https://github.com/tonychen5577-tech/MotiWall/releases/tag/v1.0.0"><b>下载 v1.0.0</b></a> ·
+  <a href="https://ansv.net/posts/motiwall-desktop-workbench/"><b>发布博文</b></a> ·
+  <a href="https://ansv.net/simulations/"><b>ANSV 在线仿真</b></a>
 </p>
 
 > **开源声明**
 >
-> **MotiWall** 基于开源项目 **[Lively Wallpaper](https://github.com/rocksdanister/lively)**（作者 [rocksdanister](https://github.com/rocksdanister)）进行深度定制开发，遵循 **GNU General Public License v3.0 (GPL-3.0)** 开源协议，完整保留原版 [LICENSE](LICENSE) 与版权声明。
+> **MotiWall** 基于开源项目 **[Lively Wallpaper](https://github.com/rocksdanister/lively)**（作者 [rocksdanister](https://github.com/rocksdanister)）深度定制开发，遵循 **GNU General Public License v3.0 (GPL-3.0)** 开源协议，完整保留原版 [LICENSE](LICENSE) 与版权声明。
 
 ---
 
-## 核心特性
+## 桌面实景预览
 
-- **多格式动态壁纸支持**：支持交互式 HTML5 / WebGL 网页（WebView2 / CefSharp）、视频与 GIF（WMF / VLC / libVlc / MPV）以及桌面屏保模式。
-- **免登录内置图库（Gallery）**：
-  - 接入 **Wallhaven** 热门榜（`sorting=toplist`、支持关键词搜索）与 **Bing 必应精选** 接口。
-  - 点击壁纸卡片即可流式下载高清原图，并自动导入本地壁纸库直接应用。
-- **后台静默壁纸缓存服务**：
-  - 启动时及每 4 小时自动拉取近 8 天必应 `1920x1080` 高清壁纸，以及 Wallhaven 热门分类（全部 / 综合风景 / 动漫二次元 / 人物写真），缓存至 `custom-wallpapers/cache/`，切换壁纸零延迟。
-- **自制双时区时钟与实时天气壁纸**（`custom-wallpapers/`）：
-  - `desktop-clock.html`（桌面右上角紧凑时钟）与 `dual-clock.html`（屏保居中时钟）。
-  - 接入免费 **Open-Meteo** 气象与地理编码接口，支持预设/自定义城市天气（如昆山、苏州、上海、北京、洛杉矶等），每 30 分钟静默刷新并本地缓存。
-  - 支持在纯 HTML 面板中一键切换时区、天气城市与必应/Wallhaven 分类壁纸。
-- **插件一键自动下载安装**：
-  - 在 **设置 → 壁纸** 中选择未安装的 `mpv` 或 `libVlc` 时，可直接点击 **一键下载安装** 自动拉取并解压到 `plugins\` 目录，无需跳转浏览器手动配置。
+![MotiWall 桌面全景实景](docs/motiwalls-site/images/showcase-panorama.png)
+
+| 工作台 + 硬件遥测 + 歌词 | 扩展设置面板 | 29 组工程单位换算 |
+| :---: | :---: | :---: |
+| ![工作台](docs/motiwalls-site/images/showcase-desktop.png) | ![扩展设置](docs/motiwalls-site/images/showcase-settings.png) | ![单位换算](docs/motiwalls-site/images/showcase-converter.png) |
 
 ---
 
-## 效果预览
+## 核心功能
 
-**桌面双时区时钟 + 实时天气 + 必应高清缓存壁纸：**
-
-![MotiWall 桌面效果](docs/images/desktop-preview.jpg)
-
-**MotiWall 主界面壁纸库：**
-
-![MotiWall 壁纸库](docs/images/library-preview.png)
-
-**内置图库 — Wallhaven 热门壁纸（支持关键词搜索与无限加载）：**
-
-![MotiWall 图库 Wallhaven](docs/images/gallery-wallhaven.jpg)
-
-**内置图库 — 必应精选壁纸（近 8 天高清每日壁纸一键导入）：**
-
-![MotiWall 图库 必应精选](docs/images/gallery-bing.jpg)
+- **仿真 / 编译进程守望**：实时监控 `matlab, fluent, maxwell, hfss, comsol, mapdl, python, msbuild` 等自定义进程关键词，桌面直接显示 `待命 / 运行中 / 已完成` 与累计耗时。
+- **29 组电机与机械工程单位换算**：支持 `Gs ↔ mT`、`kOe ↔ kA/m`、`gf·cm ↔ mN·m`、`V/krpm ↔ N·m/A`、`RPM ↔ rad/s`、`MPa ↔ psi`、`dB` 等双向一键换算，并可一键呼出 Windows 系统计算器。
+- **硬件负载与多网卡监控**：实时展示 CPU 占用与温度、GPU 负载、内存占用、多网卡/VPN 上下行网速及磁盘剩余空间与 I/O 吞吐。
+- **全球双时区与城市天气**：接入 `Open-Meteo` 气象接口，支持自动定位或中英文城市搜索，支持单/双时区切换。
+- **音乐控制、歌词与待办便签**：桌面同步显示歌曲与歌词、可开关音频频谱（省 GPU），内置持久化待办便签。
+- **自由拖拽、自动吸附与隐身锁定**：默认靠右等距排布且锁定隐身；解锁后支持自由拖动、`8px` 网格与等间距自动吸附对齐。
+- **极低资源占用与全屏自动休眠**：全屏运行游戏、CAD 或仿真软件时自动暂停壁纸；支持 MPV 硬件加速视频、WebView2 交互式网页、3D 景深视差、任务栏透明/自适应与屏保模式。
+- **360 / Bing 壁纸自动轮换**：支持定时切换壁纸，内置 **ANSV 模式 / 通用模式** 与 **中文 / EN** 实时切换，支持开机自启动与 GitHub 在线增量更新。
 
 ---
 
-## 下载与使用
+## 下载与使用（Windows 10 / 11 x64 绿色免安装）
 
-前往 **[Releases](https://github.com/tonychen5577-tech/MotiWall/releases)** 下载最新绿色压缩包（如 `MotiWall-v1.0.0-win-x64.zip`），解压后直接运行 `MotiWall.exe` 即可。
+| 版本 | 体积 | 适用场景 | GitHub 官方下载 | 国内百度网盘分流（提取码 `ANSV`） |
+| :--- | :---: | :--- | :--- | :--- |
+| **零依赖绿色版** | ~892 MB | 公司受管控电脑 / 无管理员权限（内置 .NET 9，解压即用） | [MotiWall-v1.0.0-win-x64.zip](https://github.com/tonychen5577-tech/MotiWall/releases/download/v1.0.0/MotiWall-v1.0.0-win-x64.zip) | [百度网盘下载](https://pan.baidu.com/s/1-X3jXFQ1CO_Szb3FFmg_xQ?pwd=ANSV) |
+| **精简便携版** | ~442 MB | 个人电脑（体积小一半，缺 .NET 9 时首次打开自动弹窗引导安装） | [MotiWall-v1.0.0-win-x64-lite.zip](https://github.com/tonychen5577-tech/MotiWall/releases/download/v1.0.0/MotiWall-v1.0.0-win-x64-lite.zip) | [百度网盘下载](https://pan.baidu.com/s/1q8dqvXeg8dso9P0yoObRrA?pwd=ANSV) |
 
----
-
-## 从源码编译
-
-**环境要求：**
-- Windows 10 / 11 (x64)
-- Visual Studio 2022 / 2026（勾选 `.NET 桌面开发` 与 `WinUI 应用程序开发` 工作负载）
-- `.NET 9.0 SDK` 与 `.NET Framework 4.7.2 Developer Pack`
-
-**一键编译并生成绿色版：**
-```powershell
-powershell -ExecutionPolicy Bypass -File "scripts\build-portable.ps1" -Launch
-```
-如需编译 `Release` 版本：
-```powershell
-powershell -ExecutionPolicy Bypass -File "scripts\build-portable.ps1" -Configuration Release -Launch
-```
-输出主程序路径：`dist\MotiWall\MotiWall.exe`
+解压到固定目录后直接双击 `MotiWall.exe` 运行；更多图文操作与自制视频/仿真壁纸教程请访问官网 **[https://motiwalls.com/](https://motiwalls.com/)** 或查看 [自制壁纸指南](docs/motiwall-diy-wallpaper-guide.md)。
 
 ---
 
-## 开源协议
+## 官网与技术支持
 
-本项目采用 **GPL-3.0 协议** 开源，详情请查看 [LICENSE](LICENSE)。
+- **官方网站**：https://motiwalls.com/
+- **ANSV 仿真平台**：https://ansv.net/ · [在线仿真](https://ansv.net/simulations/) · [技术知识库](https://ansv.net/knowledge-base/)
+- **问题反馈**：[GitHub Issues](https://github.com/tonychen5577-tech/MotiWall/issues) 或发送邮件至 `support@ansv.net`
