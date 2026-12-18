@@ -207,6 +207,9 @@
       margin-top: 16px;
       font-size: 13px;
       color: var(--muted);
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
     }
 
     .gallery-grid {
@@ -254,8 +257,19 @@
 
     .grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
       gap: 18px;
+    }
+    .gif-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 16px;
+    }
+    @media (max-width: 960px) {
+      .gif-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 560px) {
+      .gif-grid { grid-template-columns: 1fr; }
     }
     .card {
       background: var(--surface);
@@ -299,17 +313,24 @@
       color: var(--ink);
     }
     .spec-table tr:last-child th, .spec-table tr:last-child td { border-bottom: none; }
+    @media (max-width: 640px) {
+      .spec-table th, .spec-table td { display: block; width: 100%; }
+    }
 
     .steps-list {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 16px;
+    }
+    @media (max-width: 720px) {
+      .steps-list { grid-template-columns: 1fr; }
     }
     .step-box {
       background: var(--surface);
       border: 1px solid var(--line);
       border-radius: 8px;
       padding: 20px;
+      min-width: 0;
     }
     .step-box h3 {
       font-size: 16px;
@@ -325,19 +346,23 @@
       background: var(--accent-soft);
       color: var(--accent);
       border: 1px solid rgba(234, 88, 12, 0.25);
+      white-space: nowrap;
+      flex-shrink: 0;
     }
     .step-box ul {
       padding-left: 18px;
       font-size: 13.5px;
       color: var(--muted);
     }
-    .step-box li { margin-bottom: 6px; }
-    .step-box code {
+    .step-box li { margin-bottom: 6px; overflow-wrap: anywhere; }
+    .step-box code, .spec-table code, .mirror-row code {
       background: #f3f4f6;
       padding: 1px 5px;
       border-radius: 4px;
       font-size: 12.5px;
       color: var(--ink);
+      overflow-wrap: anywhere;
+      word-break: break-word;
     }
 
     footer {
@@ -399,8 +424,9 @@
         <a class="mirror-link" href="https://pan.baidu.com/s/1-X3jXFQ1CO_Szb3FFmg_xQ?pwd=ANSV" target="_blank">零依赖绿色版 (网盘)</a>
         <a class="mirror-link" href="https://pan.baidu.com/s/1q8dqvXeg8dso9P0yoObRrA?pwd=ANSV" target="_blank">精简便携版 (网盘)</a>
       </div>
-      <div class="meta-line mono">
-        Windows 10 / 11 (x64) · 受管控电脑推荐“零依赖绿色版”；个人电脑推荐“精简便携版”（缺 .NET 9 时会自动弹窗引导安装）· 反馈邮箱: support@ansv.net
+      <div class="meta-line">
+        <div class="mono">Windows 10 / 11 (x64) · 反馈邮箱: support@ansv.net</div>
+        <div>受管控电脑推荐 <b>零依赖绿色版</b>（内置 .NET 9，解压即用）；个人电脑推荐 <b>精简便携版</b>（缺 .NET 9 时自动弹窗引导安装）</div>
       </div>
     </section>
 
@@ -473,7 +499,7 @@
         <h2>30 秒上手：桌面设置与动态壁纸操作演示</h2>
         <span class="mono">HOW IT WORKS · GIF</span>
       </div>
-      <div class="grid">
+      <div class="gif-grid">
         <div class="shot-card">
           <img src="images/desktop-hub-setup.gif" alt="桌面工作台设置与单位换算操作" />
           <div class="shot-cap"><b>工作台设置</b>：点击右下角“扩展设置”即可开关模块、切换壁纸轮换、搜索城市天气与呼出 29 组工程换算</div>

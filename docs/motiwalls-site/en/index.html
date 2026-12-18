@@ -208,6 +208,9 @@
       margin-top: 16px;
       font-size: 13px;
       color: var(--muted);
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
     }
 
     .gallery-grid {
@@ -255,8 +258,19 @@
 
     .grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
       gap: 18px;
+    }
+    .gif-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 16px;
+    }
+    @media (max-width: 960px) {
+      .gif-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 560px) {
+      .gif-grid { grid-template-columns: 1fr; }
     }
     .card {
       background: var(--surface);
@@ -300,17 +314,24 @@
       color: var(--ink);
     }
     .spec-table tr:last-child th, .spec-table tr:last-child td { border-bottom: none; }
+    @media (max-width: 640px) {
+      .spec-table th, .spec-table td { display: block; width: 100%; }
+    }
 
     .steps-list {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 16px;
+    }
+    @media (max-width: 720px) {
+      .steps-list { grid-template-columns: 1fr; }
     }
     .step-box {
       background: var(--surface);
       border: 1px solid var(--line);
       border-radius: 8px;
       padding: 20px;
+      min-width: 0;
     }
     .step-box h3 {
       font-size: 16px;
@@ -326,19 +347,23 @@
       background: var(--accent-soft);
       color: var(--accent);
       border: 1px solid rgba(234, 88, 12, 0.25);
+      white-space: nowrap;
+      flex-shrink: 0;
     }
     .step-box ul {
       padding-left: 18px;
       font-size: 13.5px;
       color: var(--muted);
     }
-    .step-box li { margin-bottom: 6px; }
-    .step-box code {
+    .step-box li { margin-bottom: 6px; overflow-wrap: anywhere; }
+    .step-box code, .spec-table code, .mirror-row code {
       background: #f3f4f6;
       padding: 1px 5px;
       border-radius: 4px;
       font-size: 12.5px;
       color: var(--ink);
+      overflow-wrap: anywhere;
+      word-break: break-word;
     }
 
     footer {
@@ -400,8 +425,9 @@
         <a class="mirror-link" href="https://pan.baidu.com/s/1-X3jXFQ1CO_Szb3FFmg_xQ?pwd=ANSV" target="_blank">Self-Contained (Baidu)</a>
         <a class="mirror-link" href="https://pan.baidu.com/s/1q8dqvXeg8dso9P0yoObRrA?pwd=ANSV" target="_blank">Lite Portable (Baidu)</a>
       </div>
-      <div class="meta-line mono">
-        Windows 10 / 11 (x64) · Self-Contained needs zero runtime install · Lite prompts .NET 9 download if missing · Support: support@ansv.net
+      <div class="meta-line">
+        <div class="mono">Windows 10 / 11 (x64) · Support: support@ansv.net</div>
+        <div>Use <b>Self-Contained</b> on locked-down PCs (zero runtime install); use <b>Lite Portable</b> on personal PCs (auto-prompts .NET 9 if missing)</div>
       </div>
     </section>
 
@@ -474,7 +500,7 @@
         <h2>30-Second Walkthrough: Setup &amp; Live Wallpapers</h2>
         <span class="mono">HOW IT WORKS · GIF</span>
       </div>
-      <div class="grid">
+      <div class="gif-grid">
         <div class="shot-card">
           <img src="../images/desktop-hub-setup.gif" alt="Workbench Settings &amp; Unit Converter" />
           <div class="shot-cap"><b>Workbench Settings</b>: Toggle modules, wallpaper rotation, city weather, and 29 engineering conversions</div>
