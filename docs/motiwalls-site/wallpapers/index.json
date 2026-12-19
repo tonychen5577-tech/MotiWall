@@ -264,7 +264,9 @@
     {
       "id": "emlab",
       "zh": "ANSV 原创 · 电磁与执行器",
-      "en": "ANSV Lab · EM & Actuators"
+      "en": "ANSV Lab · EM & Actuators",
+      "copyright": "© 2026–2027 ANSV.NET (Tony Chen). All rights reserved.",
+      "licenseNotice": "https://motiwalls.com/wallpapers/README-ANSV.txt"
     },
     {
       "id": "cosmos",
