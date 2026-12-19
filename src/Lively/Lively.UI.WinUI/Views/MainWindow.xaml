@@ -21,7 +21,6 @@
     MinWidth="700"
     MinHeight="700"
     Closed="Window_Closed"
-    TaskBarIcon="appicon.ico"
     mc:Ignorable="d">
 
     <Grid x:Name="Root">
@@ -331,7 +330,7 @@
                 <ScrollViewer MaxHeight="300">
                     <TextBlock Text="{Binding ErrorNotification.Message}" TextWrapping="Wrap" />
                 </ScrollViewer>
-                <HyperlinkButton NavigateUri="https://github.com/rocksdanister/lively/wiki/Common-Problems">
+                <HyperlinkButton NavigateUri="https://github.com/tonychen5577-tech/MotiWall/issues">
                     <TextBlock x:Uid="TextLearnMore" />
                 </HyperlinkButton>
             </StackPanel>

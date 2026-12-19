@@ -774,7 +774,7 @@ Grid 网格：利用网格算法更精准地确定暂停时机</value>
     <value>交互</value>
   </data>
   <data name="TitleLibrary" xml:space="preserve">
-    <value>图库</value>
+    <value>壁纸库</value>
   </data>
   <data name="TitleLivelySetup" xml:space="preserve">
     <value>MotiWall 配置</value>
@@ -940,7 +940,7 @@ Grid 网格：利用网格算法更精准地确定暂停时机</value>
     <value>正在使用的壁纸</value>
   </data>
   <data name="TitleGallery" xml:space="preserve">
-    <value>图库</value>
+    <value>在线图库</value>
   </data>
   <data name="AboutMe.Text" xml:space="preserve">
     <value>你好，我是Dani John，也被称为rocksdanister。我开发了Lively——一个免费和开源(FOSS) 的壁纸应用程序。 感谢您抽出时间查看我的作品。</value>

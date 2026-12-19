@@ -9,7 +9,7 @@ namespace Lively.UI.Shared.ViewModels
         [RelayCommand]
         private void OpenWebsite()
         {
-            LinkUtil.OpenBrowser("https://livelywallpaper.net");
+            LinkUtil.OpenBrowser("https://github.com/tonychen5577-tech/MotiWall");
         }
     }
 }

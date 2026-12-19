@@ -38,7 +38,7 @@ if (-not $SkipBuild) {
 }
 
 Write-Host "[2/3] Stopping running MotiWall/Lively processes (if any)..." -ForegroundColor Cyan
-Get-Process -Name "MotiWall", "Lively", "Lively.UI.WinUI", "Lively.Player.*" -ErrorAction SilentlyContinue | Stop-Process -Force -ErrorAction SilentlyContinue
+Get-Process -Name "MotiWall", "MotiWall.*", "Lively", "Lively.*" -ErrorAction SilentlyContinue | Stop-Process -Force -ErrorAction SilentlyContinue
 Start-Sleep -Milliseconds 500
 
 Write-Host "[3/3] Syncing portable build to $OutputDir..." -ForegroundColor Cyan
@@ -92,7 +92,7 @@ $UiDst = Join-Path $OutputDir "plugins\UI"
 if ($Configuration -eq "Release") {
     $UiPublishSub = if ($FrameworkDependent) { "publish-lite" } else { "publish" }
     $UiPublish = Join-Path $RepoRoot "src\Lively\Lively.UI.WinUI\bin\x64\Release\net9.0-windows10.0.22621.0\win-x64\$UiPublishSub"
-    if (-not (Test-Path (Join-Path $UiPublish "Lively.UI.WinUI.exe"))) {
+    if (-not (Test-Path (Join-Path $UiPublish "MotiWall.UI.WinUI.exe"))) {
         throw "UI publish not found: $UiPublish"
     }
     Remove-Item (Join-Path $UiDst "win-x64") -Recurse -Force -ErrorAction SilentlyContinue
@@ -145,12 +145,13 @@ Copy-Item (Join-Path $RepoRoot "custom-wallpapers\*.html") $CustomDst -Force -Er
 Copy-Item $CustomSrcHubZip $CustomDst -Force -ErrorAction SilentlyContinue
 Sync-Folder $CustomSrcHub (Join-Path $CustomDst "desktop-hub")
 
-# Remove legacy Lively.exe if present after rename to MotiWall.exe
+# Remove legacy Lively.* binaries if present after rename to MotiWall.*
 Remove-Item (Join-Path $OutputDir "Lively.exe"), (Join-Path $OutputDir "Lively.dll"), (Join-Path $OutputDir "Lively.pdb"), (Join-Path $OutputDir "Lively.deps.json"), (Join-Path $OutputDir "Lively.runtimeconfig.json") -ErrorAction SilentlyContinue
+Remove-Item (Join-Path $UiDst "Lively.UI.WinUI.*"), (Join-Path $OutputDir "plugins\webview2\Lively.Player.WebView2.*"), (Join-Path $OutputDir "plugins\Watchdog\Lively.Utility.Watchdog.*"), (Join-Path $OutputDir "plugins\wmf\Lively.Player.Wmf.*"), (Join-Path $OutputDir "plugins\vlc\Lively.Player.Vlc.*") -ErrorAction SilentlyContinue
 
 # Verify self-contained runtimeconfig.json when building Release portable
 if ($Configuration -eq "Release" -and -not $FrameworkDependent) {
-    foreach ($rc in @((Join-Path $OutputDir "MotiWall.runtimeconfig.json"), (Join-Path $UiDst "Lively.UI.WinUI.runtimeconfig.json"))) {
+    foreach ($rc in @((Join-Path $OutputDir "MotiWall.runtimeconfig.json"), (Join-Path $UiDst "MotiWall.UI.WinUI.runtimeconfig.json"))) {
         if (-not ((Get-Content $rc -Raw) -match '"includedFrameworks"')) {
             throw "Expected self-contained runtimeconfig.json (includedFrameworks) at $rc"
         }

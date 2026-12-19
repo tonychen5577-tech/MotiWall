@@ -28,6 +28,13 @@
             VerticalAlignment="Stretch"
             Fill="Black" />
 
+        <Image
+            x:Name="PreviewImage"
+            HorizontalAlignment="Center"
+            VerticalAlignment="Center"
+            Stretch="Uniform"
+            Visibility="Collapsed" />
+
         <Viewbox
             MaxWidth="1280"
             MaxHeight="720"

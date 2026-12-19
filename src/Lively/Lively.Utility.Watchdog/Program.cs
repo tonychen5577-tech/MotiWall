@@ -63,13 +63,16 @@ namespace Lively.Utility.Watchdog
                 catch { }
             }
 
-            foreach (var item in Process.GetProcessesByName("Lively.UI.WinUI"))
+            foreach (var procName in new[] { "MotiWall.UI.WinUI", "Lively.UI.WinUI" })
             {
-                try
+                foreach (var item in Process.GetProcessesByName(procName))
                 {
-                    item.Kill();
+                    try
+                    {
+                        item.Kill();
+                    }
+                    catch { }
                 }
-                catch { }
             }
 
             //force refresh desktop.

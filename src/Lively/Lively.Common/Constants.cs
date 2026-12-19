@@ -49,13 +49,13 @@ namespace Lively.Common
             public static string CefSharpDir { get; } = Path.Combine("plugins", "cef");
             public static string CefSharpPath { get; } = Path.Combine(CefSharpDir, "Lively.Player.CefSharp.exe");
             public static string WebView2Dir { get; } = Path.Combine("plugins", "webview2");
-            public static string WebView2Path { get; } = Path.Combine(WebView2Dir, "Lively.Player.WebView2.exe");
+            public static string WebView2Path { get; } = Path.Combine(WebView2Dir, "MotiWall.Player.WebView2.exe");
             public static string WmfDir { get; } = Path.Combine("plugins", "wmf");
-            public static string WmfPath { get; } = Path.Combine(WmfDir, "Lively.PlayerWmf.exe");
+            public static string WmfPath { get; } = Path.Combine(WmfDir, "MotiWall.Player.Wmf.exe");
             public static string VlcDir { get; } = Path.Combine("plugins", "vlc");
             public static string VlcPath { get; } = Path.Combine(VlcDir, "vlc.exe");
             public static string LibVlcDir { get; } = Path.Combine("plugins", "libvlc");
-            public static string LibVlcPath { get; } = Path.Combine(LibVlcDir, "Lively.Player.Vlc.exe");
+            public static string LibVlcPath { get; } = Path.Combine(LibVlcDir, "MotiWall.Player.Vlc.exe");
             //public static string LibVlcExtDir { get; } = Path.Combine("plugins", "libVLCPlayer");
             //public static string LibVlcExtPath { get; } = Path.Combine(LibVlcExtDir, "libVLCPlayer.exe");
             //public static string LibMpvExtDir { get; } = Path.Combine("plugins", "libMPVPlayer");

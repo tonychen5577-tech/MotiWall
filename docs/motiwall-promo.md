@@ -1,14 +1,14 @@
 # MotiWall — 面向工程师的桌面动态工作台
 
 > **ANSV LAB // DESKTOP WORKBENCH**  
-> 下载地址：[MotiWall v1.0.0 Windows 便携版](https://github.com/tonychen5577-tech/MotiWall/releases/tag/v1.0.0) ｜ 技术支持：`support@ansv.net`
+> 下载地址：[MotiWall v1.0.3 Windows 便携版](https://github.com/tonychen5577-tech/MotiWall/releases/tag/v1.0.3) ｜ 技术支持：`support@ansv.net`
 
 ---
 
 ## 1. 在 `ansv.net/simulations/` 顶部可放置的导流横幅文案
 
 > 💡 **本地跑 Maxwell / Fluent / MATLAB 求解器耗时长？**  
-> 试试免费开源的 **MotiWall（ANSV 桌面工作台）**——不用切窗口即可在桌面监控求解进程耗时、硬件负载与电机单位换算。[立即下载 v1.0.0 →](https://github.com/tonychen5577-tech/MotiWall/releases/tag/v1.0.0)
+> 试试免费开源的 **MotiWall（ANSV 桌面工作台）**——不用切窗口即可在桌面监控求解进程耗时、硬件负载与电机单位换算。[立即下载 v1.0.3 →](https://github.com/tonychen5577-tech/MotiWall/releases/tag/v1.0.3)
 
 ---
 
@@ -34,7 +34,7 @@
 ### 详细操作方法（4 步上手）
 
 1. **解压启动（绿色免安装）**：
-   - 受管控电脑下载 `MotiWall-v1.0.0-win-x64.zip`，个人电脑可下载体积更小的 `MotiWall-v1.0.0-win-x64-lite.zip`（如缺 `.NET 9` 首次启动会自动弹窗引导安装）；
+   - 受管控电脑下载 `MotiWall-v1.0.3-win-x64.zip`（252 MB），个人电脑可下载体积更小的 `MotiWall-v1.0.3-win-x64-lite.zip`（139 MB，如缺 `.NET 9` 首次启动会自动弹窗引导安装）；
    - 右键解压到固定文件夹后双击 `MotiWall.exe` 运行，右下角托盘图标右键可随时打开主界面、暂停/更换壁纸或检查在线更新。
 2. **自定义桌面工作台卡片**：
    - 点击桌面右下角 **`⚙ 扩展设置`** 打开悬浮设置面板；
@@ -65,5 +65,5 @@
   ![一键设作屏保](images/screen_saver.gif)
 
 - **开源仓库**：https://github.com/tonychen5577-tech/MotiWall  
-- **下载页面**：https://github.com/tonychen5577-tech/MotiWall/releases/tag/v1.0.0  
+- **下载页面**：https://github.com/tonychen5577-tech/MotiWall/releases/tag/v1.0.3  
 - **问题反馈**：https://github.com/tonychen5577-tech/MotiWall/issues 或邮件联系 `support@ansv.net`

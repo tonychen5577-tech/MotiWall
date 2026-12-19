@@ -64,7 +64,7 @@
                     <ScrollViewer MaxHeight="300">
                         <TextBlock Text="{Binding UpdateChangelogError, Mode=OneWay}" TextWrapping="Wrap" />
                     </ScrollViewer>
-                    <HyperlinkButton NavigateUri="https://github.com/rocksdanister/lively/wiki/Common-Problems" ToolTipService.ToolTip="https://github.com/rocksdanister/lively/wiki/Common-Problems">
+                    <HyperlinkButton NavigateUri="https://github.com/tonychen5577-tech/MotiWall/releases" ToolTipService.ToolTip="https://github.com/tonychen5577-tech/MotiWall/releases">
                         <HyperlinkButton.Content>
                             <TextBlock x:Uid="TextLearnMore" TextWrapping="Wrap" />
                         </HyperlinkButton.Content>

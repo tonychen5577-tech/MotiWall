@@ -437,9 +437,27 @@
   .cselect-list::-webkit-scrollbar { display: none; }
   #conv-mode-cs .cselect-list {
     display: grid;
-    grid-template-columns: repeat(2, minmax(114px, 1fr));
+    grid-template-columns: repeat(2, minmax(122px, 1fr));
     gap: 2px;
-    max-height: 280px;
+    max-height: 210px;
+    scrollbar-width: thin;
+    scrollbar-color: rgba(148, 163, 184, 0.45) transparent;
+  }
+  #conv-mode-cs .cselect-list::-webkit-scrollbar {
+    display: block;
+    width: 4px;
+  }
+  #conv-mode-cs .cselect-list::-webkit-scrollbar-thumb {
+    background: rgba(148, 163, 184, 0.45);
+    border-radius: 4px;
+  }
+  #conv-mode-cs .cselect-opt {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-size: 11px;
+    padding: 5px 6px;
   }
   .cselect-nav {
     width: 100%;
@@ -577,6 +595,68 @@
     gap: 8px;
     font-size: 12px;
   }
+  .ansv-watch-toggle {
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    color: rgba(226, 232, 240, 0.85);
+    border-radius: 999px;
+    padding: 1px 7px;
+    font-size: 10px;
+    cursor: pointer;
+    transition: all 0.15s;
+    white-space: nowrap;
+  }
+  .ansv-watch-toggle.on {
+    border-color: rgba(124, 196, 250, 0.45);
+    color: var(--accent);
+    background: rgba(124, 196, 250, 0.12);
+  }
+  .ansv-conv-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+  }
+  .ansv-conv-tabs {
+    display: flex;
+    gap: 3px;
+  }
+  .ansv-conv-tab {
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    color: rgba(226, 232, 240, 0.72);
+    border-radius: 5px;
+    padding: 1px 6px;
+    font-size: 10px;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .ansv-conv-tab.active {
+    background: rgba(124, 196, 250, 0.18);
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+  .ansv-fx-meta {
+    display: none;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    margin-top: 4px;
+    font-size: 10px;
+    opacity: 0.78;
+  }
+  .ansv-fx-meta.show {
+    display: flex;
+  }
+  .ansv-fx-refresh {
+    background: none;
+    border: none;
+    color: var(--accent);
+    font-size: 10px;
+    cursor: pointer;
+    padding: 0 2px;
+    flex-shrink: 0;
+  }
   .ansv-status-pill {
     padding: 2px 8px;
     border-radius: 999px;
@@ -696,6 +776,18 @@
   }
   body.theme-ansv .ansv-links a { color: #ea580c; }
   body.theme-ansv .pin-btn { color: #6b7280; }
+  body.theme-ansv .ansv-watch-toggle,
+  body.theme-ansv .ansv-conv-tab {
+    background: #ffffff;
+    border-color: #d1d5db;
+    color: #4b5563;
+  }
+  body.theme-ansv .ansv-watch-toggle.on,
+  body.theme-ansv .ansv-conv-tab.active {
+    background: #fff7ed;
+    border-color: #ea580c;
+    color: #ea580c;
+  }
 
   /* Compact layout for small / high-DPI screens */
   body.compact-layout .card { padding: 7px 11px; border-radius: 11px; }
@@ -809,21 +901,37 @@
     <button class="pin-btn" type="button" data-pin="card-ansv" title="固定 / 解锁此卡片位置">📌</button>
     <div class="card-title" style="padding-right: 22px;">
       <a class="ansv-badge" id="ansv-card-title" href="https://ansv.net/?utm_source=motiwall" target="_blank">ANSV LAB · 工作台</a>
-      <span id="ansv-clock-tag">待命</span>
+      <div style="display:flex;align-items:center;gap:5px;">
+        <span id="ansv-clock-tag">待命</span>
+        <button class="ansv-watch-toggle on" type="button" id="sim-watch-toggle" title="启动或隐藏仿真/编译守望">守望 开</button>
+      </div>
     </div>
-    <div class="ansv-watcher">
-      <span>仿真 / 编译守望</span>
-      <span class="ansv-status-pill" id="sim-status-pill">待命</span>
+    <div id="sim-watcher-wrap">
+      <div class="ansv-watcher">
+        <span id="sim-watcher-title">仿真 / 编译守望</span>
+        <span class="ansv-status-pill" id="sim-status-pill">待命</span>
+      </div>
+      <input type="text" class="ansv-proc-input" id="sim-watch-input" placeholder="监控进程关键词（逗号分隔，如 matlab,ansys,python）" />
     </div>
-    <input type="text" class="ansv-proc-input" id="sim-watch-input" placeholder="监控进程关键词（逗号分隔，如 matlab,ansys,python）" />
     <div class="ansv-section">
-      <div style="font-size:11px;opacity:0.75;">工程换算速查</div>
+      <div class="ansv-conv-head">
+        <div id="conv-title" style="font-size:11px;opacity:0.75;">换算速查</div>
+        <div class="ansv-conv-tabs" id="conv-tabs">
+          <button class="ansv-conv-tab" type="button" data-conv-cat="simple">日常</button>
+          <button class="ansv-conv-tab active" type="button" data-conv-cat="eng">工程</button>
+          <button class="ansv-conv-tab" type="button" data-conv-cat="fx">汇率</button>
+        </div>
+      </div>
       <div class="ansv-conv-row">
         <input type="text" inputmode="decimal" class="ansv-conv-input" id="conv-val" value="3000" />
         <div class="cselect" id="conv-mode-cs"></div>
         <button class="btn" type="button" id="conv-swap-btn" title="对调换算方向" style="padding:4px 7px;">⇄</button>
         <span class="ansv-conv-out" id="conv-out">314.16</span>
         <button class="btn" type="button" id="open-calc-btn" title="打开系统计算器" style="padding:4px 7px;">🧮</button>
+      </div>
+      <div class="ansv-fx-meta" id="fx-meta-row">
+        <span id="fx-rate-info">汇率加载中...</span>
+        <button class="ansv-fx-refresh" type="button" id="fx-refresh-btn" title="刷新实时汇率">↻ 刷新</button>
       </div>
     </div>
     <div class="ansv-section ansv-links">
@@ -896,6 +1004,9 @@
 </div>
 
 <script>
+  const HUB_LANG_KEY = 'lively_hub_lang_v1';
+  let hubLang = localStorage.getItem(HUB_LANG_KEY) || 'zh';
+
   function sendMediaCmd(cmd) {
     try {
       window.chrome?.webview?.postMessage(cmd);
@@ -920,13 +1031,15 @@
       document.getElementById('cpu-bar').style.width = `${cpu}%`;
 
       const gpu = Math.max(0, Math.min(100, Math.round(info.CurrentGpu3D || 0)));
-      document.getElementById('gpu-val').textContent = `${gpu}%`;
+      const gpuTemp = info.CurrentGpuTemp > 5 ? ` · ${Math.round(info.CurrentGpuTemp)}°C` : '';
+      document.getElementById('gpu-val').textContent = `${gpu}%${gpuTemp}`;
       document.getElementById('gpu-bar').style.width = `${gpu}%`;
 
       if (info.TotalRam > 0) {
         const usedMb = Math.max(0, info.TotalRam - (info.CurrentRamAvail || 0));
         const pct = Math.min(100, Math.round((usedMb / info.TotalRam) * 100));
-        document.getElementById('ram-val').textContent = `${(usedMb / 1024).toFixed(1)} / ${(info.TotalRam / 1024).toFixed(0)} GB (${pct}%)`;
+        const ramTemp = info.CurrentRamTemp > 5 ? ` · ${Math.round(info.CurrentRamTemp)}°C` : '';
+        document.getElementById('ram-val').textContent = `${(usedMb / 1024).toFixed(1)} / ${(info.TotalRam / 1024).toFixed(0)} GB (${pct}%)${ramTemp}`;
         document.getElementById('ram-bar').style.width = `${pct}%`;
       }
 
@@ -937,7 +1050,8 @@
         document.getElementById('disk-free').textContent = `💾 ${info.DiskSummary}`;
       }
       const diskIo = (info.CurrentDiskRead || 0) + (info.CurrentDiskWrite || 0);
-      document.getElementById('disk-io').textContent = `I/O ${formatSpeed(diskIo)}`;
+      const diskTemp = info.CurrentDiskTemp > 5 ? ` · ${Math.round(info.CurrentDiskTemp)}°C` : '';
+      document.getElementById('disk-io').textContent = `I/O ${formatSpeed(diskIo)}${diskTemp}`;
       updateSimWatcher(info.ActiveEngProcesses || '');
     } catch { }
   }
@@ -1282,13 +1396,42 @@
 
   // --- Simulation / Build Process Watcher ---
   const SIM_WATCH_KEY = 'lively_sim_watch_v1';
+  const SIM_WATCH_ENABLED_KEY = 'lively_sim_watch_enabled_v1';
   const simInput = document.getElementById('sim-watch-input');
   const simPill = document.getElementById('sim-status-pill');
   const ansvClockTag = document.getElementById('ansv-clock-tag');
+  const simWatcherWrap = document.getElementById('sim-watcher-wrap');
+  const simWatchToggleBtn = document.getElementById('sim-watch-toggle');
+  let simWatchEnabled = localStorage.getItem(SIM_WATCH_ENABLED_KEY) !== '0';
   simInput.value = localStorage.getItem(SIM_WATCH_KEY) || 'matlab,fluent,maxwell,hfss,comsol,mapdl,python,msbuild';
   simInput.addEventListener('input', () => {
     try { localStorage.setItem(SIM_WATCH_KEY, simInput.value); } catch { }
   });
+
+  function applySimWatchEnabled(enabled) {
+    simWatchEnabled = !!enabled;
+    try { localStorage.setItem(SIM_WATCH_ENABLED_KEY, simWatchEnabled ? '1' : '0'); } catch { }
+    if (simWatcherWrap) simWatcherWrap.style.display = simWatchEnabled ? '' : 'none';
+    if (ansvClockTag) ansvClockTag.style.display = simWatchEnabled ? '' : 'none';
+    if (simWatchToggleBtn) {
+      const en = typeof hubLang !== 'undefined' && hubLang === 'en';
+      simWatchToggleBtn.classList.toggle('on', simWatchEnabled);
+      simWatchToggleBtn.textContent = en
+        ? (simWatchEnabled ? 'Watch On' : 'Watch Off')
+        : (simWatchEnabled ? '守望 开' : '守望 隐');
+      simWatchToggleBtn.title = en
+        ? 'Show or hide Sim / Build Watcher'
+        : '启动或隐藏仿真/编译守望';
+    }
+    if (!simWatchEnabled) {
+      simActiveStart = null;
+    } else if (typeof updateSimWatcher === 'function') {
+      updateSimWatcher(lastSimCsv);
+    }
+  }
+  if (simWatchToggleBtn) {
+    simWatchToggleBtn.addEventListener('click', () => applySimWatchEnabled(!simWatchEnabled));
+  }
 
   let simActiveStart = null;
   let simLastMatched = '';
@@ -1302,6 +1445,7 @@
   }
   function updateSimWatcher(activeCsv) {
     lastSimCsv = activeCsv || '';
+    if (!simWatchEnabled) return;
     const en = typeof hubLang !== 'undefined' && hubLang === 'en';
     const activeList = activeCsv ? activeCsv.split(',').map(x => x.trim()).filter(Boolean) : [];
     const keywords = (simInput.value || '').split(',').map(x => x.trim().toLowerCase()).filter(Boolean);
@@ -1326,12 +1470,35 @@
     }
   }
 
-  // --- Engineering Unit Converter ---
+  // --- Multi-Mode Converter (Simple / Engineering / Live FX) ---
+  const CONV_CAT_KEY = 'lively_conv_cat_v1';
+  const FX_CACHE_KEY = 'lively_fx_rates_v1';
+  const FX_CACHE_TTL_MS = 2 * 60 * 60 * 1000;
   const convVal = document.getElementById('conv-val');
   const convOut = document.getElementById('conv-out');
   const convSwapBtn = document.getElementById('conv-swap-btn');
+  const fxMetaRow = document.getElementById('fx-meta-row');
+  const fxRateInfo = document.getElementById('fx-rate-info');
+  const fxRefreshBtn = document.getElementById('fx-refresh-btn');
   let convSwapped = false;
-  const CONV_PAIRS = [
+  let convCat = localStorage.getItem(CONV_CAT_KEY) || 'eng';
+  if (!['simple', 'eng', 'fx'].includes(convCat)) convCat = 'eng';
+
+  const SIMPLE_PAIRS = [
+    { value: 'm_ft', a: 'm', b: 'ft', fn: v => v * 3.2808399, inv: v => v / 3.2808399 },
+    { value: 'cm_in', a: 'cm', b: 'in', fn: v => v / 2.54, inv: v => v * 2.54 },
+    { value: 'km_mi', a: 'km', b: 'mi', fn: v => v * 0.62137119, inv: v => v / 0.62137119 },
+    { value: 'kg_lb', a: 'kg', b: 'lb', fn: v => v * 2.2046226, inv: v => v / 2.2046226 },
+    { value: 'g_oz', a: 'g', b: 'oz', fn: v => v / 28.349523, inv: v => v * 28.349523 },
+    { value: 'c_f_s', a: '°C', b: '°F', fn: v => v * 9 / 5 + 32, inv: v => (v - 32) * 5 / 9 },
+    { value: 'm2_ft2', a: 'm²', b: 'ft²', fn: v => v * 10.76391, inv: v => v / 10.76391 },
+    { value: 'l_gal', a: 'L', b: 'gal', fn: v => v / 3.7854118, inv: v => v * 3.7854118 },
+    { value: 'kmh_ms', a: 'km/h', b: 'm/s', fn: v => v / 3.6, inv: v => v * 3.6 },
+    { value: 'gb_mb', a: 'GB', b: 'MB', fn: v => v * 1024, inv: v => v / 1024 },
+    { value: 'mbps_mbs', a: 'Mbps', b: 'MB/s', fn: v => v / 8, inv: v => v * 8 }
+  ];
+
+  const ENG_PAIRS = [
     { value: 'gs_mt', a: 'Gs', b: 'mT', fn: v => v * 0.1, inv: v => v * 10 },
     { value: 't_gs', a: 'T', b: 'Gs', fn: v => v * 10000, inv: v => v / 10000 },
     { value: 'koe_kam', a: 'kOe', b: 'kA/m', fn: v => v * 1000 / (4 * Math.PI), inv: v => v * 4 * Math.PI / 1000 },
@@ -1357,25 +1524,149 @@
     { value: 'kw_hp', a: 'kW', b: 'HP', fn: v => v * 1.341022, inv: v => v / 1.341022 },
     { value: 'mm_in', a: 'mm', b: 'inch', fn: v => v / 25.4, inv: v => v * 25.4 },
     { value: 'mm_mil', a: 'mm', b: 'mil', fn: v => v / 0.0254, inv: v => v * 0.0254 },
-    { value: 'db_ratio', a: 'dB(幅值)', b: '幅值比', fn: v => Math.pow(10, v / 20), inv: v => v > 0 ? 20 * Math.log10(v) : NaN },
-    { value: 'db_pow', a: 'dB(功率)', b: '功率比', fn: v => Math.pow(10, v / 10), inv: v => v > 0 ? 10 * Math.log10(v) : NaN },
+    { value: 'db_ratio', a: 'dB(Amp)', b: 'Amp Ratio', aZh: 'dB(幅值)', bZh: '幅值比', fn: v => Math.pow(10, v / 20), inv: v => v > 0 ? 20 * Math.log10(v) : NaN },
+    { value: 'db_pow', a: 'dB(Pow)', b: 'Pow Ratio', aZh: 'dB(功率)', bZh: '功率比', fn: v => Math.pow(10, v / 10), inv: v => v > 0 ? 10 * Math.log10(v) : NaN },
     { value: 'c_k', a: '°C', b: 'K', fn: v => v + 273.15, inv: v => v - 273.15 },
     { value: 'c_f', a: '°C', b: '°F', fn: v => v * 9 / 5 + 32, inv: v => (v - 32) * 5 / 9 }
   ];
-  const convOptions = CONV_PAIRS.map(p => ({ value: p.value, label: `${p.a} → ${p.b}` }));
-  const convModeSelect = createCustomSelect('conv-mode-cs', convOptions, 'rpm_rad', () => {
+
+  const FX_FALLBACK_RATES = {
+    USD: 1, CNY: 7.25, EUR: 0.92, JPY: 153.5, HKD: 7.78, GBP: 0.79, KRW: 1430, AUD: 1.56, CAD: 1.42, SGD: 1.35
+  };
+  let fxRates = { ...FX_FALLBACK_RATES };
+  let fxUpdatedAt = 0;
+  let fxIsOfflineFallback = true;
+  let fxFetching = false;
+
+  try {
+    const cachedFx = JSON.parse(localStorage.getItem(FX_CACHE_KEY) || 'null');
+    if (cachedFx && cachedFx.rates && cachedFx.rates.CNY) {
+      fxRates = { ...FX_FALLBACK_RATES, ...cachedFx.rates, USD: 1 };
+      fxUpdatedAt = cachedFx.ts || 0;
+      fxIsOfflineFallback = false;
+    }
+  } catch { }
+
+  const FX_PAIRS = [
+    { value: 'usd_cny', from: 'USD', to: 'CNY', a: 'USD', b: 'CNY', aZh: '美元', bZh: '人民币' },
+    { value: 'eur_cny', from: 'EUR', to: 'CNY', a: 'EUR', b: 'CNY', aZh: '欧元', bZh: '人民币' },
+    { value: 'jpy_cny', from: 'JPY', to: 'CNY', a: 'JPY', b: 'CNY', aZh: '日元', bZh: '人民币' },
+    { value: 'hkd_cny', from: 'HKD', to: 'CNY', a: 'HKD', b: 'CNY', aZh: '港币', bZh: '人民币' },
+    { value: 'gbp_cny', from: 'GBP', to: 'CNY', a: 'GBP', b: 'CNY', aZh: '英镑', bZh: '人民币' },
+    { value: 'krw_cny', from: 'KRW', to: 'CNY', a: 'KRW', b: 'CNY', aZh: '韩元', bZh: '人民币' },
+    { value: 'aud_cny', from: 'AUD', to: 'CNY', a: 'AUD', b: 'CNY', aZh: '澳元', bZh: '人民币' },
+    { value: 'cad_cny', from: 'CAD', to: 'CNY', a: 'CAD', b: 'CNY', aZh: '加元', bZh: '人民币' },
+    { value: 'sgd_cny', from: 'SGD', to: 'CNY', a: 'SGD', b: 'CNY', aZh: '新元', bZh: '人民币' },
+    { value: 'usd_eur', from: 'USD', to: 'EUR', a: 'USD', b: 'EUR', aZh: '美元', bZh: '欧元' },
+    { value: 'usd_jpy', from: 'USD', to: 'JPY', a: 'USD', b: 'JPY', aZh: '美元', bZh: '日元' },
+    { value: 'usd_hkd', from: 'USD', to: 'HKD', a: 'USD', b: 'HKD', aZh: '美元', bZh: '港币' }
+  ].map(p => ({
+    ...p,
+    fn: v => v * ((fxRates[p.to] || 1) / (fxRates[p.from] || 1)),
+    inv: v => v * ((fxRates[p.from] || 1) / (fxRates[p.to] || 1))
+  }));
+
+  function getActivePairs() {
+    if (convCat === 'simple') return SIMPLE_PAIRS;
+    if (convCat === 'fx') return FX_PAIRS;
+    return ENG_PAIRS;
+  }
+  function getPairLabel(p) {
+    const en = typeof hubLang !== 'undefined' && hubLang === 'en';
+    const left = en ? p.a : (p.aZh || p.a);
+    const right = en ? p.b : (p.bZh || p.b);
+    return convSwapped ? `${right} → ${left}` : `${left} → ${right}`;
+  }
+  function updateFxMetaText() {
+    if (!fxMetaRow || !fxRateInfo) return;
+    const isFx = convCat === 'fx';
+    fxMetaRow.classList.toggle('show', isFx);
+    if (!isFx) return;
+    const en = typeof hubLang !== 'undefined' && hubLang === 'en';
+    const pair = FX_PAIRS.find(p => p.value === convModeSelect.value) || FX_PAIRS[0];
+    const fromCode = convSwapped ? pair.to : pair.from;
+    const toCode = convSwapped ? pair.from : pair.to;
+    const unitRate = (fxRates[toCode] || 1) / (fxRates[fromCode] || 1);
+    const rateStr = unitRate >= 100 ? unitRate.toFixed(2) : (unitRate < 0.05 ? unitRate.toFixed(4) : unitRate.toFixed(3));
+    if (fxFetching) {
+      fxRateInfo.textContent = en ? 'Fetching live FX rates...' : '正在获取实时汇率...';
+      return;
+    }
+    const timeStr = fxUpdatedAt
+      ? new Date(fxUpdatedAt).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', hour12: false })
+      : '';
+    const statusSuffix = fxIsOfflineFallback
+      ? (en ? 'Offline est.' : '离线参考')
+      : (timeStr ? (en ? `Updated ${timeStr}` : `更新于 ${timeStr}`) : (en ? 'Live' : '实时'));
+    fxRateInfo.textContent = `1 ${fromCode} = ${rateStr} ${toCode} · ${statusSuffix}`;
+    if (fxRefreshBtn) fxRefreshBtn.textContent = en ? '↻ Refresh' : '↻ 刷新';
+  }
+  async function fetchFxRates(force = false) {
+    if (!force && !fxIsOfflineFallback && fxUpdatedAt && (Date.now() - fxUpdatedAt) < FX_CACHE_TTL_MS) {
+      updateFxMetaText();
+      return;
+    }
+    fxFetching = true;
+    updateFxMetaText();
+    const applyRates = (ratesObj) => {
+      if (!ratesObj || !ratesObj.CNY) return false;
+      fxRates = { ...FX_FALLBACK_RATES, ...ratesObj, USD: 1 };
+      fxUpdatedAt = Date.now();
+      fxIsOfflineFallback = false;
+      try { localStorage.setItem(FX_CACHE_KEY, JSON.stringify({ ts: fxUpdatedAt, rates: fxRates })); } catch { }
+      return true;
+    };
+    try {
+      const res = await fetch('https://open.er-api.com/v6/latest/USD', { cache: 'no-store' });
+      const data = await res.json();
+      if (!applyRates(data?.rates)) throw new Error('bad payload');
+    } catch {
+      try {
+        const res2 = await fetch('https://api.frankfurter.app/latest?from=USD', { cache: 'no-store' });
+        const data2 = await res2.json();
+        applyRates(data2?.rates);
+      } catch { }
+    } finally {
+      fxFetching = false;
+      updateFxMetaText();
+      updateConverter();
+    }
+  }
+  if (fxRefreshBtn) fxRefreshBtn.addEventListener('click', () => fetchFxRates(true));
+
+  const convDefaults = { simple: { val: '10', pair: 'm_ft' }, eng: { val: '3000', pair: 'rpm_rad' }, fx: { val: '100', pair: 'usd_cny' } };
+  const convOptions = getActivePairs().map(p => ({ value: p.value, label: getPairLabel(p) }));
+  const convModeSelect = createCustomSelect('conv-mode-cs', convOptions, convDefaults[convCat].pair, () => {
     refreshConvLabels();
     updateConverter();
+    updateFxMetaText();
+  });
+  function switchConvCategory(cat, resetVal = true) {
+    convCat = ['simple', 'eng', 'fx'].includes(cat) ? cat : 'eng';
+    try { localStorage.setItem(CONV_CAT_KEY, convCat); } catch { }
+    document.querySelectorAll('#conv-tabs .ansv-conv-tab').forEach(btn => {
+      btn.classList.toggle('active', btn.dataset.convCat === convCat);
+    });
+    const pairs = getActivePairs();
+    convModeSelect.setOptions(pairs.map(p => ({ value: p.value, label: getPairLabel(p) })));
+    const targetPair = convDefaults[convCat].pair;
+    convModeSelect.setValue(targetPair, true);
+    if (resetVal) convVal.value = convDefaults[convCat].val;
+    refreshConvLabels();
+    updateConverter();
+    updateFxMetaText();
+    if (convCat === 'fx') fetchFxRates(false);
+  }
+  document.querySelectorAll('#conv-tabs .ansv-conv-tab').forEach(btn => {
+    btn.addEventListener('click', () => switchConvCategory(btn.dataset.convCat, true));
   });
   function refreshConvLabels() {
+    const pairs = getActivePairs();
+    convModeSelect.setOptions(pairs.map(p => ({ value: p.value, label: getPairLabel(p) })));
     const cs = document.getElementById('conv-mode-cs');
     const btnSpan = cs.querySelector('.cselect-btn span');
-    const activePair = CONV_PAIRS.find(p => p.value === convModeSelect.value) || CONV_PAIRS[0];
-    if (btnSpan) btnSpan.textContent = convSwapped ? `${activePair.b} → ${activePair.a}` : `${activePair.a} → ${activePair.b}`;
-    cs.querySelectorAll('.cselect-opt').forEach(opt => {
-      const p = CONV_PAIRS.find(x => x.value === opt.dataset.val);
-      if (p) opt.textContent = convSwapped ? `${p.b} → ${p.a}` : `${p.a} → ${p.b}`;
-    });
+    const activePair = pairs.find(p => p.value === convModeSelect.value) || pairs[0];
+    if (btnSpan && activePair) btnSpan.textContent = getPairLabel(activePair);
     convSwapBtn.style.borderColor = convSwapped ? 'var(--accent)' : '';
     convSwapBtn.style.color = convSwapped ? 'var(--accent)' : '';
   }
@@ -1383,24 +1674,28 @@
     convSwapped = !convSwapped;
     refreshConvLabels();
     updateConverter();
+    updateFxMetaText();
   });
   function updateConverter() {
     const v = parseFloat(convVal.value);
-    const pair = CONV_PAIRS.find(p => p.value === convModeSelect.value) || CONV_PAIRS[0];
+    const pairs = getActivePairs();
+    const pair = pairs.find(p => p.value === convModeSelect.value) || pairs[0];
     const res = Number.isNaN(v) ? NaN : (convSwapped ? pair.inv(v) : pair.fn(v));
     if (Number.isNaN(res)) { convOut.textContent = '--'; return; }
+    if (convCat === 'fx') {
+      convOut.textContent = Math.abs(res) >= 100000 ? res.toFixed(1) : res.toFixed(2);
+      return;
+    }
     convOut.textContent = Math.abs(res) >= 10000 || (Math.abs(res) > 0 && Math.abs(res) < 0.01)
       ? res.toExponential(3)
       : res.toFixed(3).replace(/\.?0+$/, '');
   }
   convVal.addEventListener('input', updateConverter);
-  updateConverter();
+  switchConvCategory(convCat, false);
 
   document.getElementById('open-calc-btn').addEventListener('click', () => sendMediaCmd('app:calc'));
 
   // --- Multi-Language (ZH / EN) ---
-  const HUB_LANG_KEY = 'lively_hub_lang_v1';
-  let hubLang = localStorage.getItem(HUB_LANG_KEY) || 'zh';
   const langToggleBtn = document.getElementById('lang-toggle-btn');
   function applyHubLanguage(lang) {
     hubLang = lang === 'en' ? 'en' : 'zh';
@@ -1410,7 +1705,7 @@
     document.getElementById('toggle-btn').textContent = en ? '⚙ Settings' : '⚙ 扩展设置';
     document.getElementById('lbl-modules').textContent = en ? 'Modules' : '显示模块';
     document.getElementById('lbl-layout').textContent = en ? 'Layout' : '界面设置';
-    const isAnsvProf = (localStorage.getItem('lively_hub_profile_v1') || 'general') === 'ansv';
+    const isAnsvProf = getProfile() === 'ansv';
     document.getElementById('profile-toggle-btn').textContent = en ? (isAnsvProf ? 'ANSV' : 'General') : (isAnsvProf ? 'ANSV模式' : '通用模式');
     if (window.__bgModeReady) refreshBgModeLabels(en);
     if (window.__bgIntervalReady) refreshBgIntervalLabels(en);
@@ -1437,12 +1732,20 @@
     if (todoTitleEl) todoTitleEl.textContent = en ? 'NOTES / TODO' : '便签 / 待办';
     const ansvTitleEl = document.getElementById('ansv-card-title');
     if (ansvTitleEl) ansvTitleEl.textContent = en ? 'ANSV LAB · WORKBENCH' : 'ANSV LAB · 工作台';
-    if (typeof updateSimWatcher === 'function') updateSimWatcher(lastSimCsv);
+    if (typeof applySimWatchEnabled === 'function') applySimWatchEnabled(simWatchEnabled);
+    if (typeof refreshConvLabels === 'function') refreshConvLabels();
+    if (typeof updateFxMetaText === 'function') updateFxMetaText();
     if (window.__todosReady && typeof renderTodos === 'function') renderTodos();
-    const simTitleEl = document.querySelector('.ansv-watcher > span:first-child');
+    const simTitleEl = document.getElementById('sim-watcher-title');
     if (simTitleEl) simTitleEl.textContent = en ? 'Sim / Build Watcher' : '仿真 / 编译守望';
-    const convTitleEl = document.querySelector('#card-ansv .ansv-section > div');
-    if (convTitleEl) convTitleEl.textContent = en ? 'Engineering Converter' : '工程换算速查';
+    const convTitleEl = document.getElementById('conv-title');
+    if (convTitleEl) convTitleEl.textContent = en ? 'Quick Converter' : '换算速查';
+    document.querySelectorAll('#conv-tabs .ansv-conv-tab').forEach(tab => {
+      const cat = tab.dataset.convCat;
+      if (cat === 'simple') tab.textContent = en ? 'Simple' : '日常';
+      else if (cat === 'eng') tab.textContent = en ? 'Eng' : '工程';
+      else if (cat === 'fx') tab.textContent = en ? 'FX' : '汇率';
+    });
     const links = document.querySelectorAll('#card-ansv .ansv-links a');
     if (links.length >= 3) {
       links[0].textContent = en ? 'ansv.net' : 'ansv.net 主站';
@@ -1901,25 +2204,29 @@
     menu.className = 'cselect-menu';
     const listEl = document.createElement('div');
     listEl.className = 'cselect-list';
-    const useNav = options.length > 7 && containerId !== 'conv-mode-cs';
-    let navUp = null, navDown = null;
-    if (useNav) {
-      navUp = document.createElement('button');
-      navUp.type = 'button';
-      navUp.className = 'cselect-nav';
-      navUp.textContent = '▲ 上翻';
-      navUp.addEventListener('click', (e) => { e.stopPropagation(); listEl.scrollTop -= 96; });
-      menu.appendChild(navUp);
-    }
+    const isTwoCol = containerId === 'conv-mode-cs';
+    const navUp = document.createElement('button');
+    navUp.type = 'button';
+    navUp.className = 'cselect-nav';
+    navUp.textContent = '▲ 上翻';
+    navUp.addEventListener('click', (e) => { e.stopPropagation(); listEl.scrollTop -= 96; });
+    menu.appendChild(navUp);
+
     menu.appendChild(listEl);
-    if (useNav) {
-      navDown = document.createElement('button');
-      navDown.type = 'button';
-      navDown.className = 'cselect-nav';
-      navDown.textContent = '▼ 下翻';
-      navDown.addEventListener('click', (e) => { e.stopPropagation(); listEl.scrollTop += 96; });
-      menu.appendChild(navDown);
+
+    const navDown = document.createElement('button');
+    navDown.type = 'button';
+    navDown.className = 'cselect-nav';
+    navDown.textContent = '▼ 下翻';
+    navDown.addEventListener('click', (e) => { e.stopPropagation(); listEl.scrollTop += 96; });
+    menu.appendChild(navDown);
+
+    function updateNavVisibility() {
+      const needNav = isTwoCol ? (opts.length > 14) : (opts.length > 7);
+      navUp.style.display = needNav ? '' : 'none';
+      navDown.style.display = needNav ? '' : 'none';
     }
+    menu.addEventListener('click', (e) => e.stopPropagation());
     menu.addEventListener('wheel', (e) => {
       e.preventDefault();
       e.stopPropagation();
@@ -1929,6 +2236,7 @@
     let currentVal = initialVal;
     let opts = options;
     function renderOptButtons() {
+      updateNavVisibility();
       listEl.innerHTML = '';
       opts.forEach(o => {
         const optBtn = document.createElement('button');

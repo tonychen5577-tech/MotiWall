@@ -270,8 +270,11 @@ namespace Lively.UI.Shared.ViewModels
 
         public bool IsPluginIdle => !IsPluginInstalling;
 
+        private static bool IsZh => System.Globalization.CultureInfo.CurrentUICulture.TwoLetterISOLanguageName.Equals("zh", StringComparison.OrdinalIgnoreCase);
+        private static string L(string zh, string en) => IsZh ? zh : en;
+
         [ObservableProperty]
-        private string pluginInstallButtonText = "一键下载安装";
+        private string pluginInstallButtonText = IsZh ? "一键下载安装" : "Download & Install";
 
         [RelayCommand]
         private async Task InstallVideoPlugin()
@@ -286,7 +289,7 @@ namespace Lively.UI.Shared.ViewModels
 
             if (assetPrefix == null)
             {
-                await dialogService.ShowDialogAsync("当前所选播放器暂无在线自动安装包。", "提示", "确定");
+                await dialogService.ShowDialogAsync(L("当前所选播放器暂无在线自动安装包。", "No online auto-installer package is available for the selected player."), L("提示", "Notice"), L("确定", "OK"));
                 return;
             }
 
@@ -315,7 +318,7 @@ namespace Lively.UI.Shared.ViewModels
 
             if (assetPrefix == null)
             {
-                await dialogService.ShowDialogAsync("当前所选播放器暂无在线自动安装包。", "提示", "确定");
+                await dialogService.ShowDialogAsync(L("当前所选播放器暂无在线自动安装包。", "No online auto-installer package is available for the selected player."), L("提示", "Notice"), L("确定", "OK"));
                 return;
             }
 
@@ -342,7 +345,7 @@ namespace Lively.UI.Shared.ViewModels
             try
             {
                 IsPluginInstalling = true;
-                PluginInstallButtonText = "正在查询版本...";
+                PluginInstallButtonText = L("正在查询版本...", "Checking release...");
 
                 var client = httpClientFactory.CreateClient();
                 client.Timeout = TimeSpan.FromMinutes(5);
@@ -352,9 +355,10 @@ namespace Lively.UI.Shared.ViewModels
                 if (string.IsNullOrWhiteSpace(downloadUrl))
                 {
                     await dialogService.ShowDialogAsync(
-                        $"未在发布源中找到 {assetPrefix}，请稍后重试或手动将插件解压到 plugins\\{targetSubDir} 目录。",
-                        "下载失败",
-                        "确定");
+                        L($"未在发布源中找到 {assetPrefix}，请稍后重试或手动将插件解压到 plugins\\{targetSubDir} 目录。",
+                          $"Could not find {assetPrefix} in release sources. Please try again later or extract it manually to plugins\\{targetSubDir}."),
+                        L("下载失败", "Download Failed"),
+                        L("确定", "OK"));
                     return false;
                 }
 
@@ -362,7 +366,7 @@ namespace Lively.UI.Shared.ViewModels
                 if (isSevenZip)
                     tempZip = Path.ChangeExtension(tempZip, ".7z");
 
-                PluginInstallButtonText = "下载中 0%";
+                PluginInstallButtonText = L("下载中 0%", "Downloading 0%");
                 using (var resp = await client.GetAsync(downloadUrl, HttpCompletionOption.ResponseHeadersRead))
                 {
                     resp.EnsureSuccessStatusCode();
@@ -379,16 +383,16 @@ namespace Lively.UI.Shared.ViewModels
                         if (total > 0)
                         {
                             var pct = (int)(readTotal * 100 / total);
-                            PluginInstallButtonText = $"下载中 {pct}%";
+                            PluginInstallButtonText = L($"下载中 {pct}%", $"Downloading {pct}%");
                         }
                         else
                         {
-                            PluginInstallButtonText = $"下载中 {readTotal / (1024 * 1024.0):0.0} MB";
+                            PluginInstallButtonText = L($"下载中 {readTotal / (1024 * 1024.0):0.0} MB", $"Downloading {readTotal / (1024 * 1024.0):0.0} MB");
                         }
                     }
                 }
 
-                PluginInstallButtonText = "正在解压安装...";
+                PluginInstallButtonText = L("正在解压安装...", "Extracting & installing...");
                 var pluginsRoot = Path.Combine(desktopCore.BaseDirectory, "plugins");
                 await Task.Run(() =>
                 {
@@ -401,13 +405,13 @@ namespace Lively.UI.Shared.ViewModels
             }
             catch (Exception ex)
             {
-                await dialogService.ShowDialogAsync($"安装插件失败：{ex.Message}", "错误", "确定");
+                await dialogService.ShowDialogAsync(L($"安装插件失败：{ex.Message}", $"Plugin installation failed: {ex.Message}"), L("错误", "Error"), L("确定", "OK"));
                 return false;
             }
             finally
             {
                 IsPluginInstalling = false;
-                PluginInstallButtonText = "一键下载安装";
+                PluginInstallButtonText = L("一键下载安装", "Download & Install");
                 if (File.Exists(tempZip))
                 {
                     try { File.Delete(tempZip); } catch { }
@@ -527,7 +531,7 @@ namespace Lively.UI.Shared.ViewModels
             var err = proc.StandardError.ReadToEnd();
             proc.WaitForExit();
             if (proc.ExitCode != 0)
-                throw new InvalidOperationException($"解压失败 (tar exit {proc.ExitCode}): {err}");
+                throw new InvalidOperationException(L($"解压失败 (tar exit {proc.ExitCode}): {err}", $"Extraction failed (tar exit {proc.ExitCode}): {err}"));
         }
 
         private static void ExtractPluginZip(string zipPath, string pluginsRoot, string targetSubDir)

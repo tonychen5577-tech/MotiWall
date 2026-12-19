@@ -581,7 +581,8 @@ namespace Lively.UI.Shared.ViewModels
                 new() { Name = GetPageName(ContentPageType.settingsPerformance), PageType = ContentPageType.settingsPerformance },
                 new() { Name = GetPageName(ContentPageType.settingsWallpaper), PageType = ContentPageType.settingsWallpaper },
                 new() { Name = GetPageName(ContentPageType.settingsScreensaver), PageType = ContentPageType.settingsScreensaver },
-                new() { Name = GetPageName(ContentPageType.settingsSystem), PageType = ContentPageType.settingsSystem }
+                new() { Name = GetPageName(ContentPageType.settingsSystem), PageType = ContentPageType.settingsSystem },
+                new() { Name = GetPageName(ContentPageType.appupdate), PageType = ContentPageType.appupdate }
             ];
         }
 

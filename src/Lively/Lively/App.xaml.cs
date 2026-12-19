@@ -211,11 +211,10 @@ namespace Lively
                 }
             };
 
-            // Upstream GitHub update checks disabled for custom build.
-            // var appUpdater = Services.GetRequiredService<IAppUpdaterService>();
-            // appUpdater.UpdateChecked += AppUpdateChecked;
-            // _ = appUpdater.CheckUpdate(30 * 1000);
-            // appUpdater.Start();
+            var appUpdater = Services.GetRequiredService<IAppUpdaterService>();
+            appUpdater.UpdateChecked += AppUpdateChecked;
+            _ = appUpdater.CheckUpdate(15 * 1000);
+            appUpdater.Start();
 
             Services.GetRequiredService<IBingWallpaperCacheService>().Start();
         }

@@ -9,6 +9,7 @@ namespace Lively.Common.Services
         DateTime LastCheckTime { get; }
         Uri LastCheckUri { get; }
         string LastCheckFileName {get;}
+        string LastCheckChangelog { get; }
         Version LastCheckVersion { get; }
         AppUpdateStatus Status { get; }
 

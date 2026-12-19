@@ -5,10 +5,12 @@ using Lively.Extensions;
 using Lively.ViewModels;
 using Microsoft.Extensions.DependencyInjection;
 using System;
+using System.IO;
 using System.Runtime.InteropServices;
 using System.Windows;
 using System.Windows.Input;
 using System.Windows.Interop;
+using System.Windows.Media.Imaging;
 
 namespace Lively.Views
 {
@@ -46,12 +48,41 @@ namespace Lively.Views
             viewModel.CaptureArea = PreviewBorder.GetElementPixelSize();
 
             // Attach wp hwnd to border ui element.
-            this.SetProgramToFramework(viewModel.Wallpaper.Handle, PreviewBorder);
+            if (viewModel.Wallpaper.Handle != IntPtr.Zero)
+            {
+                this.SetProgramToFramework(viewModel.Wallpaper.Handle, PreviewBorder);
+            }
+            else if (!string.IsNullOrWhiteSpace(viewModel.Wallpaper.Model?.FilePath) &&
+                     File.Exists(viewModel.Wallpaper.Model.FilePath))
+            {
+                TryShowFallbackImagePreview(viewModel.Wallpaper.Model.FilePath);
+            }
             // Refocus window to allow keyboard input.
             this.Activate();
 
             // Subscribing after Window loaded for framework elements to be initialized.
             this.LocationChanged += Window_LocationChanged;
+        }
+
+        private void TryShowFallbackImagePreview(string filePath)
+        {
+            try
+            {
+                var bitmap = new BitmapImage();
+                bitmap.BeginInit();
+                bitmap.UriSource = new Uri(filePath, UriKind.Absolute);
+                bitmap.CacheOption = BitmapCacheOption.OnLoad;
+                bitmap.DecodePixelWidth = 768;
+                bitmap.EndInit();
+                bitmap.Freeze();
+
+                PreviewImage.Source = bitmap;
+                ImagePreviewContainer.Visibility = Visibility.Visible;
+            }
+            catch
+            {
+                // Ignore unsupported image formats in fallback preview.
+            }
         }
 
         private void Window_Closing(object sender, System.ComponentModel.CancelEventArgs e)

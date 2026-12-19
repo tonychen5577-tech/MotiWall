@@ -159,12 +159,21 @@ namespace Lively.UI.WinUI.Extensions
 
         private static void LoadIcon(string iconName, Window window)
         {
-            //Get the Window's HWND
-            var hwnd = window.As<IWindowNative>().WindowHandle;
-            nint hIcon = NativeMethods.LoadImage(nint.Zero, iconName,
-                      IMAGE_ICON, 32, 32, LR_LOADFROMFILE);
+            try
+            {
+                window.AppWindow?.SetIcon(iconName);
+            }
+            catch { }
 
-            NativeMethods.SendMessage(hwnd, (int)NativeMethods.WM.SETICON, 0, hIcon);
+            // Fallback Win32 WM_SETICON (ICON_SMALL = 0, ICON_BIG = 1)
+            var hwnd = window.As<IWindowNative>().WindowHandle;
+            nint hIconSmall = NativeMethods.LoadImage(nint.Zero, iconName, IMAGE_ICON, 32, 32, LR_LOADFROMFILE);
+            nint hIconBig = NativeMethods.LoadImage(nint.Zero, iconName, IMAGE_ICON, 256, 256, LR_LOADFROMFILE);
+
+            if (hIconSmall != nint.Zero)
+                NativeMethods.SendMessage(hwnd, (int)NativeMethods.WM.SETICON, 0, hIconSmall);
+            if (hIconBig != nint.Zero)
+                NativeMethods.SendMessage(hwnd, (int)NativeMethods.WM.SETICON, 1, hIconBig);
         }
 
         [ComImport]

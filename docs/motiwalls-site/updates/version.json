@@ -1,9 +1,9 @@
 {
-  "version": "1.0.3",
-  "minPatchVersion": "1.0.0",
-  "fileName": "MotiWall-update-v1.0.3.zip",
-  "url": "https://motiwalls.com/updates/MotiWall-update-v1.0.3.zip",
-  "fullFileName": "MotiWall-v1.0.3-win-x64.zip",
-  "fullUrl": "https://dl.motiwalls.com/MotiWall-v1.0.3-win-x64.zip",
-  "changelog": "## MotiWall v1.0.3\n\n- 修复：补全桌面扩展中心系统监控与音乐频谱启动参数，解决“等待系统数据”问题\n- 优化：精简“关于”页面官网与 ANSV 平台链接排版，避免文字截断"
+  "version": "1.0.4",
+  "minPatchVersion": "1.0.4",
+  "fileName": "MotiWall-v1.0.4-win-x64.zip",
+  "url": "https://dl.motiwalls.com/MotiWall-v1.0.4-win-x64.zip",
+  "fullFileName": "MotiWall-v1.0.4-win-x64.zip",
+  "fullUrl": "https://dl.motiwalls.com/MotiWall-v1.0.4-win-x64.zip",
+  "changelog": "## MotiWall v1.0.4\n\n- 新增：ANSV 原创 4K 电磁与执行器工程壁纸分类（11 张 4K 壁纸云端自动同步）\n- 新增：桌面扩展中心支持“守望 开/隐”开关、日常生活/工程/汇率三模式换算与分页按钮\n- 新增：免驱动 GPU/SSD 硬盘/主板温度监控；本地图片壁纸预览兜底\n- 优化：全组件进程名统一重命名为 MotiWall.*，完整版内置自包含 .NET 9 运行时"
 }

@@ -2,7 +2,6 @@
 using CommunityToolkit.Mvvm.Input;
 using Lively.Common;
 using Lively.Common.Helpers;
-using Lively.Common.Services;
 using Microsoft.Win32;
 using System;
 using System.Globalization;
@@ -12,17 +11,6 @@ namespace Lively.ViewModels
 {
     public partial class DiagnosticViewModel : ObservableObject
     {
-        private readonly IWindowService windowService;
-
-        public DiagnosticViewModel(IWindowService windowService)
-        {
-            this.windowService = windowService;
-            IsGridOverlayVisible = windowService.IsGridOverlayVisible;
-        }
-
-        [ObservableProperty]
-        private bool isGridOverlayVisible;
-
         [RelayCommand]
         private void CreateLogFile()
         {
@@ -30,7 +18,7 @@ namespace Lively.ViewModels
             {
                 DefaultExt = ".zip",
                 Filter = "Compressed archive (.zip)|*.zip",
-                FileName = "lively_log_" + DateTime.Now.ToString("yyyyMMdd_HHmmss", CultureInfo.InvariantCulture)
+                FileName = "motiwall_log_" + DateTime.Now.ToString("yyyyMMdd_HHmmss", CultureInfo.InvariantCulture)
             };
 
             if (saveDlg.ShowDialog() == true)
@@ -38,22 +26,15 @@ namespace Lively.ViewModels
         }
 
         [RelayCommand]
-        private void OpenLogView()
-        {
-            windowService.ShowLogWindow();
-        }
-
-        [RelayCommand]
         private void OpenHelp()
         {
-            LinkUtil.OpenBrowser("https://github.com/rocksdanister/lively/wiki/Common-Problems");
+            LinkUtil.OpenBrowser("https://github.com/tonychen5577-tech/MotiWall/issues");
         }
 
         [RelayCommand]
-        private void ToggleGridOverlay()
+        private void OpenEmailSupport()
         {
-            IsGridOverlayVisible = !IsGridOverlayVisible;
-            windowService.ShowGridOverlay(IsGridOverlayVisible);
+            LinkUtil.OpenBrowser("mailto:support@ansv.net?subject=MotiWall%20Support");
         }
 
         private static void SaveLogFile(string fileName)

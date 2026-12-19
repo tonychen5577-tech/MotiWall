@@ -51,6 +51,7 @@ namespace Lively.UI.WinUI
             this.i18n = i18n;
 
             this.InitializeComponent();
+            this.SetIconEx(System.IO.Path.Combine(AppContext.BaseDirectory, "appicon.ico"));
             Root.DataContext = mainVm;
             navigator.RootFrame = Root;
             navigator.Frame = contentFrame;

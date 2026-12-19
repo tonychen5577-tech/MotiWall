@@ -70,6 +70,19 @@
                     <FontIcon Glyph="&#xE8A7;" />
                 </controls:SettingsCard.ActionIcon>
             </controls:SettingsCard>
+
+            <controls:SettingsCard
+                Header="support@ansv.net"
+                Description="Email Support / 邮件反馈"
+                Click="EmailCard_Click"
+                IsClickEnabled="True">
+                <controls:SettingsCard.HeaderIcon>
+                    <FontIcon Glyph="&#xE715;" />
+                </controls:SettingsCard.HeaderIcon>
+                <controls:SettingsCard.ActionIcon>
+                    <FontIcon Glyph="&#xE8A7;" />
+                </controls:SettingsCard.ActionIcon>
+            </controls:SettingsCard>
         </StackPanel>
     </Grid>
 </Page>

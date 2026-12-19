@@ -8,9 +8,11 @@ using Lively.Models;
 using Lively.Models.Enums;
 using Microsoft.Extensions.DependencyInjection;
 using System;
+using System.IO;
 using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Interop;
+using System.Windows.Media.Imaging;
 
 namespace Lively.Views
 {
@@ -60,7 +62,25 @@ namespace Lively.Views
                 await wallpaper.ShowAsync();
 
                 //Attach wp hwnd to border ui element.
-                this.SetProgramToFramework(wallpaper.Handle, PreviewBorder);
+                if (wallpaper.Handle != IntPtr.Zero)
+                {
+                    this.SetProgramToFramework(wallpaper.Handle, PreviewBorder);
+                }
+                else if (!string.IsNullOrWhiteSpace(model?.FilePath) && File.Exists(model.FilePath))
+                {
+                    try
+                    {
+                        var bitmap = new BitmapImage();
+                        bitmap.BeginInit();
+                        bitmap.UriSource = new Uri(model.FilePath, UriKind.Absolute);
+                        bitmap.CacheOption = BitmapCacheOption.OnLoad;
+                        bitmap.EndInit();
+                        bitmap.Freeze();
+                        PreviewImage.Source = bitmap;
+                        PreviewImage.Visibility = Visibility.Visible;
+                    }
+                    catch { }
+                }
                 //Fix for wallpaper overlapping window bordere in high dpi screens.
                 this.Width += 1;
             }

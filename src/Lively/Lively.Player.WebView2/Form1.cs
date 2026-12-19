@@ -256,6 +256,23 @@ namespace Lively.Player.WebView2
                 case WebPageType.local:
                     {
                         $"Opening local project: {startArgs.Url}".SendLog(SendToParent);
+                        try
+                        {
+                            var wpParent = Path.GetDirectoryName(Path.GetDirectoryName(startArgs.Url));
+                            var libCache = !string.IsNullOrEmpty(wpParent) ? Path.Combine(wpParent, "cache") : null;
+                            var appCache = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "..", "..", "custom-wallpapers", "cache");
+                            var cachePath = !string.IsNullOrEmpty(libCache) && Directory.Exists(libCache)
+                                ? libCache
+                                : (Directory.Exists(appCache) ? Path.GetFullPath(appCache) : null);
+                            if (!string.IsNullOrEmpty(cachePath))
+                            {
+                                webView.CoreWebView2.SetVirtualHostNameToFolderMapping(
+                                    "motiwall.cache",
+                                    cachePath,
+                                    CoreWebView2HostResourceAccessKind.Allow);
+                            }
+                        }
+                        catch { }
                         webView.NavigateToLocalPath(startArgs.Url);
                     }
                     break;
@@ -295,7 +312,67 @@ namespace Lively.Player.WebView2
                     case "media:next":
                         SendMediaKey(0xB0); // VK_MEDIA_NEXT_TRACK
                         break;
+                    case "app:calc":
+                        Process.Start(new ProcessStartInfo("calc.exe") { UseShellExecute = true });
+                        break;
+                    default:
+                        if (!string.IsNullOrEmpty(msg) && msg.StartsWith("geo:search:", StringComparison.Ordinal))
+                        {
+                            _ = HandleGeoSearchAsync(msg.Substring("geo:search:".Length));
+                        }
+                        break;
                 }
+            }
+            catch { }
+        }
+
+        private static readonly System.Net.Http.HttpClient geoHttpClient = new System.Net.Http.HttpClient
+        {
+            Timeout = TimeSpan.FromSeconds(8)
+        };
+
+        private async Task HandleGeoSearchAsync(string payload)
+        {
+            var parts = payload.Split(new[] { '|' }, 3);
+            if (parts.Length < 3)
+                return;
+
+            var reqId = parts[0];
+            var lang = parts[1];
+            var query = parts[2];
+            var json = "[]";
+            try
+            {
+                var url = $"https://nominatim.openstreetmap.org/search?q={Uri.EscapeDataString(query)}&format=jsonv2&accept-language={Uri.EscapeDataString(lang)}&addressdetails=1&featureType=settlement&limit=6";
+                using var req = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, url);
+                req.Headers.UserAgent.ParseAdd("MotiWall/1.0 (+https://github.com/tonychen5577-tech/MotiWall)");
+                using var resp = await geoHttpClient.SendAsync(req);
+                if (resp.IsSuccessStatusCode)
+                {
+                    var body = await resp.Content.ReadAsStringAsync();
+                    if (!string.IsNullOrWhiteSpace(body) && body != "[]")
+                    {
+                        json = body;
+                    }
+                    else
+                    {
+                        var fallbackUrl = $"https://nominatim.openstreetmap.org/search?q={Uri.EscapeDataString(query)}&format=jsonv2&accept-language={Uri.EscapeDataString(lang)}&addressdetails=1&limit=6";
+                        using var req2 = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, fallbackUrl);
+                        req2.Headers.UserAgent.ParseAdd("MotiWall/1.0 (+https://github.com/tonychen5577-tech/MotiWall)");
+                        using var resp2 = await geoHttpClient.SendAsync(req2);
+                        if (resp2.IsSuccessStatusCode)
+                            json = await resp2.Content.ReadAsStringAsync();
+                    }
+                }
+            }
+            catch { }
+
+            try
+            {
+                this.BeginInvoke((MethodInvoker)(() =>
+                {
+                    _ = webView?.ExecuteScriptFunctionAsync("onHostGeoSearchResult", reqId, json);
+                }));
             }
             catch { }
         }

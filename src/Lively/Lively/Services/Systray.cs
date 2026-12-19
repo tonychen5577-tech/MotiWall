@@ -115,7 +115,20 @@ namespace Lively.Services
             notifyIcon.ContextMenuStrip.Items.Add(customiseWallpaperMenu);
             trayMenuItems[TrayMenuItem.customiseWallpaper] = customiseWallpaperMenu;
 
-            // Update check menu item removed for MotiWall custom build.
+            var updateTrayMenu = new ToolStripMenuItem(GetMenuItemString(TrayMenuItem.updateApp), null)
+            {
+                Enabled = false,
+            };
+            updateTrayMenu.Click += (s, e) =>
+            {
+                if (appUpdater.Status == AppUpdateStatus.error)
+                    _ = appUpdater.CheckUpdate(0);
+                else
+                    runner.ShowUI();
+            };
+            notifyIcon.ContextMenuStrip.Items.Add(CreateToolStripSeparator(toolStripColor));
+            notifyIcon.ContextMenuStrip.Items.Add(updateTrayMenu);
+            trayMenuItems[TrayMenuItem.updateApp] = updateTrayMenu;
 
             var reportBugTrayMenu = new ToolStripMenuItem(GetMenuItemString(TrayMenuItem.reportBug), Properties.Icons.icons8_website_bug_96);
             reportBugTrayMenu.Click += (s, e) => windowService.ShowDiagnosticWindow();

@@ -1,6 +1,6 @@
 {
-  "source": "NASA Public Domain (4K Curated)",
-  "count": 17,
+  "source": "NASA Public Domain & ANSV Lab (4K Curated)",
+  "count": 28,
   "items": [
     {
       "id": "iss071e439624",
@@ -154,6 +154,105 @@
       "category": "mechanical",
       "file": "mech_06.jpg",
       "url": "https://motiwalls.com/wallpapers/mech_06.jpg"
+    },
+    {
+      "id": "ansv_halbach_motor",
+      "title": "Halbach Array Linear Motor — Exploded Flux View",
+      "orig": "2688x1512",
+      "resolution": "3840x2160",
+      "category": "emlab",
+      "file": "ansv_01.jpg",
+      "url": "https://motiwalls.com/wallpapers/ansv_01.jpg"
+    },
+    {
+      "id": "ansv_vcm_actuator",
+      "title": "Voice Coil Motor (VCM) — Precision Actuator",
+      "orig": "2688x1512",
+      "resolution": "3840x2160",
+      "category": "emlab",
+      "file": "ansv_02.jpg",
+      "url": "https://motiwalls.com/wallpapers/ansv_02.jpg"
+    },
+    {
+      "id": "ansv_sensorshift_ois",
+      "title": "5-Axis Sensor-Shift OIS Periscope Module",
+      "orig": "2720x1530",
+      "resolution": "3840x2160",
+      "category": "emlab",
+      "file": "ansv_03.jpg",
+      "url": "https://motiwalls.com/wallpapers/ansv_03.jpg"
+    },
+    {
+      "id": "ansv_telescoping_cam",
+      "title": "Telescoping Camera Actuator Mechanism",
+      "orig": "2688x1512",
+      "resolution": "3840x2160",
+      "category": "emlab",
+      "file": "ansv_04.jpg",
+      "url": "https://motiwalls.com/wallpapers/ansv_04.jpg"
+    },
+    {
+      "id": "ansv_em_flux_coil",
+      "title": "Electromagnetic Coil & Magnetic Flux Lines",
+      "orig": "2688x1512",
+      "resolution": "3840x2160",
+      "category": "emlab",
+      "file": "ansv_05.jpg",
+      "url": "https://motiwalls.com/wallpapers/ansv_05.jpg"
+    },
+    {
+      "id": "ansv_earth_magnetosphere",
+      "title": "Earth Magnetosphere & Dipole Field",
+      "orig": "2688x1512",
+      "resolution": "3840x2160",
+      "category": "emlab",
+      "file": "ansv_06.jpg",
+      "url": "https://motiwalls.com/wallpapers/ansv_06.jpg"
+    },
+    {
+      "id": "ansv_fft_waterfall_01",
+      "title": "3D FFT Waterfall — Modal & Harmonic Spectrum",
+      "orig": "2720x1530",
+      "resolution": "3840x2160",
+      "category": "emlab",
+      "file": "ansv_07.jpg",
+      "url": "https://motiwalls.com/wallpapers/ansv_07.jpg"
+    },
+    {
+      "id": "ansv_fft_waterfall_02",
+      "title": "3D FFT Waterfall — Vibro-Acoustic Resonance",
+      "orig": "2720x1530",
+      "resolution": "3840x2160",
+      "category": "emlab",
+      "file": "ansv_08.jpg",
+      "url": "https://motiwalls.com/wallpapers/ansv_08.jpg"
+    },
+    {
+      "id": "ansv_halbach_waveform",
+      "title": "Halbach Array & Real-Time Signal Waveform",
+      "orig": "2688x1512",
+      "resolution": "3840x2160",
+      "category": "emlab",
+      "file": "ansv_09.jpg",
+      "url": "https://motiwalls.com/wallpapers/ansv_09.jpg"
+    },
+    {
+      "id": "ansv_planetary_gear_01",
+      "title": "Precision Planetary Gearbox Cutaway",
+      "orig": "2688x1512",
+      "resolution": "3840x2160",
+      "category": "emlab",
+      "file": "ansv_10.jpg",
+      "url": "https://motiwalls.com/wallpapers/ansv_10.jpg"
+    },
+    {
+      "id": "ansv_planetary_gear_cad",
+      "title": "Planetary Gear Drive — CAD Blueprint Study",
+      "orig": "2688x1512",
+      "resolution": "3840x2160",
+      "category": "emlab",
+      "file": "ansv_11.jpg",
+      "url": "https://motiwalls.com/wallpapers/ansv_11.jpg"
     }
   ],
   "categories": [
@@ -161,6 +260,11 @@
       "id": "all",
       "zh": "ANSV 精选 · 全部 4K",
       "en": "ANSV Curated · All 4K"
+    },
+    {
+      "id": "emlab",
+      "zh": "ANSV 原创 · 电磁与执行器",
+      "en": "ANSV Lab · EM & Actuators"
     },
     {
       "id": "cosmos",

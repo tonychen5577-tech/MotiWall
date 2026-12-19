@@ -56,21 +56,13 @@ namespace Lively.UI.WinUI.Views.Pages
             else
             {
                 // Set website to reflect app interface
-                var pageTheme = App.Services.GetRequiredService<IUserSettingsClient>().Settings.ApplicationTheme switch
+                var isDark = App.Services.GetRequiredService<IUserSettingsClient>().Settings.ApplicationTheme switch
                 {
-                    AppTheme.Auto => "auto", // Website handles theme change based on WebView change.
-                    AppTheme.Light => "light",
-                    AppTheme.Dark => "dark",
-                    _ => "auto",
+                    AppTheme.Light => false,
+                    AppTheme.Dark => true,
+                    _ => true,
                 };
-                var accentColorDark1 = ((Color)App.Current.Resources["SystemAccentColorDark1"]).ToHex().Substring(1);
-                var accentColorLight1 = ((Color)App.Current.Resources["SystemAccentColorLight1"]).ToHex().Substring(1);
-                var param = $"?source=app&theme={pageTheme}&colorLight={accentColorLight1}&colorDark={accentColorDark1}";
-
-                var url = viewModel.IsBetaBuild ?
-                    $"https://www.livelywallpaper.net/changelog/beta.html{param}" :
-                    $"https://www.livelywallpaper.net/changelog/{param}";
-                WebView.Source = LinkUtil.SanitizeUrl(url);
+                WebView.NavigateToString(BuildChangelogHtml(isDark));
 
                 WebView.CoreWebView2.NewWindowRequested += CoreWebView2_NewWindowRequested;
                 // Theme need to set css, ref: https://github.com/MicrosoftEdge/WebView2Feedback/issues/4426
@@ -108,9 +100,49 @@ namespace Lively.UI.WinUI.Views.Pages
 
         private void WebView_NavigationCompleted(WebView2 sender, CoreWebView2NavigationCompletedEventArgs args)
         {
-            // Reset to default
-            WebView.DefaultBackgroundColor = Colors.White;
             WebViewProgress.Visibility = Visibility.Collapsed;
+        }
+
+        private string BuildChangelogHtml(bool isDark)
+        {
+            var bg = isDark ? "#1e1e1e" : "#fafafa";
+            var card = isDark ? "#282828" : "#ffffff";
+            var fg = isDark ? "#f3f4f6" : "#111827";
+            var muted = isDark ? "#9ca3af" : "#6b7280";
+            var border = isDark ? "rgba(255,255,255,0.1)" : "rgba(0,0,0,0.08)";
+            var isZh = System.Globalization.CultureInfo.CurrentUICulture.TwoLetterISOLanguageName.Equals("zh", StringComparison.OrdinalIgnoreCase);
+            var rawNotes = string.IsNullOrWhiteSpace(viewModel.LastCheckChangelog)
+                ? (isZh
+                    ? "当前已是最新版本，或尚未拉取到新的 Release 更新日志。\n你可以随时点击下方“检查更新”，或前往 GitHub Releases 查看完整发布历史。"
+                    : "You are on the latest version, or no new release notes have been fetched yet.\nClick \"Check for Updates\" below or visit GitHub Releases for full history.")
+                : viewModel.LastCheckChangelog;
+            var encodedNotes = System.Net.WebUtility.HtmlEncode(rawNotes).Replace("\r\n", "\n").Replace("\n", "<br/>");
+            var heading = isZh ? "MotiWall 更新说明" : "MotiWall Release Notes";
+            var curLabel = isZh ? "当前版本" : "Current";
+            var latestLabel = isZh ? "最新版本" : "Latest";
+
+            return $@"<!DOCTYPE html>
+<html lang=""{(isZh ? "zh-CN" : "en")}"">
+<head>
+<meta charset=""utf-8""/>
+<style>
+  body {{ margin:0; padding:28px 32px 180px; background:{bg}; color:{fg}; font-family:'Segoe UI','Microsoft YaHei',sans-serif; line-height:1.65; }}
+  .card {{ max-width:860px; margin:0 auto; background:{card}; border:1px solid {border}; border-radius:12px; padding:24px 28px; }}
+  h1 {{ margin:0 0 8px; font-size:22px; font-weight:600; }}
+  .meta {{ color:{muted}; font-size:13px; margin-bottom:20px; }}
+  .notes {{ font-size:14px; white-space:normal; word-break:break-word; padding:16px; border-radius:8px; background:{(isDark ? "rgba(0,0,0,0.22)" : "rgba(0,0,0,0.03)")}; border:1px solid {border}; }}
+  a {{ color:#60a5fa; text-decoration:none; }}
+  a:hover {{ text-decoration:underline; }}
+</style>
+</head>
+<body>
+  <div class=""card"">
+    <h1>{heading}</h1>
+    <div class=""meta"">{curLabel}: {System.Net.WebUtility.HtmlEncode(viewModel.AppVersionText)} &nbsp;|&nbsp; {latestLabel}: {System.Net.WebUtility.HtmlEncode(viewModel.LatestVersionText)} &nbsp;|&nbsp; <a href=""https://github.com/tonychen5577-tech/MotiWall/releases"" target=""_blank"">GitHub Releases</a></div>
+    <div class=""notes"">{encodedNotes}</div>
+  </div>
+</body>
+</html>";
         }
 
         private void Page_Loaded(object sender, RoutedEventArgs e)

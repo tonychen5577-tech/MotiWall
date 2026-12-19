@@ -51,16 +51,15 @@
 
             <ComboBox
                 Grid.Column="0"
-                MinWidth="160"
-                SelectedIndex="{Binding SelectedCategoryIndex, Mode=TwoWay}">
-                <ComboBoxItem Content="Wallhaven 热门" />
-                <ComboBoxItem Content="必应精选" />
-            </ComboBox>
+                MinWidth="210"
+                DisplayMemberPath="Label"
+                ItemsSource="{Binding Categories}"
+                SelectedIndex="{Binding SelectedCategoryIndex, Mode=TwoWay}" />
 
             <AutoSuggestBox
                 x:Name="SearchBox"
                 Grid.Column="1"
-                PlaceholderText="搜索壁纸关键词..."
+                PlaceholderText="{Binding SearchPlaceholderText, Mode=OneWay}"
                 QueryIcon="Find"
                 QuerySubmitted="SearchBox_QuerySubmitted"
                 Text="{Binding SearchQuery, Mode=TwoWay}" />
@@ -68,7 +67,7 @@
             <Button
                 Grid.Column="2"
                 Command="{Binding RefreshCommand}"
-                ToolTipService.ToolTip="刷新">
+                ToolTipService.ToolTip="{Binding RefreshTooltip, Mode=OneWay}">
                 <FontIcon Glyph="&#xE72C;" />
             </Button>
 

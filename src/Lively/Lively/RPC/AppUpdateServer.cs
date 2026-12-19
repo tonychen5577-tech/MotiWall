@@ -67,9 +67,15 @@ namespace Lively.RPC
                     if (!File.Exists(filePath))
                         throw new FileNotFoundException(filePath);
 
-                    // Run setup in silent mode.
-                    Process.Start(filePath, "/SILENT /CLOSEAPPLICATIONS /RESTARTAPPLICATIONS");
-                    // Inno installer will auto retry, waiting for application exit.
+                    if (filePath.EndsWith(".zip", StringComparison.OrdinalIgnoreCase))
+                    {
+                        LaunchZipUpdateInstaller(filePath, AppContext.BaseDirectory.TrimEnd('\\', '/'));
+                    }
+                    else
+                    {
+                        // Run setup in silent mode.
+                        Process.Start(filePath, "/SILENT /CLOSEAPPLICATIONS /RESTARTAPPLICATIONS");
+                    }
                     App.QuitApp();
                 }
                 catch (Exception ex)
@@ -122,7 +128,7 @@ namespace Lively.RPC
             return Task.FromResult(new UpdateResponse()
             {
                 Status = (UpdateStatus)((int)updater.Status),
-                Changelog = string.Empty,
+                Changelog = updater.LastCheckChangelog ?? string.Empty,
                 Url = updater.LastCheckUri?.OriginalString ?? string.Empty,
                 FileName = updater.LastCheckFileName ?? string.Empty,
                 Version = updater.LastCheckVersion?.ToString() ?? string.Empty,
@@ -159,6 +165,56 @@ namespace Lively.RPC
             {
                 Logger.Error(e);
             }
+        }
+
+        private static void LaunchZipUpdateInstaller(string zipPath, string appDir)
+        {
+            var scriptPath = Path.Combine(Constants.CommonPaths.TempDir, "motiwall_apply_update.ps1");
+            var scriptContent = @"param(
+    [string]$ZipPath,
+    [string]$AppDir
+)
+$ErrorActionPreference = 'Stop'
+$procs = @('MotiWall', 'MotiWall.UI.WinUI', 'MotiWall.Player.WebView2', 'MotiWall.Player.CefSharp', 'MotiWall.Player.Wmf', 'MotiWall.Player.Vlc', 'MotiWall.Utility.Watchdog', 'Lively.UI.WinUI', 'Lively.Player.WebView2', 'Lively.Player.CefSharp', 'Lively.Player.Wmf', 'Lively.Player.Vlc', 'Lively.Utility.Watchdog')
+for ($i = 0; $i -lt 40; $i++) {
+    $running = Get-Process -Name $procs -ErrorAction SilentlyContinue
+    if (-not $running) { break }
+    Start-Sleep -Milliseconds 500
+}
+Get-Process -Name $procs -ErrorAction SilentlyContinue | Stop-Process -Force -ErrorAction SilentlyContinue
+Start-Sleep -Milliseconds 400
+
+$staging = Join-Path ([System.IO.Path]::GetDirectoryName($ZipPath)) ('motiwall_update_' + [Guid]::NewGuid().ToString('N'))
+try {
+    Expand-Archive -Path $ZipPath -DestinationPath $staging -Force
+    $srcRoot = $staging
+    $nested = Join-Path $staging 'MotiWall'
+    if ((Test-Path $nested) -and ((Get-ChildItem -Path $staging).Count -eq 1)) {
+        $srcRoot = $nested
+    }
+    Copy-Item -Path (Join-Path $srcRoot '*') -Destination $AppDir -Recurse -Force
+}
+finally {
+    Remove-Item -Path $staging -Recurse -Force -ErrorAction SilentlyContinue
+    Remove-Item -Path $ZipPath -Force -ErrorAction SilentlyContinue
+}
+
+$exe = Join-Path $AppDir 'MotiWall.exe'
+if (Test-Path $exe) {
+    Start-Process -FilePath $exe -WorkingDirectory $AppDir
+}
+Remove-Item -Path $MyInvocation.MyCommand.Path -Force -ErrorAction SilentlyContinue
+";
+            File.WriteAllText(scriptPath, scriptContent, System.Text.Encoding.UTF8);
+
+            var psi = new ProcessStartInfo
+            {
+                FileName = "powershell.exe",
+                Arguments = $"-NoProfile -ExecutionPolicy Bypass -WindowStyle Hidden -File \"{scriptPath}\" -ZipPath \"{zipPath}\" -AppDir \"{appDir}\"",
+                UseShellExecute = false,
+                CreateNoWindow = true,
+            };
+            Process.Start(psi);
         }
     }
 }
