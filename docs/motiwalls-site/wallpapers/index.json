@@ -1,6 +1,6 @@
 {
   "source": "NASA Public Domain & ANSV Lab (4K Curated)",
-  "count": 28,
+  "count": 31,
   "items": [
     {
       "id": "iss071e439624",
@@ -156,26 +156,26 @@
       "url": "https://motiwalls.com/wallpapers/mech_06.jpg"
     },
     {
-      "id": "ansv_halbach_motor",
-      "title": "Halbach Array Linear Motor — Exploded Flux View",
-      "orig": "2688x1512",
+      "id": "ansv_lra_halbach",
+      "title": "LRA Halbach 5-Magnet Linear Motor & Start-Stop Waveform",
+      "orig": "2720x1530",
       "resolution": "3840x2160",
       "category": "emlab",
       "file": "ansv_01.jpg",
       "url": "https://motiwalls.com/wallpapers/ansv_01.jpg"
     },
     {
-      "id": "ansv_vcm_actuator",
-      "title": "Voice Coil Motor (VCM) — Precision Actuator",
-      "orig": "2688x1512",
+      "id": "ansv_ois_vcm_lcoil",
+      "title": "Optical L-Coil OIS Voice Coil Motor (VCM)",
+      "orig": "2720x1530",
       "resolution": "3840x2160",
       "category": "emlab",
       "file": "ansv_02.jpg",
       "url": "https://motiwalls.com/wallpapers/ansv_02.jpg"
     },
     {
-      "id": "ansv_sensorshift_ois",
-      "title": "5-Axis Sensor-Shift OIS Periscope Module",
+      "id": "ansv_sensorshift_5axis",
+      "title": "5-Axis Periscope Sensor-Shift OIS Module",
       "orig": "2720x1530",
       "resolution": "3840x2160",
       "category": "emlab",
@@ -183,17 +183,17 @@
       "url": "https://motiwalls.com/wallpapers/ansv_03.jpg"
     },
     {
-      "id": "ansv_telescoping_cam",
-      "title": "Telescoping Camera Actuator Mechanism",
-      "orig": "2688x1512",
+      "id": "ansv_popup_camera",
+      "title": "Motorized Pop-Up Camera Leadscrew Actuator",
+      "orig": "2720x1530",
       "resolution": "3840x2160",
       "category": "emlab",
       "file": "ansv_04.jpg",
       "url": "https://motiwalls.com/wallpapers/ansv_04.jpg"
     },
     {
-      "id": "ansv_em_flux_coil",
-      "title": "Electromagnetic Coil & Magnetic Flux Lines",
+      "id": "ansv_planetary_gearbox",
+      "title": "Precision Planetary Gearbox Cutaway",
       "orig": "2688x1512",
       "resolution": "3840x2160",
       "category": "emlab",
@@ -201,8 +201,8 @@
       "url": "https://motiwalls.com/wallpapers/ansv_05.jpg"
     },
     {
-      "id": "ansv_earth_magnetosphere",
-      "title": "Earth Magnetosphere & Dipole Field",
+      "id": "ansv_nvh_waterfall",
+      "title": "NVH 3D FFT Waterfall — Modal & Harmonic Spectrum",
       "orig": "2688x1512",
       "resolution": "3840x2160",
       "category": "emlab",
@@ -210,49 +210,76 @@
       "url": "https://motiwalls.com/wallpapers/ansv_06.jpg"
     },
     {
-      "id": "ansv_fft_waterfall_01",
-      "title": "3D FFT Waterfall — Modal & Harmonic Spectrum",
-      "orig": "2720x1530",
+      "id": "ansv_flux_aesthetics",
+      "title": "Electromagnetic Coil & Magnetic Flux Aesthetics",
+      "orig": "2688x1512",
       "resolution": "3840x2160",
       "category": "emlab",
       "file": "ansv_07.jpg",
       "url": "https://motiwalls.com/wallpapers/ansv_07.jpg"
     },
     {
-      "id": "ansv_fft_waterfall_02",
-      "title": "3D FFT Waterfall — Vibro-Acoustic Resonance",
-      "orig": "2720x1530",
+      "id": "ansv_earth_magnetosphere",
+      "title": "Earth Magnetosphere & Dipole Magnetic Field",
+      "orig": "2688x1512",
       "resolution": "3840x2160",
       "category": "emlab",
       "file": "ansv_08.jpg",
       "url": "https://motiwalls.com/wallpapers/ansv_08.jpg"
     },
     {
-      "id": "ansv_halbach_waveform",
-      "title": "Halbach Array & Real-Time Signal Waveform",
-      "orig": "2688x1512",
+      "id": "ansv_standing_wave",
+      "title": "Wave Interference & Standing Wave Surface",
+      "orig": "2720x1530",
       "resolution": "3840x2160",
       "category": "emlab",
       "file": "ansv_09.jpg",
       "url": "https://motiwalls.com/wallpapers/ansv_09.jpg"
     },
     {
-      "id": "ansv_planetary_gear_01",
-      "title": "Precision Planetary Gearbox Cutaway",
-      "orig": "2688x1512",
+      "id": "ansv_lorenz_attractor",
+      "title": "Lorenz Attractor — Chaotic Phase-Space Trajectory",
+      "orig": "2720x1530",
       "resolution": "3840x2160",
       "category": "emlab",
       "file": "ansv_10.jpg",
       "url": "https://motiwalls.com/wallpapers/ansv_10.jpg"
     },
     {
-      "id": "ansv_planetary_gear_cad",
-      "title": "Planetary Gear Drive — CAD Blueprint Study",
-      "orig": "2688x1512",
+      "id": "ansv_em_fea_mesh",
+      "title": "Electromagnetic FEA Mesh Sphere",
+      "orig": "2720x1530",
       "resolution": "3840x2160",
       "category": "emlab",
       "file": "ansv_11.jpg",
       "url": "https://motiwalls.com/wallpapers/ansv_11.jpg"
+    },
+    {
+      "id": "ansv_multilayer_winding",
+      "title": "Multi-Layer Precision Coil Winding Cross-Section",
+      "orig": "2688x1512",
+      "resolution": "3840x2160",
+      "category": "emlab",
+      "file": "ansv_12.jpg",
+      "url": "https://motiwalls.com/wallpapers/ansv_12.jpg"
+    },
+    {
+      "id": "ansv_3d_bode_damping",
+      "title": "Steady-State FRF & Damping Surface (3D Bode)",
+      "orig": "2688x1512",
+      "resolution": "3840x2160",
+      "category": "emlab",
+      "file": "ansv_13.jpg",
+      "url": "https://motiwalls.com/wallpapers/ansv_13.jpg"
+    },
+    {
+      "id": "ansv_voron_corexy",
+      "title": "Voron 3D Printer CoreXY Motion Mechanism",
+      "orig": "2688x1512",
+      "resolution": "3840x2160",
+      "category": "emlab",
+      "file": "ansv_14.jpg",
+      "url": "https://motiwalls.com/wallpapers/ansv_14.jpg"
     }
   ],
   "categories": [
