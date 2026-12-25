@@ -99,7 +99,7 @@
       font-size: 14px;
     }
     .nav-links a { color: var(--muted); text-decoration: none; }
-    .nav-links a:hover { color: var(--ink); }
+    .nav-links a:hover, .nav-links a.active-nav { color: var(--ink); font-weight: 600; }
     .lang-switch {
       display: inline-flex;
       border: 1px solid var(--line);
@@ -314,8 +314,8 @@
         <span class="brand-tag mono">v2.0 NATIVE</span>
       </a>
       <nav class="nav-links">
-        <a href="#modules">9 Hub Modules</a>
-        <a href="#scenes">Live Scenes</a>
+        <a href="/" class="active-nav">Home</a>
+        <a href="/#modules">9 Modules</a>
         <a href="/wallpapers/">4K Gallery</a>
         <a href="/changelog/">Changelog</a>
         <a href="https://ansv.net/en/?utm_source=motiwalls" target="_blank">ANSV.NET</a>

@@ -121,18 +121,17 @@
       <a class="brand" href="/">
         <img src="/images/logo.png" alt="MotiWall Logo" />
         <span>MotiWall</span>
-        <span class="brand-tag mono">BY ANSV.NET</span>
+        <span class="brand-tag mono">v2.0 NATIVE</span>
       </a>
       <nav class="nav-links">
         <a href="/">Home</a>
+        <a href="/#modules">9 Modules</a>
         <a href="/wallpapers/">4K Gallery</a>
         <a href="/changelog/" class="active-nav">Changelog</a>
-        <a href="https://ansv.net/en/?utm_source=motiwalls" target="_blank">ANSV Home</a>
-        <a href="https://ansv.net/en/simulations/?utm_source=motiwalls" target="_blank">Simulations</a>
-        <a href="https://github.com/tonychen5577-tech/MotiWall" target="_blank">GitHub</a>
+        <a href="https://ansv.net/en/?utm_source=motiwalls" target="_blank">ANSV.NET</a>
         <span class="lang-switch">
-          <a href="/zh/changelog/" hreflang="zh-CN">中</a>
           <a href="/changelog/" class="active">EN</a>
+          <a href="/zh/changelog/" hreflang="zh-CN">中文</a>
         </span>
       </nav>
     </div>
@@ -168,144 +167,19 @@
         </ul>
       </article>
 
-      <article class="release-card" id="v1.0.10">
+      <article class="release-card" id="v1.0-archive">
         <div class="release-head">
-          <div class="release-ver">
-            <span>v1.0.10</span>
-            <span class="badge mono">2026-12-23</span>
-          </div>
-          <div class="release-links">
-            <a href="https://dl.motiwalls.com/MotiWall-v1.0.10-win-x64.zip" target="_blank">Full ZIP (253 MB)</a>
-            <a href="https://dl.motiwalls.com/MotiWall-Setup-v1.0.10-x64.exe" target="_blank">Installer EXE (172 MB)</a>
-            <a href="https://github.com/tonychen5577-tech/MotiWall/releases/tag/v1.0.10" target="_blank">GitHub Release</a>
-          </div>
+          <div class="release-ver"><span>v1.0.x Legacy Series (Retired)</span><span class="badge mono">2026-12-20 ~ 12-23</span></div>
         </div>
         <ul class="release-list">
-          <li><b>Fix Storage Controller Freeze (100% Disk / 0 KB/s)</b>: Disabled raw <code>PhysicalDrive</code> IOCTL (<code>IOCTL_STORAGE_QUERY_PROPERTY</code>) and WMI storage temperature polling in <code>HardwareUsageService</code>, eliminating system-wide freezes on certain NVMe / BitLocker controllers; also stopped redundant WMI CPU thermal retries when unsupported.</li>
-          <li><b>3-Mode Adaptive Live Vision Quality &amp; Tooltips</b>: Upgraded Live Vision quality switching to <code>Auto (Default) / 4K HD / Eco</code>—Auto starts crisp at native DPI and steps down scale/FPS automatically if real-time GPU &gt; 75% or frame times spike, with bilingual hover tooltips.</li>
-          <li><b>Lazy WebGL &amp; Startup Resilience</b>: Desktop Hub now initializes WebGL only when Live Vision is active (0 WebGL overhead in static mode), paired with a 4s login delay, boot restore circuit-breaker, and automatic WebView2 <code>--disable-gpu</code> safe-mode fallback.</li>
-        </ul>
-      </article>
-
-      <article class="release-card" id="v1.0.9">
-        <div class="release-head">
-          <div class="release-ver">
-            <span>v1.0.9</span>
-            <span class="badge mono">2026-12-22</span>
-          </div>
-          <div class="release-links">
-            <a href="https://dl.motiwalls.com/MotiWall-v1.0.9-win-x64.zip" target="_blank">Full ZIP (253 MB)</a>
-            <a href="https://dl.motiwalls.com/MotiWall-v1.0.9-win-x64-lite.zip" target="_blank">Lite ZIP (140 MB)</a>
-            <a href="https://github.com/tonychen5577-tech/MotiWall/releases/tag/v1.0.9" target="_blank">GitHub Release</a>
-          </div>
-        </div>
-        <ul class="release-list">
-          <li><b>Fix Desktop Hub Upgrade Sync (v1.0.4+ → v1.0.9)</b>: <code>AppInitializer</code> now synchronously copies all bundled <code>custom-wallpapers\desktop-hub\</code> files (including <code>index.html</code>, <code>earth_tex.jpg</code>, <code>LivelyInfo.loc.json</code>) and removes stale <code>LivelyProperties.json</code> before loading wallpapers so ANSV Live Vision works on first launch.</li>
-          <li><b>ANSV Live Vision Auto-Rotation</b>: Restored interval selector and <code>Next</code> button for ANSV Live Vision, with per-scene rotation checkboxes in the Gallery modal.</li>
-          <li><b>Streamlined Settings &amp; Branding</b>: Removed Help Translate, Performance InfoBar, Beta branch switcher, Taskbar warning banner, browser debugging port, and legacy Lively Wiki links; log export renamed to <code>motiwall_log_...</code>.</li>
-          <li><b>Full English UI Polish</b>: Added <code>LivelyInfo.loc.json</code> (<code>MotiWall Desktop Hub</code>), live localization for MainWindow secondary menu &amp; bilingual Release Notes, and fixed unpackaged <code>COMException</code>.</li>
-        </ul>
-      </article>
-
-      <article class="release-card" id="v1.0.8">
-        <div class="release-head">
-          <div class="release-ver">
-            <span>v1.0.8</span>
-          </div>
-          <div class="release-links">
-            <a href="https://dl.motiwalls.com/MotiWall-v1.0.8-win-x64.zip" target="_blank">Full ZIP (253 MB)</a>
-            <a href="https://dl.motiwalls.com/MotiWall-v1.0.8-win-x64-lite.zip" target="_blank">Lite ZIP (140 MB)</a>
-            <a href="https://github.com/tonychen5577-tech/MotiWall/releases/tag/v1.0.8" target="_blank">GitHub Release</a>
-          </div>
-        </div>
-        <ul class="release-list">
-          <li><b>New "ANSV Live Vision" Real-Time Physics Wallpapers</b>: Launches with 3 GPU/Canvas-rendered live scenes built into MotiWall:
-            <ul style="margin-top:4px;padding-left:18px;">
-              <li><b>3D Earth &amp; Magnetosphere</b>: Raytraced WebGL rotating Earth, polar auroral corona, polar-anchored dipole flux streaks &amp; solar-wind bow shock;</li>
-              <li><b>Dual-Source Wave Interference</b>: 2.5D tilted wave shader with real-time surface-normal specular highlights;</li>
-              <li><b>Lorenz Attractor</b>: Real-time RK4 ring-buffer integration with cyan/gold twin-wing phase-space trails and equilibrium nebula glow.</li>
-            </ul>
-          </li>
-          <li><b>4K HD / Eco Mode Quality Toggle</b>: Switch directly in Settings between sharp high-DPI 4K rendering and low-iGPU Eco Mode with automatic speed compensation.</li>
-          <li><b>New Gallery Preview &amp; Rotation Picker</b>: Right-docked modal avoids desktop icons, shows live mini-previews for Live Vision scenes, and lets you toggle which ANSV stills participate in rotation (persisted in <code>DesktopHubProfile.json</code>).</li>
-        </ul>
-      </article>
-
-      <article class="release-card" id="v1.0.7">
-        <div class="release-head">
-          <div class="release-ver">
-            <span>v1.0.7</span>
-          </div>
-          <div class="release-links">
-            <a href="https://dl.motiwalls.com/MotiWall-v1.0.7-win-x64.zip" target="_blank">Full ZIP (252 MB)</a>
-            <a href="https://dl.motiwalls.com/MotiWall-v1.0.7-win-x64-lite.zip" target="_blank">Lite ZIP (139 MB)</a>
-            <a href="https://github.com/tonychen5577-tech/MotiWall/releases/tag/v1.0.7" target="_blank">GitHub Release</a>
-          </div>
-        </div>
-        <ul class="release-list">
-          <li><b>Standalone Profile Persistence</b>: Notes/todos, dual-timezone weather &amp; cities, language, theme, and card positions now auto-save to <code>%LocalAppData%\MotiWall\DesktopHubProfile.json</code> (outside WebView2 cache).</li>
-          <li><b>One-Click JSON Backup &amp; Restore</b>: Added <code>Export JSON</code> and <code>Import JSON</code> buttons in Settings for cross-PC migration.</li>
-          <li><b>Fix Language Reset on Update</b>: Removed legacy Lively &lt;2.2 migration checks that reset language to Follow System on v1.0.x updates.</li>
-          <li><b>FX Card Auto-Reflow</b>: Stacked cards automatically shift down/up when switching to Live FX mode so nothing overlaps.</li>
-          <li><b>Preloaded Engineering Notes</b>: First-run setup includes 3 bilingual engineering todo samples (FEMM, Gear-NVH, Coil-Architect).</li>
-        </ul>
-      </article>
-
-      <article class="release-card" id="v1.0.6">
-        <div class="release-head">
-          <div class="release-ver"><span>v1.0.6</span></div>
-          <div class="release-links">
-            <a href="https://github.com/tonychen5577-tech/MotiWall/releases/tag/v1.0.6" target="_blank">GitHub Release</a>
-          </div>
-        </div>
-        <ul class="release-list">
-          <li><b>ANSV Default Wallpaper Fix</b>: Eliminated startup race where ANSV mode briefly showed a NASA fallback image before loading ANSV Lab originals.</li>
-          <li><b>18th ANSV 4K Wallpaper</b>: Added 5-DOF Robotic Desk Lamp (LeLamp) and centered pop-up camera module (<code>ansv_04</code>).</li>
-          <li><b>Full English UI Localization</b>: Localized Settings panel, city weather search (with instant built-in CN/global city lookup), tooltips, and <code>▲ Prev / ▼ Next</code> unit dropdown controls.</li>
-        </ul>
-      </article>
-
-      <article class="release-card" id="v1.0.5">
-        <div class="release-head">
-          <div class="release-ver"><span>v1.0.5</span></div>
-          <div class="release-links">
-            <a href="https://github.com/tonychen5577-tech/MotiWall/releases/tag/v1.0.5" target="_blank">GitHub Release</a>
-          </div>
-        </div>
-        <ul class="release-list">
-          <li><b>Cloudflare R2 &amp; CDN Acceleration</b>: Added Cloudflare R2 direct download links (<code>dl.motiwalls.com</code>) and Pages incremental patch delivery for faster updates.</li>
-          <li><b>17+ ANSV Lab 4K Wallpapers</b>: Expanded true-4K (3840×2160) engineering gallery with Halbach LRA, FEMM flux topology, ANSYS C-Spring, 3D Order Waterfall, and tungsten micro-structure.</li>
-          <li><b>30-Minute Update Timeout &amp; Resilient Sync</b>: Extended incremental update download timeout and made per-wallpaper caching fault-tolerant.</li>
-        </ul>
-      </article>
-
-      <article class="release-card" id="v1.0.3">
-        <div class="release-head">
-          <div class="release-ver"><span>v1.0.1 – v1.0.4</span></div>
-          <div class="release-links">
-            <a href="https://github.com/tonychen5577-tech/MotiWall/releases" target="_blank">All Releases</a>
-          </div>
-        </div>
-        <ul class="release-list">
-          <li><b>Live FX &amp; 3-Mode Converter</b>: Added Daily (Simple), Engineering (29 motor/EM pairs), and Live FX exchange rate conversion modes.</li>
-          <li><b>8px Magnetic Grid &amp; Card Pinning</b>: Added free-drag workbench cards with 8px grid snapping, equal vertical gap alignment, and per-card lock buttons.</li>
-          <li><b>Complete Rebrand to MotiWall</b>: Renamed processes, watchdog, UI assemblies, and settings paths from Lively to MotiWall.</li>
-        </ul>
-      </article>
-
-      <article class="release-card" id="v1.0.0">
-        <div class="release-head">
-          <div class="release-ver"><span>v1.0.0</span></div>
-        </div>
-        <ul class="release-list">
-          <li><b>Initial Release</b>: Portable Windows dynamic wallpaper engine + ANSV Lab Engineering Desktop Workbench (Solver/Build Watcher, Hardware Telemetry, Dual-Timezone Weather, Media Spectrum, and Desktop Notes).</li>
+          <li>Early prototype series establishing ANSV Desktop Hub, 29 motor/EM unit conversions, solver watcher, and 4K cloud gallery sync. Fully superseded by the 100% self-developed single-process <b>v2.0.0 Native</b> engine.</li>
         </ul>
       </article>
     </section>
   </main>
 
   <footer class="container">
-    <div>© 2026–2027 ANSV.NET (Tony Chen) · Client: GPL-3.0 · ANSV 4K Wallpapers: All Rights Reserved</div>
+    <div>© 2026–2027 ANSV.NET (Tony Chen) · All Rights Reserved</div>
     <div>
       <a href="/">Home</a> ·
       <a href="/wallpapers/">4K Gallery</a> ·
