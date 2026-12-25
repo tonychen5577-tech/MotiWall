@@ -1,0 +1,598 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MotiWall v2.0 — 全自研轻量原生 Windows 动态壁纸与工程师桌面工作台 | ANSV</title>
+  <meta name="description" content="MotiWall v2.0 免费纯净、全自研单进程原生 Windows 动态壁纸与工程师桌面工作台。集成 9 大桌面组件（双时区天气、免管理员 CPU/GPU 温度监控、ANSV 仿真守望与 29 项电机换算、便签、音频频谱、番茄钟、月历、书签、格言）、统一桌面画布与 8 国语言实时热切换。" />
+  <meta name="keywords" content="MotiWall,motiwalls,ANSV桌面工作台,工程师桌面工具,仿真进程监控,Maxwell求解监控,电机单位换算,原生动态壁纸软件,Windows11动态壁纸,绿色便携壁纸软件,桌面硬件温度监控,桌面便签待办" />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://motiwalls.com/zh/" />
+  <link rel="alternate" hreflang="zh-CN" href="https://motiwalls.com/zh/" />
+  <link rel="alternate" hreflang="en" href="https://motiwalls.com/" />
+  <link rel="alternate" hreflang="x-default" href="https://motiwalls.com/" />
+  <link rel="icon" href="/favicon.ico" sizes="any" />
+  <link rel="shortcut icon" href="/favicon.ico" />
+  <link rel="icon" type="image/png" sizes="96x96" href="/images/logo.png" />
+  <link rel="apple-touch-icon" sizes="96x96" href="/images/logo.png" />
+  <link rel="preload" as="image" href="/images/live-earth-poster.webp?v=20261223c" fetchpriority="high" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://motiwalls.com/zh/" />
+  <meta property="og:title" content="MotiWall v2.0 — 全自研轻量原生 Windows 动态壁纸与工程师桌面工作台 | ANSV" />
+  <meta property="og:description" content="安装包仅 55.8 MB！集 9 大自定义桌面组件、免管理员 CPU/GPU 温度监控、29 项电机换算与 8 国语言热切换于一体的全自研原生桌面工作台。" />
+  <meta property="og:image" content="https://motiwalls.com/images/showcase-panorama.png" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "MotiWall",
+    "softwareVersion": "2.0.0",
+    "operatingSystem": "Windows 10, Windows 11",
+    "applicationCategory": "UtilitiesApplication",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+    "url": "https://motiwalls.com/zh/",
+    "downloadUrl": "https://dl.motiwalls.com/MotiWall-Setup-v2.0.0-x64.exe",
+    "author": { "@type": "Person", "name": "Tony Chen", "url": "https://ansv.net/" }
+  }
+  </script>
+  <style>
+    :root {
+      --bg: #f3f4f6;
+      --surface: #ffffff;
+      --ink: #111827;
+      --muted: #4b5563;
+      --line: #d1d5db;
+      --accent: #ea580c;
+      --accent-soft: rgba(234, 88, 12, 0.08);
+      --blue: #0284c7;
+      --dark-stage: #0b1220;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Microsoft YaHei", sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.65;
+    }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; letter-spacing: 0.06em; }
+    .container { max-width: 1100px; margin: 0 auto; padding: 0 24px; }
+    header {
+      border-bottom: 1px solid var(--line);
+      background: rgba(243, 244, 246, 0.92);
+      backdrop-filter: blur(10px);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 60px;
+      padding: 8px 0;
+      gap: 16px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 15px;
+      color: var(--ink);
+      text-decoration: none;
+      white-space: nowrap;
+    }
+    .brand img { width: 26px; height: 26px; border-radius: 6px; }
+    .brand-tag {
+      font-size: 11px;
+      padding: 2px 8px;
+      border: 1px solid var(--accent);
+      color: var(--accent);
+      border-radius: 4px;
+      white-space: nowrap;
+    }
+    .nav-links {
+      display: flex;
+      gap: 18px;
+      flex-wrap: wrap;
+      align-items: center;
+      font-size: 14px;
+    }
+    .nav-links a { color: var(--muted); text-decoration: none; }
+    .nav-links a:hover { color: var(--ink); }
+    .lang-switch {
+      display: inline-flex;
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      overflow: hidden;
+      font-size: 12px;
+      font-weight: 600;
+      background: var(--surface);
+    }
+    .lang-switch a { padding: 4px 10px; text-decoration: none; color: var(--muted); }
+    .lang-switch a.active { background: var(--ink); color: #ffffff; }
+
+    .hero {
+      padding: 52px 0 44px;
+      border-bottom: 1px solid var(--line);
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 36px;
+      align-items: center;
+    }
+    .eyebrow {
+      display: inline-block;
+      font-size: 12px;
+      color: var(--accent);
+      background: var(--accent-soft);
+      border: 1px solid rgba(234, 88, 12, 0.25);
+      padding: 4px 10px;
+      border-radius: 4px;
+      margin-bottom: 14px;
+    }
+    h1 {
+      font-size: clamp(28px, 3.8vw, 42px);
+      line-height: 1.18;
+      letter-spacing: -0.02em;
+      font-weight: 800;
+      margin-bottom: 16px;
+    }
+    .hero-desc { font-size: 16px; color: var(--muted); margin-bottom: 24px; }
+    .cta-row { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 16px; }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 11px 18px;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 600;
+      text-decoration: none;
+      border: 1px solid var(--line);
+      background: var(--surface);
+      color: var(--ink);
+      transition: all 0.16s ease;
+    }
+    .btn:hover { border-color: var(--ink); transform: translateY(-1px); }
+    .btn-primary { background: var(--ink); border-color: var(--ink); color: #ffffff; }
+    .btn-primary:hover { background: #1f2937; }
+    .btn-accent { background: var(--accent); border-color: var(--accent); color: #ffffff; }
+    .btn-accent:hover { background: #c2410c; border-color: #c2410c; }
+    .meta-line { font-size: 12px; color: var(--muted); }
+
+    .stage-card {
+      background: var(--dark-stage);
+      border: 1px solid #1e293b;
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: 0 20px 44px rgba(15, 23, 42, 0.16);
+    }
+    .stage-media { position: relative; aspect-ratio: 16 / 10; background: #050811; overflow: hidden; }
+    .stage-media img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .stage-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 14px;
+      background: #0f172a;
+      color: #cbd5e1;
+      font-size: 11px;
+      border-top: 1px solid #1e293b;
+    }
+    .dots { display: flex; gap: 6px; }
+    .dots button {
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      border: none;
+      background: #475569;
+      cursor: pointer;
+      padding: 0;
+    }
+    .dots button.active { width: 20px; background: var(--accent); }
+
+    .metrics {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+      padding: 28px 0;
+      border-bottom: 1px solid var(--line);
+    }
+    .metric {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 16px 18px;
+    }
+    .metric-val { font-size: 22px; font-weight: 800; color: var(--ink); line-height: 1.2; }
+    .metric-label { font-size: 13px; color: var(--muted); margin-top: 4px; }
+
+    .section { padding: 48px 0; border-bottom: 1px solid var(--line); }
+    .section:last-of-type { border-bottom: none; }
+    .section-head { margin-bottom: 24px; }
+    .section-head .mono { font-size: 12px; color: var(--accent); font-weight: 700; display: block; margin-bottom: 6px; }
+    .section-head h2 { font-size: clamp(22px, 3vw, 30px); font-weight: 800; letter-spacing: -0.02em; }
+    .section-head p { color: var(--muted); font-size: 15px; margin-top: 6px; max-width: 760px; }
+
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 20px;
+    }
+    .card-tag {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--blue);
+      background: rgba(2, 132, 199, 0.08);
+      padding: 2px 8px;
+      border-radius: 4px;
+      margin-bottom: 10px;
+    }
+    .card h3 { font-size: 16px; font-weight: 700; margin-bottom: 8px; }
+    .card p { font-size: 13.5px; color: var(--muted); }
+
+    .scene-card {
+      background: var(--dark-stage);
+      border: 1px solid #1e293b;
+      border-radius: 12px;
+      overflow: hidden;
+      color: #f8fafc;
+    }
+    .scene-card img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; display: block; }
+    .scene-body { padding: 16px 18px; }
+    .scene-body h3 { font-size: 16px; font-weight: 700; margin-bottom: 6px; }
+    .scene-body p { font-size: 13px; color: #94a3b8; }
+
+    .lang-pills { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
+    .lang-pill {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 8px 14px;
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      overflow: hidden;
+      font-size: 14px;
+    }
+    th, td { padding: 14px 18px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+    tr:last-child th, tr:last-child td { border-bottom: none; }
+    th { width: 220px; color: var(--ink); font-weight: 700; background: #f9fafb; }
+    td { color: var(--muted); }
+    td a { color: var(--ink); font-weight: 600; }
+
+    footer {
+      border-top: 1px solid var(--line);
+      padding: 28px 0 44px;
+      font-size: 13px;
+      color: var(--muted);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    footer a { color: var(--ink); text-decoration: none; }
+    footer a:hover { color: var(--accent); }
+
+    @media (max-width: 900px) {
+      .hero { grid-template-columns: 1fr; padding: 36px 0; }
+      .metrics { grid-template-columns: repeat(2, 1fr); }
+      .grid-3 { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 640px) {
+      .container { padding: 0 16px; }
+      .metrics, .grid-3 { grid-template-columns: 1fr; }
+      th { width: 130px; }
+    }
+  </style>
+  <script type="text/javascript">
+    (function(c,l,a,r,i,t,y){
+        c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+        t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+        y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+    })(window, document, "clarity", "script", "zweu6c9j9x");
+  </script>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a class="brand" href="/zh/">
+        <img src="/images/logo.png" alt="MotiWall Logo" />
+        <span>MotiWall</span>
+        <span class="brand-tag mono">v2.0 原生内核</span>
+      </a>
+      <nav class="nav-links">
+        <a href="#modules">9 大组件</a>
+        <a href="#scenes">动态场景</a>
+        <a href="/wallpapers/">4K 图库</a>
+        <a href="/zh/changelog/">更新日志</a>
+        <a href="https://ansv.net/?utm_source=motiwalls" target="_blank">ANSV 官网</a>
+        <span class="lang-switch">
+          <a href="/">EN</a>
+          <a class="active" href="/zh/">中文</a>
+        </span>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div>
+        <span class="eyebrow mono">100% 全自研轻量单进程原生内核 · 免费纯净</span>
+        <h1>全自研动态壁纸与工程师桌面工作台</h1>
+        <p class="hero-desc">
+          专为 Windows 10 / 11 打造的单进程原生引擎，彻底摆脱冗余多进程负担。将 3D WebGL 物理场景、4K 云端图库轮播与 MP4/WebM 视频壁纸融为统一桌面画布，并配备 9 大可自定义工程师组件与 8 国语言实时热切换。
+        </p>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="https://dl.motiwalls.com/MotiWall-Setup-v2.0.0-x64.exe" target="_blank">下载标准安装包 (55.8 MB)</a>
+          <a class="btn" href="https://dl.motiwalls.com/MotiWall-v2.0.0-win-x64.zip" target="_blank">便携免安装版 (77.2 MB)</a>
+          <a class="btn btn-accent" href="/wallpapers/">浏览 4K 图库 →</a>
+        </div>
+        <div class="meta-line">
+          支持 Windows 10 / 11 (64位) · 自包含免环境依赖 ·
+          <a href="https://github.com/tonychen5577-tech/MotiWall/releases/latest" target="_blank" style="color:var(--ink);">GitHub 发布页</a>
+        </div>
+      </div>
+
+      <div class="stage-card" id="hero-stage">
+        <div class="stage-media">
+          <img id="hero-stage-img" src="/images/live-earth-poster.webp?v=20261223c" alt="MotiWall v2.0 桌面工作台" />
+        </div>
+        <div class="stage-bar">
+          <span class="mono" id="hero-stage-label">实时动态 · 3D 地球与磁感线（悬停预览）</span>
+          <div class="dots" id="hero-dots">
+            <button class="active" aria-label="幻灯片 1"></button>
+            <button aria-label="幻灯片 2"></button>
+            <button aria-label="幻灯片 3"></button>
+            <button aria-label="幻灯片 4"></button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="metrics">
+      <div class="metric">
+        <div class="metric-val">55.8 MB</div>
+        <div class="metric-label">自包含安装包体积（全自研单进程轻量内核）</div>
+      </div>
+      <div class="metric">
+        <div class="metric-val">9 大组件</div>
+        <div class="metric-label">桌面工作台可独立开关，支持一键纯净看图</div>
+      </div>
+      <div class="metric">
+        <div class="metric-val">35+ 张 4K</div>
+        <div class="metric-label">云端工程/宇宙图库，支持多选轮播与 MP4/WebM</div>
+      </div>
+      <div class="metric">
+        <div class="metric-val">8 国语言</div>
+        <div class="metric-label">主界面与桌面组件免重启实时热切换</div>
+      </div>
+    </section>
+
+    <section class="section" id="architecture">
+      <div class="section-head">
+        <span class="mono">CLEAN-ROOM NATIVE ENGINE</span>
+        <h2>极致轻量、稳定直观的原生桌面体验</h2>
+        <p>从底层重写的单进程 Win32/WebView2 架构，平时静默贴合在桌面图标之下，全屏工作自动休眠。</p>
+      </div>
+      <div class="grid-3">
+        <div class="card">
+          <span class="card-tag mono">单进程原生内核</span>
+          <h3>全面兼容 Win11 24H2 桌面层</h3>
+          <p>原生适配 Windows 10 与 Windows 11（含 Build 26100/26300），全屏运行 CAD、仿真软件或游戏时自动休眠释放 GPU 与 CPU 资源。</p>
+        </div>
+        <div class="card">
+          <span class="card-tag mono">统一桌面画布</span>
+          <h3>静图、轮播、视频与 3D 无缝切换</h3>
+          <p>无论是 4K 静态壁纸、本地多选定时轮播、MP4/WebM 视频，还是实时 WebGL 物理场景，均在统一 Desktop Hub 画布中一键切换。</p>
+        </div>
+        <div class="card">
+          <span class="card-tag mono">静默纯净交互</span>
+          <h3>右下角自动隐身 + 一键纯净看图</h3>
+          <p>右下角扩展设置按钮平时自动隐藏不遮挡视线（悬停浮现）；开启「纯净看图」即可一键收起全部组件，独享 4K 视觉空间。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="modules">
+      <div class="section-head">
+        <span class="mono">DESKTOP HUB · 9 大工程与效率组件</span>
+        <h2>9 大可自定义桌面工作台组件</h2>
+        <p>可在 Fluent 控制台或桌面角落中自由勾选组合，打造专属工程师桌面。</p>
+      </div>
+      <div class="grid-3">
+        <div class="card">
+          <h3>1. 双时区时钟与天气</h3>
+          <p>支持 14+ 全球主要时区同屏对比，实时同步本地天气状态，跨国协作一目了然。</p>
+        </div>
+        <div class="card">
+          <h3>2. 免管理员硬件温度与网速监控</h3>
+          <p>无需管理员权限即可实时读取 CPU/GPU 温度与负载（NVML + Thermal Zone）、内存占比、多网卡上下行速率及磁盘 I/O。</p>
+        </div>
+        <div class="card">
+          <h3>3. ANSV 仿真守望与单位换算</h3>
+          <p>自动守望 MATLAB / Maxwell / Fluent / COMSOL / HFSS / MAPDL / Python / MSBuild 进程耗时，内置 29 项电机与电磁工程换算及实时汇率。</p>
+        </div>
+        <div class="card">
+          <h3>4. 桌面便签与待办</h3>
+          <p>本地持久化存储实验参数、待办清单与灵感备忘，随时在桌面直接勾选记录。</p>
+        </div>
+        <div class="card">
+          <h3>5. 音乐控制与 32 频段频谱</h3>
+          <p>集成系统媒体传输控制（切歌/暂停/封面显示）与 WASAPI 音频回环实时 32 频段跳动频谱。</p>
+        </div>
+        <div class="card">
+          <h3>6. 专注番茄钟</h3>
+          <p>提供 25m / 5m / 45m 一键计时，帮助工程研发与深度阅读保持高专注节奏。</p>
+        </div>
+        <div class="card">
+          <h3>7. 月历与里程碑倒数日</h3>
+          <p>简洁月历视图与自定义项目节点倒计时，重要评审或交付日期时刻提醒。</p>
+        </div>
+        <div class="card">
+          <h3>8. 自定义快捷书签栏</h3>
+          <p>在桌面一键直达常用代码仓库、芯片手册、在线仿真工具与内部看板。</p>
+        </div>
+        <div class="card">
+          <h3>9. 多语言桌面格言</h3>
+          <p>精选工程哲学与专注格言，自动跟随当前切换的界面语言同步更新。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="scenes">
+      <div class="section-head">
+        <span class="mono">REAL-TIME PHYSICS &amp; 4K GALLERY</span>
+        <h2>3 大实时物理/WebGL 场景 + 35+ 云端 4K 图库</h2>
+        <p>鼠标悬停下方卡片即可预览实时动态物理效果，或进入图库挑选 4K 高清工程壁纸。</p>
+      </div>
+      <div class="grid-3">
+        <div class="scene-card" data-anim-card>
+          <img src="/images/live-earth-poster.webp?v=20261223c" data-poster="/images/live-earth-poster.webp?v=20261223c" data-anim="/images/live-earth.webp?v=20261223c" alt="3D 地球与磁感线" />
+          <div class="scene-body">
+            <h3>3D 地球与磁感线</h3>
+            <p>实时 WebGL 地球与偶极子磁感线仿真，呈现太阳风粒子流动态效果。</p>
+          </div>
+        </div>
+        <div class="scene-card" data-anim-card>
+          <img src="/images/live-wave-poster.webp?v=20261223c" data-poster="/images/live-wave-poster.webp?v=20261223c" data-anim="/images/live-wave.webp?v=20261223d" alt="双源相干波干涉" />
+          <div class="scene-body">
+            <h3>双源相干波干涉</h3>
+            <p>实时谐波干涉场仿真，随桌面鼠标移动产生细腻的物理波纹响应。</p>
+          </div>
+        </div>
+        <div class="scene-card" data-anim-card>
+          <img src="/images/live-lorenz-poster.webp?v=20261223c" data-poster="/images/live-lorenz-poster.webp?v=20261223c" data-anim="/images/live-lorenz.webp?v=20261223d" alt="洛伦兹吸引子" />
+          <div class="scene-body">
+            <h3>洛伦兹混沌吸引子</h3>
+            <p>基于 RK4 数值积分实时演算发光混沌相空间轨迹。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="languages">
+      <div class="section-head">
+        <span class="mono">GLOBAL WORKBENCH</span>
+        <h2>8 国语言免重启实时热切换</h2>
+        <p>软件主界面与桌面工作台组件同步切换，无需重启应用即可即时生效。</p>
+      </div>
+      <div class="lang-pills">
+        <span class="lang-pill">简体中文</span>
+        <span class="lang-pill">繁體中文</span>
+        <span class="lang-pill">English</span>
+        <span class="lang-pill">日本語</span>
+        <span class="lang-pill">한국어</span>
+        <span class="lang-pill">Deutsch</span>
+        <span class="lang-pill">Français</span>
+        <span class="lang-pill">Español</span>
+      </div>
+    </section>
+
+    <section class="section" id="specs">
+      <div class="section-head">
+        <span class="mono">SPECIFICATIONS &amp; TERMS</span>
+        <h2>规格与版权说明</h2>
+      </div>
+      <table>
+        <tr>
+          <th>版本与架构</th>
+          <td>MotiWall v2.0.0 Native · 全自研 64 位单进程原生引擎，适配 Windows 10 / 11 (x64)</td>
+        </tr>
+        <tr>
+          <th>安装包体量</th>
+          <td>标准安装包（<b>55.8 MB</b>）与免安装便携压缩包（<b>77.2 MB</b>），均自包含运行环境</td>
+        </tr>
+        <tr>
+          <th>发布渠道与支持</th>
+          <td>
+            <div><b>GitHub 发布页</b>：<a href="https://github.com/tonychen5577-tech/MotiWall/releases/latest" target="_blank">github.com/tonychen5577-tech/MotiWall/releases</a></div>
+            <div><b>技术支持邮箱</b>：<a href="mailto:support@ansv.net">support@ansv.net</a></div>
+            <div><b>ANSV 在线仿真</b>：<a href="https://ansv.net/simulations/?utm_source=motiwalls" target="_blank">ansv.net/simulations/</a></div>
+          </td>
+        </tr>
+        <tr>
+          <th>版权与使用范围</th>
+          <td>© 2026–2027 ANSV.NET (Tony Chen). 保留所有权利。本软件免费供个人与工程桌面使用，未经许可禁止二次打包商用或转售内部壁纸素材。</td>
+        </tr>
+      </table>
+    </section>
+
+    <section class="section" style="padding-bottom:18px;">
+      <div style="background:linear-gradient(135deg, rgba(2,132,199,0.10), rgba(234,88,12,0.08));border:1px solid var(--line);border-radius:16px;padding:34px 24px;text-align:center;">
+        <div class="mono" style="font-size:12px;color:var(--accent);margin-bottom:8px;">READY TO UPGRADE YOUR DESKTOP?</div>
+        <h2 style="font-size:clamp(22px,3vw,30px);margin:0 0 10px;font-weight:800;">立即下载 MotiWall v2.0.0 原生版</h2>
+        <p style="font-size:14px;color:var(--muted);max-width:620px;margin:0 auto 22px;">
+          免费、纯净、免环境依赖。几秒钟内即可拥有统一 4K/WebGL/视频画布与 9 大工程师桌面工作台组件。
+        </p>
+        <div style="display:flex;flex-wrap:wrap;justify-content:center;gap:12px;">
+          <a class="btn btn-primary" href="https://dl.motiwalls.com/MotiWall-Setup-v2.0.0-x64.exe" target="_blank">下载标准安装包 (55.8 MB)</a>
+          <a class="btn" href="https://dl.motiwalls.com/MotiWall-v2.0.0-win-x64.zip" target="_blank">便携免安装版 (77.2 MB)</a>
+          <a class="btn btn-accent" href="/wallpapers/">浏览 4K 图库 →</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="container">
+    <div>© 2026–2027 ANSV.NET (Tony Chen) · 保留所有权利</div>
+    <div>
+      <a href="/zh/changelog/">更新日志</a> ·
+      <a href="https://ansv.net/?utm_source=motiwalls" target="_blank">ANSV 首页</a> ·
+      <a href="https://ansv.net/simulations/?utm_source=motiwalls" target="_blank">在线仿真</a> ·
+      <a href="https://ansv.net/knowledge-base/?utm_source=motiwalls" target="_blank">技术知识库</a>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var slides = [
+        { src: "/images/live-earth-poster.webp?v=20261223c", anim: "/images/live-earth.webp?v=20261223c", label: "实时动态 · 3D 地球与磁感线（悬停预览）" },
+        { src: "/images/live-wave-poster.webp?v=20261223c", anim: "/images/live-wave.webp?v=20261223d", label: "实时动态 · 双源相干波干涉（悬停预览）" },
+        { src: "/images/live-lorenz-poster.webp?v=20261223c", anim: "/images/live-lorenz.webp?v=20261223d", label: "实时动态 · 洛伦兹混沌吸引子（悬停预览）" },
+        { src: "/images/live-desktop-poster.webp?v=20261223c", anim: "/images/live-desktop.webp?v=20261223c", label: "桌面工作台 · 统一画布全景（悬停预览）" }
+      ];
+      var idx = 0, timer = null, hover = false;
+      var stage = document.getElementById("hero-stage");
+      var img = document.getElementById("hero-stage-img");
+      var label = document.getElementById("hero-stage-label");
+      var dots = document.querySelectorAll("#hero-dots button");
+      function show(i) {
+        idx = (i + slides.length) % slides.length;
+        var s = slides[idx];
+        img.src = (hover && s.anim) ? s.anim : s.src;
+        label.textContent = s.label;
+        dots.forEach(function (b, k) { b.classList.toggle("active", k === idx); });
+      }
+      function start() { stop(); timer = setInterval(function () { show(idx + 1); }, 4500); }
+      function stop() { if (timer) { clearInterval(timer); timer = null; } }
+      dots.forEach(function (b, k) { b.addEventListener("click", function () { show(k); start(); }); });
+      if (stage) {
+        stage.addEventListener("mouseenter", function () { hover = true; stop(); show(idx); });
+        stage.addEventListener("mouseleave", function () { hover = false; show(idx); start(); });
+      }
+      window.addEventListener("load", start, { once: true });
+
+      document.querySelectorAll("[data-anim-card]").forEach(function (card) {
+        var cImg = card.querySelector("img[data-anim]");
+        if (!cImg) return;
+        card.addEventListener("mouseenter", function () { cImg.src = cImg.dataset.anim; });
+        card.addEventListener("mouseleave", function () { cImg.src = cImg.dataset.poster; });
+      });
+    })();
+  </script>
+  <script defer src="/js/pv.js"></script>
+  <script defer src="/track.js"></script>
+</body>
+</html>

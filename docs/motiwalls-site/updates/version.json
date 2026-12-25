@@ -1,0 +1,10 @@
+{
+  "version": "2.0.0",
+  "minPatchVersion": "2.0.0",
+  "fileName": "MotiWall-Setup-v2.0.0-x64.exe",
+  "url": "https://dl.motiwalls.com/MotiWall-Setup-v2.0.0-x64.exe",
+  "fullFileName": "MotiWall-v2.0.0-win-x64.zip",
+  "fullUrl": "https://dl.motiwalls.com/MotiWall-v2.0.0-win-x64.zip",
+  "changelog": "## MotiWall v2.0.0 (Native 全自研原生版)\n\n- 全新内核：100% 自研单进程原生 Windows 桌面引擎，彻底告别冗余依赖，安装包仅 55.8 MB\n- 统一画布：Desktop Hub 融合 4K 静态壁纸、MP4/WebM 视频与实时 3D WebGL 物理场景，支持本地多选轮播\n- 极简交互：右下角扩展设置按钮静默自动隐身，支持一键「纯净看图」\n- 9 大组件：双时区天气、免管理员 CPU/GPU 温度与网速监控、ANSV 仿真守望与 29 项电机换算、便签、音频频谱、番茄钟、月历倒数日、快捷书签与格言\n- 多语言：内置 8 国主流语言实时热切换（简/繁/英/日/韩/德/法/西）",
+  "changelogEn": "## MotiWall v2.0.0 (Native Clean-Room Core)\n\n- Brand-New Core: 100% self-developed single-process native Windows engine with ultra-low footprint (55.8 MB installer)\n- Unified Canvas: Seamless Desktop Hub blending 4K static images, MP4/WebM videos, and real-time 3D WebGL physics scenes with local multi-select slideshow\n- Distraction-Free UX: Auto-hiding corner quick settings button and 1-click Pure View mode\n- 9 Hub Modules: Dual-timezone weather, non-admin CPU/GPU temp & network telemetry, ANSV solver watcher & 29 motor/EM unit conversions, sticky notes, audio spectrum, Pomodoro, calendar, bookmarks & quotes\n- 8-Language Live Switch: Instant hot-switching across EN, ZH-CN, ZH-Hant, JA, KO, DE, FR, and ES"
+}

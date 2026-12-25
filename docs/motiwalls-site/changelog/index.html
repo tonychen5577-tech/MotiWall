@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Changelog &amp; Release History — MotiWall | ANSV.NET</title>
+  <meta name="description" content="Release history and changelog for MotiWall Native v2.0.0: 100% self-developed single-process Windows desktop workbench, 9 Hub modules, 4K/Video/WebGL unified canvas, and 8-language live switch." />
+  <meta name="keywords" content="MotiWall changelog,MotiWall release notes,MotiWall download,Windows live wallpaper updates" />
+  <link rel="canonical" href="https://motiwalls.com/changelog/" />
+  <link rel="alternate" hreflang="zh-CN" href="https://motiwalls.com/zh/changelog/" />
+  <link rel="alternate" hreflang="en" href="https://motiwalls.com/changelog/" />
+  <link rel="alternate" hreflang="x-default" href="https://motiwalls.com/changelog/" />
+  <link rel="icon" href="/favicon.ico" sizes="any" />
+  <link rel="shortcut icon" href="/favicon.ico" />
+  <link rel="icon" type="image/png" sizes="96x96" href="/images/logo.png" />
+  <link rel="apple-touch-icon" sizes="96x96" href="/images/logo.png" />
+  <style>
+    :root {
+      --bg: #f3f4f6;
+      --surface: #ffffff;
+      --ink: #111827;
+      --muted: #4b5563;
+      --line: #d1d5db;
+      --accent: #ea580c;
+      --accent-soft: rgba(234, 88, 12, 0.08);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.65;
+    }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; letter-spacing: 0.06em; }
+    .container { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
+    header {
+      border-bottom: 1px solid var(--line);
+      background: rgba(243, 244, 246, 0.92);
+      backdrop-filter: blur(8px);
+      position: sticky; top: 0; z-index: 20;
+    }
+    .nav { display: flex; align-items: center; justify-content: space-between; min-height: 60px; padding: 8px 0; gap: 16px; }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 15px; color: var(--ink); text-decoration: none; flex-shrink: 0; white-space: nowrap; }
+    .brand img { width: 24px; height: 24px; border-radius: 5px; }
+    .brand-tag { font-size: 11px; padding: 2px 8px; white-space: nowrap; border: 1px solid var(--accent); color: var(--accent); border-radius: 4px; }
+    .nav-links { display: flex; gap: 18px; flex-wrap: wrap; align-items: center; font-size: 14px; }
+    .nav-links a { color: var(--muted); text-decoration: none; }
+    .nav-links a:hover, .nav-links a.active-nav { color: var(--ink); font-weight: 600; }
+    .lang-switch { display: inline-flex; align-items: center; border: 1px solid var(--line); border-radius: 6px; overflow: hidden; font-size: 12px; font-weight: 600; background: var(--surface); flex-shrink: 0; }
+    .lang-switch a { padding: 4px 9px; text-decoration: none; color: var(--muted); }
+    .lang-switch a.active { background: var(--ink); color: #ffffff; }
+
+    .hero { padding: 48px 0 32px; border-bottom: 1px solid var(--line); }
+    .eyebrow {
+      display: inline-block; font-size: 12px; color: var(--accent);
+      background: var(--accent-soft); border: 1px solid rgba(234, 88, 12, 0.25);
+      padding: 4px 10px; border-radius: 4px; margin-bottom: 14px;
+    }
+    h1 { font-size: clamp(26px, 4vw, 40px); line-height: 1.18; letter-spacing: -0.02em; margin-bottom: 12px; font-weight: 800; }
+    .hero-desc { font-size: 16px; color: var(--muted); max-width: 760px; }
+
+    .timeline { display: flex; flex-direction: column; gap: 20px; padding: 36px 0 56px; }
+    .release-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 24px 26px;
+    }
+    .release-card.latest { border-color: rgba(234, 88, 12, 0.55); box-shadow: 0 6px 20px rgba(17, 24, 39, 0.05); }
+    .release-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding-bottom: 14px;
+      margin-bottom: 14px;
+      border-bottom: 1px solid var(--line);
+    }
+    .release-ver { font-size: 20px; font-weight: 800; display: flex; align-items: center; gap: 10px; }
+    .badge {
+      font-size: 11px; padding: 2px 8px; border-radius: 4px; font-weight: 700;
+      background: var(--accent-soft); color: var(--accent); border: 1px solid rgba(234, 88, 12, 0.28);
+    }
+    .release-links { display: flex; gap: 10px; flex-wrap: wrap; font-size: 13px; }
+    .release-links a {
+      color: var(--ink); text-decoration: none; padding: 5px 11px;
+      border: 1px solid var(--line); border-radius: 6px; background: var(--bg); font-weight: 600;
+    }
+    .release-links a:hover { border-color: var(--ink); }
+    .release-list { padding-left: 18px; color: var(--muted); font-size: 14px; display: flex; flex-direction: column; gap: 7px; }
+    .release-list b { color: var(--ink); }
+    code { background: #e5e7eb; padding: 1px 6px; border-radius: 4px; font-size: 13px; color: var(--ink); }
+
+    footer {
+      border-top: 1px solid var(--line); padding: 28px 0 44px; font-size: 13px; color: var(--muted);
+      display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px;
+    }
+    footer a { color: var(--ink); text-decoration: none; }
+    footer a:hover { color: var(--accent); }
+
+    @media (max-width: 768px) {
+      .container { padding: 0 16px; }
+      .nav { height: auto; min-height: 54px; padding: 10px 0; flex-wrap: wrap; gap: 10px 12px; }
+      .nav-links { width: 100%; gap: 8px 14px; font-size: 13px; }
+      .lang-switch { margin-left: auto; }
+      .release-card { padding: 18px 16px; }
+    }
+  </style>
+  <script type="text/javascript">
+    (function(c,l,a,r,i,t,y){
+        c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+        t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+        y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+    })(window, document, "clarity", "script", "zweu6c9j9x");
+  </script>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a class="brand" href="/">
+        <img src="/images/logo.png" alt="MotiWall Logo" />
+        <span>MotiWall</span>
+        <span class="brand-tag mono">BY ANSV.NET</span>
+      </a>
+      <nav class="nav-links">
+        <a href="/">Home</a>
+        <a href="/wallpapers/">4K Gallery</a>
+        <a href="/changelog/" class="active-nav">Changelog</a>
+        <a href="https://ansv.net/en/?utm_source=motiwalls" target="_blank">ANSV Home</a>
+        <a href="https://ansv.net/en/simulations/?utm_source=motiwalls" target="_blank">Simulations</a>
+        <a href="https://github.com/tonychen5577-tech/MotiWall" target="_blank">GitHub</a>
+        <span class="lang-switch">
+          <a href="/zh/changelog/" hreflang="zh-CN">中</a>
+          <a href="/changelog/" class="active">EN</a>
+        </span>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <span class="eyebrow mono">ANSV LAB // RELEASE HISTORY</span>
+      <h1>MotiWall Changelog &amp; Release Notes</h1>
+      <p class="hero-desc">
+        Official release history for MotiWall — featuring the all-new 100% self-developed single-process Native v2.0.0 architecture.
+      </p>
+    </section>
+
+    <section class="timeline">
+      <article class="release-card latest" id="v2.0.0">
+        <div class="release-head">
+          <div class="release-ver">
+            <span>v2.0.0 Native</span>
+            <span class="badge mono">LATEST · 2026-12-25</span>
+          </div>
+          <div class="release-links">
+            <a href="https://dl.motiwalls.com/MotiWall-Setup-v2.0.0-x64.exe" target="_blank">Installer EXE (55.8 MB)</a>
+            <a href="https://dl.motiwalls.com/MotiWall-v2.0.0-win-x64.zip" target="_blank">Portable ZIP (77.2 MB)</a>
+            <a href="https://github.com/tonychen5577-tech/MotiWall/releases/tag/v2.0.0" target="_blank">GitHub Release</a>
+          </div>
+        </div>
+        <ul class="release-list">
+          <li><b>100% Self-Developed Single-Process Native Core</b>: Rebuilt from the ground up on .NET 9 + Win32/WebView2 with zero legacy multi-process bloat—shrinking the self-contained installer to <b>55.8 MB</b> and adding full Win11 24H2 (Build 26100/26300) desktop layer support.</li>
+          <li><b>Unified Desktop Canvas &amp; Pure View UX</b>: Desktop Hub seamlessly blends 4K static galleries, local multi-select slideshows, MP4/WebM video loops, and 3 real-time WebGL physics scenes. The bottom-right quick settings button stays hidden until hovered, and 1-Click Pure View hides all widgets.</li>
+          <li><b>9 Modular Hub Widgets &amp; Non-Admin Telemetry</b>: Dual-timezone weather, non-admin CPU/GPU temp &amp; multi-NIC monitoring (NVML + Thermal Zone), ANSV solver watcher + 29 motor/EM unit conversions, sticky notes, audio spectrum, Pomodoro, calendar, bookmarks, and quotes.</li>
+          <li><b>8-Language Live Switching</b>: Instant hot-switching across English, Simplified/Traditional Chinese, Japanese, Korean, German, French, and Spanish without restarting.</li>
+        </ul>
+      </article>
+
+      <article class="release-card" id="v1.0.10">
+        <div class="release-head">
+          <div class="release-ver">
+            <span>v1.0.10</span>
+            <span class="badge mono">2026-12-23</span>
+          </div>
+          <div class="release-links">
+            <a href="https://dl.motiwalls.com/MotiWall-v1.0.10-win-x64.zip" target="_blank">Full ZIP (253 MB)</a>
+            <a href="https://dl.motiwalls.com/MotiWall-Setup-v1.0.10-x64.exe" target="_blank">Installer EXE (172 MB)</a>
+            <a href="https://github.com/tonychen5577-tech/MotiWall/releases/tag/v1.0.10" target="_blank">GitHub Release</a>
+          </div>
+        </div>
+        <ul class="release-list">
+          <li><b>Fix Storage Controller Freeze (100% Disk / 0 KB/s)</b>: Disabled raw <code>PhysicalDrive</code> IOCTL (<code>IOCTL_STORAGE_QUERY_PROPERTY</code>) and WMI storage temperature polling in <code>HardwareUsageService</code>, eliminating system-wide freezes on certain NVMe / BitLocker controllers; also stopped redundant WMI CPU thermal retries when unsupported.</li>
+          <li><b>3-Mode Adaptive Live Vision Quality &amp; Tooltips</b>: Upgraded Live Vision quality switching to <code>Auto (Default) / 4K HD / Eco</code>—Auto starts crisp at native DPI and steps down scale/FPS automatically if real-time GPU &gt; 75% or frame times spike, with bilingual hover tooltips.</li>
+          <li><b>Lazy WebGL &amp; Startup Resilience</b>: Desktop Hub now initializes WebGL only when Live Vision is active (0 WebGL overhead in static mode), paired with a 4s login delay, boot restore circuit-breaker, and automatic WebView2 <code>--disable-gpu</code> safe-mode fallback.</li>
+        </ul>
+      </article>
+
+      <article class="release-card" id="v1.0.9">
+        <div class="release-head">
+          <div class="release-ver">
+            <span>v1.0.9</span>
+            <span class="badge mono">2026-12-22</span>
+          </div>
+          <div class="release-links">
+            <a href="https://dl.motiwalls.com/MotiWall-v1.0.9-win-x64.zip" target="_blank">Full ZIP (253 MB)</a>
+            <a href="https://dl.motiwalls.com/MotiWall-v1.0.9-win-x64-lite.zip" target="_blank">Lite ZIP (140 MB)</a>
+            <a href="https://github.com/tonychen5577-tech/MotiWall/releases/tag/v1.0.9" target="_blank">GitHub Release</a>
+          </div>
+        </div>
+        <ul class="release-list">
+          <li><b>Fix Desktop Hub Upgrade Sync (v1.0.4+ → v1.0.9)</b>: <code>AppInitializer</code> now synchronously copies all bundled <code>custom-wallpapers\desktop-hub\</code> files (including <code>index.html</code>, <code>earth_tex.jpg</code>, <code>LivelyInfo.loc.json</code>) and removes stale <code>LivelyProperties.json</code> before loading wallpapers so ANSV Live Vision works on first launch.</li>
+          <li><b>ANSV Live Vision Auto-Rotation</b>: Restored interval selector and <code>Next</code> button for ANSV Live Vision, with per-scene rotation checkboxes in the Gallery modal.</li>
+          <li><b>Streamlined Settings &amp; Branding</b>: Removed Help Translate, Performance InfoBar, Beta branch switcher, Taskbar warning banner, browser debugging port, and legacy Lively Wiki links; log export renamed to <code>motiwall_log_...</code>.</li>
+          <li><b>Full English UI Polish</b>: Added <code>LivelyInfo.loc.json</code> (<code>MotiWall Desktop Hub</code>), live localization for MainWindow secondary menu &amp; bilingual Release Notes, and fixed unpackaged <code>COMException</code>.</li>
+        </ul>
+      </article>
+
+      <article class="release-card" id="v1.0.8">
+        <div class="release-head">
+          <div class="release-ver">
+            <span>v1.0.8</span>
+          </div>
+          <div class="release-links">
+            <a href="https://dl.motiwalls.com/MotiWall-v1.0.8-win-x64.zip" target="_blank">Full ZIP (253 MB)</a>
+            <a href="https://dl.motiwalls.com/MotiWall-v1.0.8-win-x64-lite.zip" target="_blank">Lite ZIP (140 MB)</a>
+            <a href="https://github.com/tonychen5577-tech/MotiWall/releases/tag/v1.0.8" target="_blank">GitHub Release</a>
+          </div>
+        </div>
+        <ul class="release-list">
+          <li><b>New "ANSV Live Vision" Real-Time Physics Wallpapers</b>: Launches with 3 GPU/Canvas-rendered live scenes built into MotiWall:
+            <ul style="margin-top:4px;padding-left:18px;">
+              <li><b>3D Earth &amp; Magnetosphere</b>: Raytraced WebGL rotating Earth, polar auroral corona, polar-anchored dipole flux streaks &amp; solar-wind bow shock;</li>
+              <li><b>Dual-Source Wave Interference</b>: 2.5D tilted wave shader with real-time surface-normal specular highlights;</li>
+              <li><b>Lorenz Attractor</b>: Real-time RK4 ring-buffer integration with cyan/gold twin-wing phase-space trails and equilibrium nebula glow.</li>
+            </ul>
+          </li>
+          <li><b>4K HD / Eco Mode Quality Toggle</b>: Switch directly in Settings between sharp high-DPI 4K rendering and low-iGPU Eco Mode with automatic speed compensation.</li>
+          <li><b>New Gallery Preview &amp; Rotation Picker</b>: Right-docked modal avoids desktop icons, shows live mini-previews for Live Vision scenes, and lets you toggle which ANSV stills participate in rotation (persisted in <code>DesktopHubProfile.json</code>).</li>
+        </ul>
+      </article>
+
+      <article class="release-card" id="v1.0.7">
+        <div class="release-head">
+          <div class="release-ver">
+            <span>v1.0.7</span>
+          </div>
+          <div class="release-links">
+            <a href="https://dl.motiwalls.com/MotiWall-v1.0.7-win-x64.zip" target="_blank">Full ZIP (252 MB)</a>
+            <a href="https://dl.motiwalls.com/MotiWall-v1.0.7-win-x64-lite.zip" target="_blank">Lite ZIP (139 MB)</a>
+            <a href="https://github.com/tonychen5577-tech/MotiWall/releases/tag/v1.0.7" target="_blank">GitHub Release</a>
+          </div>
+        </div>
+        <ul class="release-list">
+          <li><b>Standalone Profile Persistence</b>: Notes/todos, dual-timezone weather &amp; cities, language, theme, and card positions now auto-save to <code>%LocalAppData%\MotiWall\DesktopHubProfile.json</code> (outside WebView2 cache).</li>
+          <li><b>One-Click JSON Backup &amp; Restore</b>: Added <code>Export JSON</code> and <code>Import JSON</code> buttons in Settings for cross-PC migration.</li>
+          <li><b>Fix Language Reset on Update</b>: Removed legacy Lively &lt;2.2 migration checks that reset language to Follow System on v1.0.x updates.</li>
+          <li><b>FX Card Auto-Reflow</b>: Stacked cards automatically shift down/up when switching to Live FX mode so nothing overlaps.</li>
+          <li><b>Preloaded Engineering Notes</b>: First-run setup includes 3 bilingual engineering todo samples (FEMM, Gear-NVH, Coil-Architect).</li>
+        </ul>
+      </article>
+
+      <article class="release-card" id="v1.0.6">
+        <div class="release-head">
+          <div class="release-ver"><span>v1.0.6</span></div>
+          <div class="release-links">
+            <a href="https://github.com/tonychen5577-tech/MotiWall/releases/tag/v1.0.6" target="_blank">GitHub Release</a>
+          </div>
+        </div>
+        <ul class="release-list">
+          <li><b>ANSV Default Wallpaper Fix</b>: Eliminated startup race where ANSV mode briefly showed a NASA fallback image before loading ANSV Lab originals.</li>
+          <li><b>18th ANSV 4K Wallpaper</b>: Added 5-DOF Robotic Desk Lamp (LeLamp) and centered pop-up camera module (<code>ansv_04</code>).</li>
+          <li><b>Full English UI Localization</b>: Localized Settings panel, city weather search (with instant built-in CN/global city lookup), tooltips, and <code>▲ Prev / ▼ Next</code> unit dropdown controls.</li>
+        </ul>
+      </article>
+
+      <article class="release-card" id="v1.0.5">
+        <div class="release-head">
+          <div class="release-ver"><span>v1.0.5</span></div>
+          <div class="release-links">
+            <a href="https://github.com/tonychen5577-tech/MotiWall/releases/tag/v1.0.5" target="_blank">GitHub Release</a>
+          </div>
+        </div>
+        <ul class="release-list">
+          <li><b>Cloudflare R2 &amp; CDN Acceleration</b>: Added Cloudflare R2 direct download links (<code>dl.motiwalls.com</code>) and Pages incremental patch delivery for faster updates.</li>
+          <li><b>17+ ANSV Lab 4K Wallpapers</b>: Expanded true-4K (3840×2160) engineering gallery with Halbach LRA, FEMM flux topology, ANSYS C-Spring, 3D Order Waterfall, and tungsten micro-structure.</li>
+          <li><b>30-Minute Update Timeout &amp; Resilient Sync</b>: Extended incremental update download timeout and made per-wallpaper caching fault-tolerant.</li>
+        </ul>
+      </article>
+
+      <article class="release-card" id="v1.0.3">
+        <div class="release-head">
+          <div class="release-ver"><span>v1.0.1 – v1.0.4</span></div>
+          <div class="release-links">
+            <a href="https://github.com/tonychen5577-tech/MotiWall/releases" target="_blank">All Releases</a>
+          </div>
+        </div>
+        <ul class="release-list">
+          <li><b>Live FX &amp; 3-Mode Converter</b>: Added Daily (Simple), Engineering (29 motor/EM pairs), and Live FX exchange rate conversion modes.</li>
+          <li><b>8px Magnetic Grid &amp; Card Pinning</b>: Added free-drag workbench cards with 8px grid snapping, equal vertical gap alignment, and per-card lock buttons.</li>
+          <li><b>Complete Rebrand to MotiWall</b>: Renamed processes, watchdog, UI assemblies, and settings paths from Lively to MotiWall.</li>
+        </ul>
+      </article>
+
+      <article class="release-card" id="v1.0.0">
+        <div class="release-head">
+          <div class="release-ver"><span>v1.0.0</span></div>
+        </div>
+        <ul class="release-list">
+          <li><b>Initial Release</b>: Portable Windows dynamic wallpaper engine + ANSV Lab Engineering Desktop Workbench (Solver/Build Watcher, Hardware Telemetry, Dual-Timezone Weather, Media Spectrum, and Desktop Notes).</li>
+        </ul>
+      </article>
+    </section>
+  </main>
+
+  <footer class="container">
+    <div>© 2026–2027 ANSV.NET (Tony Chen) · Client: GPL-3.0 · ANSV 4K Wallpapers: All Rights Reserved</div>
+    <div>
+      <a href="/">Home</a> ·
+      <a href="/wallpapers/">4K Gallery</a> ·
+      <a href="https://ansv.net/en/?utm_source=motiwalls" target="_blank">ANSV Home</a> ·
+      <a href="https://ansv.net/en/simulations/?utm_source=motiwalls" target="_blank">Simulations</a>
+    </div>
+  </footer>
+  <script defer src="/js/pv.js"></script>
+  <script defer src="/track.js"></script>
+</body>
+</html>

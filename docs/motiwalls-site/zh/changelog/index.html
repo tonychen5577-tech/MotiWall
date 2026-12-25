@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>更新日志与版本历史 — MotiWall | ANSV.NET</title>
+  <meta name="description" content="MotiWall v2.0.0 原生版最新更新日志：全自研单进程轻量化桌面引擎、9 大工作台组件、统一桌面画布与 8 国语言实时热切换。" />
+  <meta name="keywords" content="MotiWall更新日志,MotiWall最新版本,MotiWall下载,Windows动态壁纸更新" />
+  <link rel="canonical" href="https://motiwalls.com/zh/changelog/" />
+  <link rel="alternate" hreflang="zh-CN" href="https://motiwalls.com/zh/changelog/" />
+  <link rel="alternate" hreflang="en" href="https://motiwalls.com/changelog/" />
+  <link rel="alternate" hreflang="x-default" href="https://motiwalls.com/changelog/" />
+  <link rel="icon" href="/favicon.ico" sizes="any" />
+  <link rel="shortcut icon" href="/favicon.ico" />
+  <link rel="icon" type="image/png" sizes="96x96" href="/images/logo.png" />
+  <link rel="apple-touch-icon" sizes="96x96" href="/images/logo.png" />
+  <style>
+    :root {
+      --bg: #f3f4f6;
+      --surface: #ffffff;
+      --ink: #111827;
+      --muted: #4b5563;
+      --line: #d1d5db;
+      --accent: #ea580c;
+      --accent-soft: rgba(234, 88, 12, 0.08);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Microsoft YaHei", sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.65;
+    }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; letter-spacing: 0.06em; }
+    .container { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
+    header {
+      border-bottom: 1px solid var(--line);
+      background: rgba(243, 244, 246, 0.92);
+      backdrop-filter: blur(8px);
+      position: sticky; top: 0; z-index: 20;
+    }
+    .nav { display: flex; align-items: center; justify-content: space-between; min-height: 60px; padding: 8px 0; gap: 16px; }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 15px; color: var(--ink); text-decoration: none; flex-shrink: 0; white-space: nowrap; }
+    .brand img { width: 24px; height: 24px; border-radius: 5px; }
+    .brand-tag { font-size: 11px; padding: 2px 8px; white-space: nowrap; border: 1px solid var(--accent); color: var(--accent); border-radius: 4px; }
+    .nav-links { display: flex; gap: 18px; flex-wrap: wrap; align-items: center; font-size: 14px; }
+    .nav-links a { color: var(--muted); text-decoration: none; }
+    .nav-links a:hover, .nav-links a.active-nav { color: var(--ink); font-weight: 600; }
+    .lang-switch { display: inline-flex; align-items: center; border: 1px solid var(--line); border-radius: 6px; overflow: hidden; font-size: 12px; font-weight: 600; background: var(--surface); flex-shrink: 0; }
+    .lang-switch a { padding: 4px 9px; text-decoration: none; color: var(--muted); }
+    .lang-switch a.active { background: var(--ink); color: #ffffff; }
+
+    .hero { padding: 48px 0 32px; border-bottom: 1px solid var(--line); }
+    .eyebrow {
+      display: inline-block; font-size: 12px; color: var(--accent);
+      background: var(--accent-soft); border: 1px solid rgba(234, 88, 12, 0.25);
+      padding: 4px 10px; border-radius: 4px; margin-bottom: 14px;
+    }
+    h1 { font-size: clamp(26px, 4vw, 40px); line-height: 1.18; letter-spacing: -0.02em; margin-bottom: 12px; font-weight: 800; }
+    .hero-desc { font-size: 16px; color: var(--muted); max-width: 760px; }
+
+    .timeline { display: flex; flex-direction: column; gap: 20px; padding: 36px 0 56px; }
+    .release-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 24px 26px;
+    }
+    .release-card.latest { border-color: rgba(234, 88, 12, 0.55); box-shadow: 0 6px 20px rgba(17, 24, 39, 0.05); }
+    .release-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding-bottom: 14px;
+      margin-bottom: 14px;
+      border-bottom: 1px solid var(--line);
+    }
+    .release-ver { font-size: 20px; font-weight: 800; display: flex; align-items: center; gap: 10px; }
+    .badge {
+      font-size: 11px; padding: 2px 8px; border-radius: 4px; font-weight: 700;
+      background: var(--accent-soft); color: var(--accent); border: 1px solid rgba(234, 88, 12, 0.28);
+    }
+    .release-links { display: flex; gap: 10px; flex-wrap: wrap; font-size: 13px; }
+    .release-links a {
+      color: var(--ink); text-decoration: none; padding: 5px 11px;
+      border: 1px solid var(--line); border-radius: 6px; background: var(--bg); font-weight: 600;
+    }
+    .release-links a:hover { border-color: var(--ink); }
+    .release-list { padding-left: 18px; color: var(--muted); font-size: 14px; display: flex; flex-direction: column; gap: 7px; }
+    .release-list b { color: var(--ink); }
+    code { background: #e5e7eb; padding: 1px 6px; border-radius: 4px; font-size: 13px; color: var(--ink); }
+
+    footer {
+      border-top: 1px solid var(--line); padding: 28px 0 44px; font-size: 13px; color: var(--muted);
+      display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px;
+    }
+    footer a { color: var(--ink); text-decoration: none; }
+    footer a:hover { color: var(--accent); }
+
+    @media (max-width: 768px) {
+      .container { padding: 0 16px; }
+      .nav { height: auto; min-height: 54px; padding: 10px 0; flex-wrap: wrap; gap: 10px 12px; }
+      .nav-links { width: 100%; gap: 8px 14px; font-size: 13px; }
+      .lang-switch { margin-left: auto; }
+      .release-card { padding: 18px 16px; }
+    }
+  </style>
+  <script type="text/javascript">
+    (function(c,l,a,r,i,t,y){
+        c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+        t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+        y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+    })(window, document, "clarity", "script", "zweu6c9j9x");
+  </script>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a class="brand" href="/zh/">
+        <img src="/images/logo.png" alt="MotiWall Logo" />
+        <span>MotiWall</span>
+        <span class="brand-tag mono">BY ANSV.NET</span>
+      </a>
+      <nav class="nav-links">
+        <a href="/zh/">软件首页</a>
+        <a href="/zh/wallpapers/">4K 壁纸图库</a>
+        <a href="/zh/changelog/" class="active-nav">更新日志</a>
+        <a href="https://ansv.net/?utm_source=motiwalls" target="_blank">ANSV 主站</a>
+        <a href="https://ansv.net/simulations/?utm_source=motiwalls" target="_blank">在线仿真</a>
+        <a href="https://github.com/tonychen5577-tech/MotiWall" target="_blank">GitHub</a>
+        <span class="lang-switch">
+          <a href="/zh/changelog/" class="active">中</a>
+          <a href="/changelog/" hreflang="en">EN</a>
+        </span>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <span class="eyebrow mono">ANSV LAB // RELEASE HISTORY</span>
+      <h1>MotiWall 更新日志与版本历史</h1>
+      <p class="hero-desc">
+        官方发布历史与版本演进记录。MotiWall v2.0.0 起全面升级为全自研单进程原生架构，安装包仅 55.8 MB，免外置运行库开箱即用。
+      </p>
+    </section>
+
+    <section class="timeline">
+      <article class="release-card latest" id="v2.0.0">
+        <div class="release-head">
+          <div class="release-ver">
+            <span>v2.0.0 Native</span>
+            <span class="badge mono">最新版 · 2026-12-25</span>
+          </div>
+          <div class="release-links">
+            <a href="https://dl.motiwalls.com/MotiWall-Setup-v2.0.0-x64.exe" target="_blank">标准安装包 (55.8 MB)</a>
+            <a href="https://dl.motiwalls.com/MotiWall-v2.0.0-win-x64.zip" target="_blank">便携免安装版 (77.2 MB)</a>
+            <a href="https://github.com/tonychen5577-tech/MotiWall/releases/tag/v2.0.0" target="_blank">GitHub Release</a>
+          </div>
+        </div>
+        <ul class="release-list">
+          <li><b>100% 全自研单进程原生内核</b>：基于 .NET 9 与 Win32/WebView2 原生重构，彻底摆脱冗余多进程，自包含安装包瘦身至 <b>55.8 MB</b>，全面适配 Win11 24H2（Build 26100/26300）桌面底层。</li>
+          <li><b>统一桌面画布与纯净看图体验</b>：Desktop Hub 无缝融合 4K 静态壁纸、本地多选定时轮播、MP4/WebM 视频与 3 大实时 3D WebGL 物理场景；右下角扩展设置按钮静默隐身（悬停浮现），支持一键「纯净看图」。</li>
+          <li><b>9 大可自定义桌面组件与免管理员温度监控</b>：集成双时区天气、免管理员 CPU/GPU 温度与网速监控（NVML + Thermal Zone）、ANSV 仿真守望与 29 项电机换算、桌面便签、32 频段频谱、番茄钟、月历倒数日、快捷书签与每日格言。</li>
+          <li><b>8 国语言实时热切换</b>：支持简体中文、繁體中文、English、日本語、한국어、Deutsch、Français、Español 免重启即时切换。</li>
+        </ul>
+      </article>
+
+      <article class="release-card" id="v1.0.10">
+        <div class="release-head">
+          <div class="release-ver">
+            <span>v1.0.10</span>
+            <span class="badge mono">2026-12-23</span>
+          </div>
+          <div class="release-links">
+            <a href="https://dl.motiwalls.com/MotiWall-v1.0.10-win-x64.zip" target="_blank">零依赖绿色版 (253 MB)</a>
+            <a href="https://dl.motiwalls.com/MotiWall-Setup-v1.0.10-x64.exe" target="_blank">标准安装器 (172 MB)</a>
+            <a href="https://github.com/tonychen5577-tech/MotiWall/releases/tag/v1.0.10" target="_blank">GitHub Release</a>
+          </div>
+        </div>
+        <ul class="release-list">
+          <li><b>根治磁盘底层探测导致的桌面死机（C 盘 100% / 0 KB/s）</b>：禁用 <code>HardwareUsageService</code> 中每 10 秒轮询 <code>\\.\PhysicalDrive*</code> 的底层 IOCTL 与 WMI 存储温度查询，彻底解决部分 NVMe / BitLocker 控制器卡死系统的问题；同步修复不支持 ACPI 温度传感器的主板每 2 秒重复查 WMI 的问题。</li>
+          <li><b>「ANSV 动态视界」三档自适应画质与双语提示</b>：升级为 <code>自适应（默认）/ 高清 4K / 省资源</code> 三档循环切换——自适应模式结合实时 <code>GPU %</code> 与帧耗时自动阶梯降载，保留手动锁定高清 4K，并为三档按钮补齐中英文悬停解释。</li>
+          <li><b>WebGL 按需懒加载与多重防死机兜底</b>：静态壁纸模式下完全不创建 WebGL 上下文；新增开机登录延迟 4 秒与壁纸恢复熔断锁、WebView2 异常自动降级 <code>--disable-gpu</code> 安全模式、以及连续卡顿帧自动回退静图保护。</li>
+        </ul>
+      </article>
+
+      <article class="release-card" id="v1.0.9">
+        <div class="release-head">
+          <div class="release-ver">
+            <span>v1.0.9</span>
+            <span class="badge mono">2026-12-22</span>
+          </div>
+          <div class="release-links">
+            <a href="https://dl.motiwalls.com/MotiWall-v1.0.9-win-x64.zip" target="_blank">零依赖绿色版 (253 MB)</a>
+            <a href="https://dl.motiwalls.com/MotiWall-v1.0.9-win-x64-lite.zip" target="_blank">精简便携版 (140 MB)</a>
+            <a href="https://github.com/tonychen5577-tech/MotiWall/releases/tag/v1.0.9" target="_blank">GitHub Release</a>
+          </div>
+        </div>
+        <ul class="release-list">
+          <li><b>修复老版本升级后「ANSV 动态视界」不显示的问题</b>：在 <code>AppInitializer</code> 启动阶段（加载壁纸前）同步拷贝完整 <code>custom-wallpapers\desktop-hub\</code>（含 <code>index.html</code>、<code>earth_tex.jpg</code>、<code>LivelyInfo.loc.json</code>）并清理旧版 <code>LivelyProperties.json</code>，<code>v1.0.4+</code> 覆盖或在线升级后首次启动即可直接生效。</li>
+          <li><b>动态视界支持定时轮换与图库勾选</b>：选中「ANSV 动态视界」后保留更换频次与「换一张」按钮，可在 3 个实时场景间自动轮换，并支持在图库中勾选参与轮换的场景。</li>
+          <li><b>客户端设置瘦身与日志规范</b>：移除通用「协助翻译」、性能「详细信息」、系统「测试版分支」与红色警告条、壁纸「浏览器调试端口」及原版 Wiki 外链；导出日志默认文件名改为 <code>motiwall_log_...</code>。</li>
+          <li><b>全英文界面同步完善</b>：新增 <code>LivelyInfo.loc.json</code>（英文界面显示 <code>MotiWall Desktop Hub</code>）、修复主窗口右上角二级菜单与更新日志实时中英文切换，并消除非打包版 <code>COMException</code>。</li>
+        </ul>
+      </article>
+
+      <article class="release-card" id="v1.0.8">
+        <div class="release-head">
+          <div class="release-ver">
+            <span>v1.0.8</span>
+          </div>
+          <div class="release-links">
+            <a href="https://dl.motiwalls.com/MotiWall-v1.0.8-win-x64.zip" target="_blank">零依赖绿色版 (253 MB)</a>
+            <a href="https://dl.motiwalls.com/MotiWall-v1.0.8-win-x64-lite.zip" target="_blank">精简便携版 (140 MB)</a>
+            <a href="https://github.com/tonychen5577-tech/MotiWall/releases/tag/v1.0.8" target="_blank">GitHub Release</a>
+          </div>
+        </div>
+        <ul class="release-list">
+          <li><b>重磅新增「ANSV 动态视界」实时演算动态壁纸专题</b>：首发 3 大纯物理实时演算场景（依赖客户端 WebGL / Canvas 引擎驱动，区别于静态图）：
+            <ul style="margin-top:4px;padding-left:18px;">
+              <li><b>3D 地球与磁层</b>：WebGL 光追自转地球 + 南北极极光日冕 + 极区偶极磁通光流 + 太阳风弓形激波；</li>
+              <li><b>双波源相干波干涉</b>：2.5D 倾斜波场片元着色器，实时法线镜面高光与相长/相消干涉涟漪；</li>
+              <li><b>洛伦兹吸引子</b>：RK4 实时环形缓冲微分积分，青蓝/琥珀金双轨蝴蝶相空间轨迹与平衡点星云辉光。</li>
+            </ul>
+          </li>
+          <li><b>「高清 4K / 省资源」双档画质切换</b>：选中动态视界后可在设置行直接切换画质档位，省资源模式大幅降低核显占用，高清 4K 模式提供高分锐利渲染，且自动补偿帧率变化。</li>
+          <li><b>全新「图库」预览与自定义轮换面板</b>：靠右停靠显示不遮挡桌面图标；支持动态场景实时微缩预览、ANSV 静图一键勾选参与轮换、点击即切换并支持 <code>DesktopHubProfile.json</code> 持久化。</li>
+        </ul>
+      </article>
+
+      <article class="release-card" id="v1.0.7">
+        <div class="release-head">
+          <div class="release-ver">
+            <span>v1.0.7</span>
+          </div>
+          <div class="release-links">
+            <a href="https://dl.motiwalls.com/MotiWall-v1.0.7-win-x64.zip" target="_blank">零依赖绿色版 (252 MB)</a>
+            <a href="https://dl.motiwalls.com/MotiWall-v1.0.7-win-x64-lite.zip" target="_blank">精简便携版 (139 MB)</a>
+            <a href="https://github.com/tonychen5577-tech/MotiWall/releases/tag/v1.0.7" target="_blank">GitHub Release</a>
+          </div>
+        </div>
+        <ul class="release-list">
+          <li><b>独立配置文件自动持久化</b>：桌面便签、城市天气、双时区、语言、主题、卡片位置与守望关键词等 23 项设置，自动实时保存至 <code>%LocalAppData%\MotiWall\DesktopHubProfile.json</code>（脱离 WebView2 缓存目录）。</li>
+          <li><b>配置一键导出 / 导入</b>：设置面板新增「导出 JSON / 导入 JSON」，方便重装系统或跨电脑迁移配置。</li>
+          <li><b>修复更新后语言重置为跟随系统</b>：跳过历史 Lively &lt;2.2 版本号重置逻辑，升级后完整保留所选语言与应用规则。</li>
+          <li><b>汇率卡片自适应顺移</b>：切换至汇率（FX）模式时，下方音乐与便签卡片自动顺移，不再出现遮挡。</li>
+          <li><b>预置工程便签样例</b>：首次启动自动生成 3 条中英文工程待办样例（FEMM 磁密复核、Gear-NVH 阶次瀑布图、Coil-Architect 槽满率）。</li>
+        </ul>
+      </article>
+
+      <article class="release-card" id="v1.0.6">
+        <div class="release-head">
+          <div class="release-ver"><span>v1.0.6</span></div>
+          <div class="release-links">
+            <a href="https://github.com/tonychen5577-tech/MotiWall/releases/tag/v1.0.6" target="_blank">GitHub Release</a>
+          </div>
+        </div>
+        <ul class="release-list">
+          <li><b>修复默认壁纸启动竞态</b>：默认选择 ANSV 分类时，启动立即加载 ANSV 原创壁纸，不再闪现或停留在 NASA 兜底图。</li>
+          <li><b>新增第 18 张 ANSV 4K 壁纸</b>：收录 5-DOF 机械臂台灯（LeLamp），并更新居中构图的升降摄像头模组（<code>ansv_04</code>）。</li>
+          <li><b>英文界面全量本地化</b>：完善时钟、天气、设置面板、城市搜索（支持国内外 IP 自适应与毫秒级内置城市库）及工程下拉菜单 <code>▲ Prev / ▼ Next</code> 英文适配。</li>
+        </ul>
+      </article>
+
+      <article class="release-card" id="v1.0.5">
+        <div class="release-head">
+          <div class="release-ver"><span>v1.0.5</span></div>
+          <div class="release-links">
+            <a href="https://github.com/tonychen5577-tech/MotiWall/releases/tag/v1.0.5" target="_blank">GitHub Release</a>
+          </div>
+        </div>
+        <ul class="release-list">
+          <li><b>Cloudflare R2 直链与国内增量分发</b>：启用 <code>dl.motiwalls.com</code> 高速直链及增量更新清单，解决国内直连 GitHub 缓慢问题。</li>
+          <li><b>17+ 张 ANSV Lab 4K 原创壁纸上线</b>：涵盖 Halbach 线性马达、FEMM 磁力线拓扑、ANSYS C 型弹簧、3D 阶次瀑布图、高比重钨合金金相组织等，统一 4K 超分并嵌入版权信息。</li>
+          <li><b>高容错图库同步与 30 分钟下载超时</b>：单张壁纸同步失败不再中断整批缓存，大幅提升弱网环境下更新稳定性。</li>
+        </ul>
+      </article>
+
+      <article class="release-card" id="v1.0.3">
+        <div class="release-head">
+          <div class="release-ver"><span>v1.0.1 – v1.0.4</span></div>
+          <div class="release-links">
+            <a href="https://github.com/tonychen5577-tech/MotiWall/releases" target="_blank">全部历史版本</a>
+          </div>
+        </div>
+        <ul class="release-list">
+          <li><b>三模式换算速查</b>：新增日常换算（Simple）、29 组电机/电磁专业换算（Eng）与实时在线汇率（FX）。</li>
+          <li><b>8px 网格磁吸与卡片锁定</b>：工作台卡片支持解锁拖拽、8px 网格与等距磁吸对齐及单卡防误触锁定。</li>
+          <li><b>全面更名为 MotiWall</b>：完成主程序、UI、看门狗进程与配置目录的独立品牌化。</li>
+        </ul>
+      </article>
+
+      <article class="release-card" id="v1.0.0">
+        <div class="release-head">
+          <div class="release-ver"><span>v1.0.0</span></div>
+        </div>
+        <ul class="release-list">
+          <li><b>首个正式版本发布</b>：便携式 Windows 动态壁纸引擎 + ANSV Lab 工程师桌面工作台（仿真/编译进程守望、硬件遥测、双时区天气、音乐频谱与桌面便签）。</li>
+        </ul>
+      </article>
+    </section>
+  </main>
+
+  <footer class="container">
+    <div>© 2026–2027 ANSV.NET (Tony Chen) · 客户端协议: GPL-3.0 · ANSV 原创 4K 壁纸保留所有权利</div>
+    <div>
+      <a href="/zh/">软件首页</a> ·
+      <a href="/zh/wallpapers/">4K 壁纸图库</a> ·
+      <a href="https://ansv.net/?utm_source=motiwalls" target="_blank">ANSV 主站</a> ·
+      <a href="https://ansv.net/simulations/?utm_source=motiwalls" target="_blank">在线仿真</a>
+    </div>
+  </footer>
+  <script defer src="/js/pv.js"></script>
+  <script defer src="/track.js"></script>
+</body>
+</html>
