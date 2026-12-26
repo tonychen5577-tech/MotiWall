@@ -8,8 +8,8 @@
 
 ## Download v2.0.2 (Windows 10 / 11 x64)
 
-- **Standard Installer (Recommended, Self-Contained)**: [`MotiWall-Setup-v2.0.2-x64.exe` (55.8 MB)](https://dl.motiwalls.com/MotiWall-Setup-v2.0.2-x64.exe)
-- **Zero-Install Portable ZIP (Self-Contained)**: [`MotiWall-v2.0.2-win-x64.zip` (77.2 MB)](https://dl.motiwalls.com/MotiWall-v2.0.2-win-x64.zip)
+- **Standard Installer (Recommended, Self-Contained)**: [`MotiWall-Setup-v2.0.2-x64.exe` (82.4 MB)](https://dl.motiwalls.com/MotiWall-Setup-v2.0.2-x64.exe)
+- **Zero-Install Portable ZIP (Self-Contained)**: [`MotiWall-v2.0.2-win-x64.zip` (104.3 MB)](https://dl.motiwalls.com/MotiWall-v2.0.2-win-x64.zip)
 - **GitHub Releases**: [Latest Release](https://github.com/tonychen5577-tech/MotiWall/releases/latest)
 
 *(No external .NET runtime installation required.)*

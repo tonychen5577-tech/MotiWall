@@ -8,8 +8,8 @@
 
 ## 下载 v2.0.2（Windows 10 / 11 64位）
 
-- **标准安装包（推荐 · 自包含运行环境）**：[`MotiWall-Setup-v2.0.2-x64.exe` (55.8 MB)](https://dl.motiwalls.com/MotiWall-Setup-v2.0.2-x64.exe)
-- **绿色便携免安装版（自包含运行环境）**：[`MotiWall-v2.0.2-win-x64.zip` (77.2 MB)](https://dl.motiwalls.com/MotiWall-v2.0.2-win-x64.zip)
+- **标准安装包（推荐 · 自包含运行环境）**：[`MotiWall-Setup-v2.0.2-x64.exe` (82.4 MB)](https://dl.motiwalls.com/MotiWall-Setup-v2.0.2-x64.exe)
+- **绿色便携免安装版（自包含运行环境）**：[`MotiWall-v2.0.2-win-x64.zip` (104.3 MB)](https://dl.motiwalls.com/MotiWall-v2.0.2-win-x64.zip)
 - **GitHub 发布页**：[查看最新版本](https://github.com/tonychen5577-tech/MotiWall/releases/latest)
 
 *(均已内置自包含运行库，开箱即用，无需额外安装 .NET 环境。)*
