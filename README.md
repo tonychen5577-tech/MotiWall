@@ -113,7 +113,7 @@ Built-in WebGL / RK4 physics scenes rendered smoothly behind your desktop icons 
 
 > [!TIP]
 > **Continuously Updated · Assets &amp; Ideas Welcome!**  
-> Both **real-time 3D dynamic scenes** and **4K static wallpapers** are continuously updated. If you have great visual assets, physics/engineering scene concepts, or creative ideas, feel free to share them via [GitHub Issues](https://github.com/tonychen5577-tech/MotiWall/issues)!
+> Both **real-time 3D dynamic scenes** and **4K static wallpapers** are continuously updated. If you have great visual assets, physics/engineering scene concepts, or creative ideas, feel free to submit them via [GitHub Issues](https://github.com/tonychen5577-tech/MotiWall/issues) or email us at [`support@ansv.net`](mailto:support@ansv.net)!
 
 - **Unified Canvas**: Also supports MP4/WebM video loops, 4K static images, and customizable multi-image slideshows without restarting the engine.
 

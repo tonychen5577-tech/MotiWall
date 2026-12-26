@@ -113,7 +113,7 @@
 
 > [!TIP]
 > **动态场景与静态壁纸持续更新 · 欢迎提供素材与创意 Idea！**  
-> 我们会持续更新更多实时 3D 物理动态场景与 4K 工程/宇宙静态壁纸；也非常欢迎大家在 [GitHub Issues](https://github.com/tonychen5577-tech/MotiWall/issues) 中提供优质壁纸素材、物理仿真主题或创意 Idea！
+> 我们会持续更新更多实时 3D 物理动态场景与 4K 工程/宇宙静态壁纸；也非常欢迎大家通过 [GitHub Issues](https://github.com/tonychen5577-tech/MotiWall/issues) 或发送邮件至 [`support@ansv.net`](mailto:support@ansv.net) 提供优质壁纸素材、物理仿真主题或创意 Idea！
 
 - **统一桌面画布**：同时支持 MP4 / WebM 视频壁纸、4K 静态壁纸与多选图片定时轮播，无缝切换无需重启。
 
