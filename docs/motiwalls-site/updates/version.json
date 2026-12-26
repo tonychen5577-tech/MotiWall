@@ -1,14 +1,14 @@
 {
-  "version": "2.0.5",
+  "version": "2.0.6",
   "minPatchVersion": "2.0.2",
-  "fileName": "MotiWall-Setup-v2.0.5-x64.exe",
-  "url": "https://dl.motiwalls.com/MotiWall-Setup-v2.0.5-x64.exe",
-  "fullFileName": "MotiWall-Setup-v2.0.5-x64.exe",
-  "fullUrl": "https://dl.motiwalls.com/MotiWall-Setup-v2.0.5-x64.exe",
-  "portableUrl": "https://dl.motiwalls.com/MotiWall-v2.0.5-win-x64.zip",
-  "patchUrl": "https://dl.motiwalls.com/MotiWall-patch-v2.0.5.zip",
-  "changelog_zh": "## MotiWall v2.0.5 (Native 全自研原生版)\n\n- 极速秒级热升级：增量升级包瘦身至 2.78 MB（较上版缩减 10 倍，跳过已内置的 4K 壁纸重复传输）\n- 右下角自绘更新弹窗：后台每 6 小时自动检测更新，不受 Win11 勿扰/系统通知开关限制，支持一键直达更新页\n- 静默托盘启动：首次运行显示任务栏纯图标引导卡片，确认后再关闭\n- 8 大行星 3D 场景、原生输入法聚焦、快捷书签防误删保护与完整配置持久化",
-  "changelog_en": "## MotiWall v2.0.5 (Native Clean-Room Core)\n\n- Ultra-Fast Patch Updates: Slimmed incremental patch package down to 2.78 MB (10x smaller by skipping already-bundled 4K wallpapers)\n- Custom Bottom-Right Update Toast: Background 6-hour update checks with a reliable WPF toast that bypasses Windows Focus Assist\n- Silent Tray Startup: First-run taskbar icon guide that stays visible until dismissed\n- 8-Planet 3D Orbital Resonance, native Windows IME support, Quick Bookmarks edit guard & full profile persistence",
-  "changelog": "## MotiWall v2.0.5 (Native 全自研原生版)\n\n- 极速秒级热升级：增量升级包瘦身至 2.78 MB（较上版缩减 10 倍，跳过已内置的 4K 壁纸重复传输）\n- 右下角自绘更新弹窗：后台每 6 小时自动检测更新，不受 Win11 勿扰/系统通知开关限制，支持一键直达更新页\n- 静默托盘启动：首次运行显示任务栏纯图标引导卡片，确认后再关闭\n- 8 大行星 3D 场景、原生输入法聚焦、快捷书签防误删保护与完整配置持久化",
-  "changelogEn": "## MotiWall v2.0.5 (Native Clean-Room Core)\n\n- Ultra-Fast Patch Updates: Slimmed incremental patch package down to 2.78 MB (10x smaller by skipping already-bundled 4K wallpapers)\n- Custom Bottom-Right Update Toast: Background 6-hour update checks with a reliable WPF toast that bypasses Windows Focus Assist\n- Silent Tray Startup: First-run taskbar icon guide that stays visible until dismissed\n- 8-Planet 3D Orbital Resonance, native Windows IME support, Quick Bookmarks edit guard & full profile persistence"
+  "fileName": "MotiWall-Setup-v2.0.6-x64.exe",
+  "url": "https://dl.motiwalls.com/MotiWall-Setup-v2.0.6-x64.exe",
+  "fullFileName": "MotiWall-Setup-v2.0.6-x64.exe",
+  "fullUrl": "https://dl.motiwalls.com/MotiWall-Setup-v2.0.6-x64.exe",
+  "portableUrl": "https://dl.motiwalls.com/MotiWall-v2.0.6-win-x64.zip",
+  "patchUrl": "https://dl.motiwalls.com/MotiWall-patch-v2.0.6.zip",
+  "changelog_zh": "## MotiWall v2.0.6 (Native 全自研原生版)\n\n- 本地壁纸库升级：内置 18 张 ANSV 精选 4K 静态壁纸现已直接展示在「本地壁纸库」中（带中英文标题与防误删保护，支持离线直接切换、设为工作台背景及加入背景轮播）\n- 极速秒级热升级：增量升级包仅 2.78 MB，后台每 6 小时自动检测更新并在右下角弹出自绘升级提示\n- 静默托盘启动、8 大行星 3D 场景、原生输入法聚焦与完整配置持久化",
+  "changelog_en": "## MotiWall v2.0.6 (Native Clean-Room Core)\n\n- Local Library Upgrade: All 18 bundled ANSV 4K static wallpapers are now displayed directly in the Local Wallpaper Library with localized titles and read-only protection for instant offline switching and slideshow use\n- Ultra-Fast Patch Updates: Slim 2.78 MB incremental patch package with 6-hour background checks and custom bottom-right update toast\n- Silent Tray Startup, 8-Planet 3D Orbital Resonance, native Windows IME support & full profile persistence",
+  "changelog": "## MotiWall v2.0.6 (Native 全自研原生版)\n\n- 本地壁纸库升级：内置 18 张 ANSV 精选 4K 静态壁纸现已直接展示在「本地壁纸库」中（带中英文标题与防误删保护，支持离线直接切换、设为工作台背景及加入背景轮播）\n- 极速秒级热升级：增量升级包仅 2.78 MB，后台每 6 小时自动检测更新并在右下角弹出自绘升级提示\n- 静默托盘启动、8 大行星 3D 场景、原生输入法聚焦与完整配置持久化",
+  "changelogEn": "## MotiWall v2.0.6 (Native Clean-Room Core)\n\n- Local Library Upgrade: All 18 bundled ANSV 4K static wallpapers are now displayed directly in the Local Wallpaper Library with localized titles and read-only protection for instant offline switching and slideshow use\n- Ultra-Fast Patch Updates: Slim 2.78 MB incremental patch package with 6-hour background checks and custom bottom-right update toast\n- Silent Tray Startup, 8-Planet 3D Orbital Resonance, native Windows IME support & full profile persistence"
 }
