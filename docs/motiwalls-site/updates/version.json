@@ -1,14 +1,14 @@
 {
-  "version": "2.0.8",
+  "version": "2.0.9",
   "minPatchVersion": "2.0.2",
-  "fileName": "MotiWall-Setup-v2.0.8-x64.exe",
-  "url": "https://dl.motiwalls.com/MotiWall-Setup-v2.0.8-x64.exe",
-  "fullFileName": "MotiWall-Setup-v2.0.8-x64.exe",
-  "fullUrl": "https://dl.motiwalls.com/MotiWall-Setup-v2.0.8-x64.exe",
-  "portableUrl": "https://dl.motiwalls.com/MotiWall-v2.0.8-win-x64.zip",
-  "patchUrl": "https://dl.motiwalls.com/MotiWall-patch-v2.0.8.zip",
-  "changelog_zh": "## MotiWall v2.0.8 (Native 全自研原生版)\n\n- 八大行星 3D 场景视觉升级：新增深空星云微光、多层次闪烁繁星与星芒、外围柯伊伯带尘埃，并放大行星与轨道整体比例\n- 3D 动态场景支持后台自动拉取更新：后续新增或优化 3D 场景将通过 motiwalls.com 远程热同步，无需每次升级客户端\n- 本地壁纸库置顶展示 4 个 LIVE 3D 与 18 张 ANSV 自制 4K 壁纸，增量包仅 2.78 MB",
-  "changelog_en": "## MotiWall v2.0.8 (Native Clean-Room Core)\n\n- 3D Orbital Resonance Visual Upgrade: Added deep-space nebula glow, multi-layered twinkling stars with diffraction glints, outer Kuiper belt dust, and larger planet proportions\n- Remote 3D Scenes Hot-Sync: Future 3D scene additions and visual refinements sync automatically from motiwalls.com without full client upgrades\n- Local Library keeps 4 LIVE 3D + 18 curated ANSV 4K wallpapers at the top, with 2.78 MB slim patch updates",
-  "changelog": "## MotiWall v2.0.8 (Native 全自研原生版)\n\n- 八大行星 3D 场景视觉升级：新增深空星云微光、多层次闪烁繁星与星芒、外围柯伊伯带尘埃，并放大行星与轨道整体比例\n- 3D 动态场景支持后台自动拉取更新：后续新增或优化 3D 场景将通过 motiwalls.com 远程热同步，无需每次升级客户端\n- 本地壁纸库置顶展示 4 个 LIVE 3D 与 18 张 ANSV 自制 4K 壁纸，增量包仅 2.78 MB",
-  "changelogEn": "## MotiWall v2.0.8 (Native Clean-Room Core)\n\n- 3D Orbital Resonance Visual Upgrade: Added deep-space nebula glow, multi-layered twinkling stars with diffraction glints, outer Kuiper belt dust, and larger planet proportions\n- Remote 3D Scenes Hot-Sync: Future 3D scene additions and visual refinements sync automatically from motiwalls.com without full client upgrades\n- Local Library keeps 4 LIVE 3D + 18 curated ANSV 4K wallpapers at the top, with 2.78 MB slim patch updates"
+  "fileName": "MotiWall-Setup-v2.0.9-x64.exe",
+  "url": "https://dl.motiwalls.com/MotiWall-Setup-v2.0.9-x64.exe",
+  "fullFileName": "MotiWall-Setup-v2.0.9-x64.exe",
+  "fullUrl": "https://dl.motiwalls.com/MotiWall-Setup-v2.0.9-x64.exe",
+  "portableUrl": "https://dl.motiwalls.com/MotiWall-v2.0.9-win-x64.zip",
+  "patchUrl": "https://dl.motiwalls.com/MotiWall-patch-v2.0.9.zip",
+  "changelog_zh": "## MotiWall v2.0.9 (Native 全自研原生版)\n\n- 月历与里程碑倒数日全面升级：新增上月/今天/下月翻页按钮、支持添加/删除多个自定义项目节点、点击日期快速添加里程碑、日历高亮圆点标记，以及临近 3 天/当天交付自动高亮提醒（支持 8 国语言与配置持久化）\n- 八大行星 3D 场景视觉升级（深空星云、多色闪烁繁星、柯伊伯带）与 3D 场景远程热同步\n- 极速增量升级包仅 2.78 MB",
+  "changelog_en": "## MotiWall v2.0.9 (Native Clean-Room Core)\n\n- Upgraded Monthly Calendar & Milestone Countdown: Added Prev/Today/Next month navigation, multi-milestone list management, click-any-date quick add, calendar dot markers, and 3-day/same-day alert highlights (8 languages + profile persistence)\n- Enhanced 3D Orbital Resonance (deep-space nebula, twinkling starfield, Kuiper belt) & Remote 3D Scenes Hot-Sync\n- Slim 2.78 MB incremental patch updates",
+  "changelog": "## MotiWall v2.0.9 (Native 全自研原生版)\n\n- 月历与里程碑倒数日全面升级：新增上月/今天/下月翻页按钮、支持添加/删除多个自定义项目节点、点击日期快速添加里程碑、日历高亮圆点标记，以及临近 3 天/当天交付自动高亮提醒（支持 8 国语言与配置持久化）\n- 八大行星 3D 场景视觉升级（深空星云、多色闪烁繁星、柯伊伯带）与 3D 场景远程热同步\n- 极速增量升级包仅 2.78 MB",
+  "changelogEn": "## MotiWall v2.0.9 (Native Clean-Room Core)\n\n- Upgraded Monthly Calendar & Milestone Countdown: Added Prev/Today/Next month navigation, multi-milestone list management, click-any-date quick add, calendar dot markers, and 3-day/same-day alert highlights (8 languages + profile persistence)\n- Enhanced 3D Orbital Resonance (deep-space nebula, twinkling starfield, Kuiper belt) & Remote 3D Scenes Hot-Sync\n- Slim 2.78 MB incremental patch updates"
 }
