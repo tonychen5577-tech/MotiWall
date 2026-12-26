@@ -19,7 +19,7 @@
     <a href="https://motiwalls.com/zh/changelog/">更新日志</a>
   </p>
 
-  <img src="docs/motiwalls-site/images/v2-desktop-zh.webp" alt="MotiWall 桌面工作台全景" width="100%" />
+  <img src="docs/github-assets/v2-desktop-zh.jpg" alt="MotiWall 桌面工作台全景" width="100%" />
 </div>
 
 ---
@@ -50,24 +50,24 @@
 <table>
   <tr>
     <td width="50%" align="center">
-      <img src="docs/motiwalls-site/images/v2-workbench-zh.webp" alt="工作台控制面板" width="100%" /><br />
+      <img src="docs/github-assets/v2-workbench-zh.png" alt="工作台控制面板" width="100%" /><br />
       <strong>「工作台」控制面板</strong><br />
       <sub>一键开关 9 大桌面组件、自定义主题强调色、轮播间隔与纯净看图</sub>
     </td>
     <td width="50%" align="center">
-      <img src="docs/motiwalls-site/images/v2-gallery-zh.webp" alt="本地与在线 4K 图库" width="100%" /><br />
+      <img src="docs/github-assets/v2-gallery-zh.png" alt="本地与在线 4K 图库" width="100%" /><br />
       <strong>「本地壁纸库」与「在线 4K 图库」</strong><br />
       <sub>内置 18 张 ANSV 4K 精选 + Bing 每日 4K / Wallhaven / 360 高清图库</sub>
     </td>
   </tr>
   <tr>
     <td width="50%" align="center">
-      <img src="docs/motiwalls-site/images/v2-settings-zh.webp" alt="系统设置与智能休眠" width="100%" /><br />
+      <img src="docs/github-assets/v2-settings-zh.png" alt="系统设置与智能休眠" width="100%" /><br />
       <strong>系统设置与全屏智能休眠</strong><br />
       <sub>8 国语言热切换、开机静默启动、全屏/游戏自动暂停与一键检查更新</sub>
     </td>
     <td width="50%" align="center">
-      <img src="docs/motiwalls-site/images/showcase-notes.webp" alt="桌面工作台组件" width="100%" /><br />
+      <img src="docs/github-assets/showcase-notes.png" alt="桌面工作台组件" width="100%" /><br />
       <strong>持久化桌面效率组件</strong><br />
       <sub>桌面便签、待办清单、番茄钟、月历倒数日与快捷书签栏</sub>
     </td>
@@ -83,24 +83,24 @@
 <table>
   <tr>
     <td width="50%" align="center">
-      <img src="docs/motiwalls-site/images/live-earth.webp" alt="3D 地球与磁层" width="100%" /><br />
+      <img src="docs/github-assets/live-earth.gif" alt="3D 地球与磁层" width="100%" /><br />
       <strong>3D 地球与磁层</strong><br />
       <sub>实时偶极子磁感线与太阳风粒子流仿真</sub>
     </td>
     <td width="50%" align="center">
-      <img src="docs/motiwalls-site/images/live-wave.webp" alt="深海流体粒子波" width="100%" /><br />
+      <img src="docs/github-assets/live-wave.gif" alt="深海流体粒子波" width="100%" /><br />
       <strong>深海流体粒子波</strong><br />
       <sub>随桌面鼠标移动产生细腻波纹响应的双源谐波干涉场</sub>
     </td>
   </tr>
   <tr>
     <td width="50%" align="center">
-      <img src="docs/motiwalls-site/images/live-lorenz.webp" alt="洛伦兹混沌吸引子" width="100%" /><br />
+      <img src="docs/github-assets/live-lorenz.gif" alt="洛伦兹混沌吸引子" width="100%" /><br />
       <strong>洛伦兹混沌吸引子</strong><br />
       <sub>基于 RK4 数值积分实时演算的发光混沌相空间轨迹</sub>
     </td>
     <td width="50%" align="center">
-      <img src="docs/motiwalls-site/images/live-orbit.webp" alt="3D 行星轨道共振" width="100%" /><br />
+      <img src="docs/github-assets/live-orbit.gif" alt="3D 行星轨道共振" width="100%" /><br />
       <strong>3D 行星轨道共振</strong><br />
       <sub>8 大行星暗夜星系引力共振仿真，含小行星带与视差交互</sub>
     </td>
@@ -130,11 +130,11 @@
 <table>
   <tr>
     <td width="50%" align="center">
-      <img src="docs/motiwalls-site/images/showcase-converter.webp" alt="29 项电磁工程单位换算" width="100%" /><br />
+      <img src="docs/github-assets/showcase-converter.png" alt="29 项电磁工程单位换算" width="100%" /><br />
       <sub>29 项电机与电磁工程单位换算</sub>
     </td>
     <td width="50%" align="center">
-      <img src="docs/motiwalls-site/images/showcase-fx.webp" alt="实时汇率与仿真守望" width="100%" /><br />
+      <img src="docs/github-assets/showcase-fx.png" alt="实时汇率与仿真守望" width="100%" /><br />
       <sub>实时汇率与求解器进程守望</sub>
     </td>
   </tr>

@@ -19,7 +19,7 @@
     <a href="https://motiwalls.com/changelog/">Changelog</a>
   </p>
 
-  <img src="docs/motiwalls-site/images/v2-desktop-en.webp" alt="MotiWall Desktop Hub Panorama" width="100%" />
+  <img src="docs/github-assets/v2-desktop-en.jpg" alt="MotiWall Desktop Hub Panorama" width="100%" />
 </div>
 
 ---
@@ -50,24 +50,24 @@ Self-contained native executable — **no external .NET runtime installation req
 <table>
   <tr>
     <td width="50%" align="center">
-      <img src="docs/motiwalls-site/images/v2-workbench-en.webp" alt="Workbench Control Panel" width="100%" /><br />
+      <img src="docs/github-assets/v2-workbench-en.png" alt="Workbench Control Panel" width="100%" /><br />
       <strong>Workbench Control Panel</strong><br />
       <sub>Toggle 9 desktop modules, theme accent colors, slideshow intervals &amp; pure view</sub>
     </td>
     <td width="50%" align="center">
-      <img src="docs/motiwalls-site/images/v2-gallery-en.webp" alt="4K Online &amp; Local Gallery" width="100%" /><br />
+      <img src="docs/github-assets/v2-gallery-en.png" alt="4K Online &amp; Local Gallery" width="100%" /><br />
       <strong>Local Library &amp; Online 4K Gallery</strong><br />
       <sub>18 bundled 4K wallpapers + ANSV Lab, Bing 4K, Wallhaven &amp; 360 curated feeds</sub>
     </td>
   </tr>
   <tr>
     <td width="50%" align="center">
-      <img src="docs/motiwalls-site/images/v2-settings-en.webp" alt="Settings &amp; Smart Pause" width="100%" /><br />
+      <img src="docs/github-assets/v2-settings-en.png" alt="Settings &amp; Smart Pause" width="100%" /><br />
       <strong>System Settings &amp; Auto-Pause</strong><br />
       <sub>Auto-start, 8-language hot-switch, fullscreen/game auto-pause &amp; one-click updates</sub>
     </td>
     <td width="50%" align="center">
-      <img src="docs/motiwalls-site/images/showcase-notes-en.webp" alt="Desktop Hub Widgets" width="100%" /><br />
+      <img src="docs/github-assets/showcase-notes-en.png" alt="Desktop Hub Widgets" width="100%" /><br />
       <strong>Persistent Engineering Widgets</strong><br />
       <sub>Sticky notes, todo checklists, Pomodoro timer, calendar &amp; quick bookmarks</sub>
     </td>
@@ -83,24 +83,24 @@ Built-in WebGL / RK4 physics scenes rendered smoothly behind your desktop icons 
 <table>
   <tr>
     <td width="50%" align="center">
-      <img src="docs/motiwalls-site/images/live-earth.webp" alt="3D Earth Magnetosphere" width="100%" /><br />
+      <img src="docs/github-assets/live-earth.gif" alt="3D Earth Magnetosphere" width="100%" /><br />
       <strong>3D Earth &amp; Magnetosphere</strong><br />
       <sub>Real-time dipole magnetic field lines &amp; solar wind particles</sub>
     </td>
     <td width="50%" align="center">
-      <img src="docs/motiwalls-site/images/live-wave.webp" alt="Deep-Sea Fluid Particle Wave" width="100%" /><br />
+      <img src="docs/github-assets/live-wave.gif" alt="Deep-Sea Fluid Particle Wave" width="100%" /><br />
       <strong>Deep-Sea Fluid Particle Wave</strong><br />
       <sub>Coherent harmonic wave field responding to cursor motion</sub>
     </td>
   </tr>
   <tr>
     <td width="50%" align="center">
-      <img src="docs/motiwalls-site/images/live-lorenz.webp" alt="Lorenz Chaotic Attractor" width="100%" /><br />
+      <img src="docs/github-assets/live-lorenz.gif" alt="Lorenz Chaotic Attractor" width="100%" /><br />
       <strong>Lorenz Chaotic Attractor</strong><br />
       <sub>Continuous RK4 integration of glowing phase-space trajectories</sub>
     </td>
     <td width="50%" align="center">
-      <img src="docs/motiwalls-site/images/live-orbit.webp" alt="3D Orbital Resonance" width="100%" /><br />
+      <img src="docs/github-assets/live-orbit.gif" alt="3D Orbital Resonance" width="100%" /><br />
       <strong>3D Orbital Resonance</strong><br />
       <sub>8-planet dark-space gravitational resonance with asteroid belt &amp; parallax</sub>
     </td>
@@ -130,11 +130,11 @@ Built-in WebGL / RK4 physics scenes rendered smoothly behind your desktop icons 
 <table>
   <tr>
     <td width="50%" align="center">
-      <img src="docs/motiwalls-site/images/showcase-converter-en.webp" alt="29 EM Unit Conversions" width="100%" /><br />
+      <img src="docs/github-assets/showcase-converter-en.png" alt="29 EM Unit Conversions" width="100%" /><br />
       <sub>29 Motor &amp; Electromagnetic Unit Conversions</sub>
     </td>
     <td width="50%" align="center">
-      <img src="docs/motiwalls-site/images/showcase-fx-en.webp" alt="Live FX Rates &amp; Telemetry" width="100%" /><br />
+      <img src="docs/github-assets/showcase-fx-en.png" alt="Live FX Rates &amp; Telemetry" width="100%" /><br />
       <sub>Live FX Rates &amp; Solver Process Watcher</sub>
     </td>
   </tr>
