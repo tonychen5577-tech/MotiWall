@@ -1,41 +1,137 @@
-# MotiWall — 全自研原生 Windows 动态壁纸与工程师桌面工作台
+<div align="center">
+  <img src="docs/motiwalls-site/images/logo.png" alt="MotiWall Logo" width="88" />
+  <h1>MotiWall</h1>
+  <p><strong>100% 全自研单进程原生 Windows 10 / 11 动态壁纸引擎与工程师桌面工作台</strong></p>
 
-**MotiWall v2.0.6** 是由 **ANSV.NET** 推出的免费、纯净、全自研单进程原生 Windows 10/11 动态壁纸引擎与工程师桌面工作台。
+  <p>
+    <a href="https://github.com/tonychen5577-tech/MotiWall/releases/latest"><img src="https://img.shields.io/badge/版本-v2.0.6-0f172a?style=flat-square" alt="Version v2.0.6" /></a>
+    <img src="https://img.shields.io/badge/系统-Windows%2010%20%2F%2011%20x64-2563eb?style=flat-square" alt="Windows 10/11 x64" />
+    <img src="https://img.shields.io/badge/语言-8%20国语言热切换-059669?style=flat-square" alt="8 Languages" />
+    <img src="https://img.shields.io/badge/运行环境-免配置自包含-7c3aed?style=flat-square" alt="Self-Contained" />
+    <a href="https://motiwalls.com/zh/"><img src="https://img.shields.io/badge/官网-motiwalls.com-ea580c?style=flat-square" alt="Website" /></a>
+  </p>
 
-[简体中文](README.zh-CN.md) | [English](README.md) | [官方网站 (motiwalls.com)](https://motiwalls.com/zh/)
+  <p>
+    <strong>简体中文</strong> |
+    <a href="README.md">English</a> |
+    <a href="https://motiwalls.com/zh/">官方网站</a> |
+    <a href="https://motiwalls.com/zh/wallpapers/">4K 壁纸库</a> |
+    <a href="https://motiwalls.com/zh/changelog/">更新日志</a>
+  </p>
+
+  <img src="docs/motiwalls-site/images/v2-desktop-zh.webp" alt="MotiWall 桌面工作台全景" width="100%" />
+</div>
 
 ---
 
 ## 下载 v2.0.6（Windows 10 / 11 64位）
 
-- **标准安装包（推荐 · 自包含运行环境）**：[`MotiWall-Setup-v2.0.6-x64.exe` (82.4 MB)](https://dl.motiwalls.com/MotiWall-Setup-v2.0.6-x64.exe)
-- **绿色便携免安装版（自包含运行环境）**：[`MotiWall-v2.0.6-win-x64.zip` (104.3 MB)](https://dl.motiwalls.com/MotiWall-v2.0.6-win-x64.zip)
-- **GitHub 发布页**：[查看最新版本](https://github.com/tonychen5577-tech/MotiWall/releases/latest)
+均已内置自包含运行库，**开箱即用，无需额外安装 .NET 环境**。
 
-*(均已内置自包含运行库，开箱即用，无需额外安装 .NET 环境。)*
+| 版本 | 体积 | 说明 | 下载链接 |
+| :--- | :--- | :--- | :--- |
+| **标准安装包** *（推荐）* | `82.4 MB` | 标准安装向导，支持开始菜单、开机自启与自动增量更新 | [MotiWall-Setup-v2.0.6-x64.exe](https://dl.motiwalls.com/MotiWall-Setup-v2.0.6-x64.exe) |
+| **绿色便携免安装版** | `104.3 MB` | 解压即用，不写入系统安装目录 | [MotiWall-v2.0.6-win-x64.zip](https://dl.motiwalls.com/MotiWall-v2.0.6-win-x64.zip) |
+| **GitHub 发布页** | — | 历史版本与完整发行说明 | [查看最新版本](https://github.com/tonychen5577-tech/MotiWall/releases/latest) |
 
 ---
 
-## 核心特性
+## v2.0.6 最新更新亮点
 
-- **100% 全自研单进程原生内核**：原生适配 Windows 10 与 Windows 11（含 24H2 / Build 26100+），全屏运行 CAD、仿真求解器或游戏时自动休眠释放资源。
-- **统一桌面画布**：在同一 Desktop Hub 画布中无缝切换 3 大实时 WebGL/RK4 物理场景（3D 地球磁感线、双源相干波、洛伦兹吸引子）、35+ 云端 4K 壁纸、本地多选定时轮播与 MP4/WebM 视频壁纸。
-- **9 大可自定义桌面工作台组件**：
-  1. 双时区时钟与实时天气
-  2. 免管理员权限 CPU/GPU 温度与负载监控、内存、磁盘 I/O 与多网卡网速遥测
-  3. ANSV 仿真/编译守望（MATLAB / Maxwell / Fluent / COMSOL / HFSS / MAPDL / Python / MSBuild）+ 29 项电机/电磁工程单位换算与实时汇率
-  4. 本地持久化桌面便签与待办清单
-  5. 系统音乐控制（SMTC）与 32 频段 WASAPI 实时音频频谱
-  6. 专注番茄钟（25m / 5m / 45m）
-  7. 月历与里程碑倒数日
-  8. 自定义快捷书签栏
-  9. 多语言每日工程格言
-- **静默纯净交互**：右下角扩展设置按钮平时自动隐身，悬停浮现；支持一键「纯净看图」收起所有组件。
-- **8 国语言免重启实时热切换**：支持 `简体中文`、`繁體中文`、`English`、`日本語`、`한국어`、`Deutsch`、`Français`、`Español` 即时切换。
+- **内置 18 张 4K 静态壁纸直达「本地壁纸库」**：内置 ANSV 精选 4K 壁纸现已直接展示在本地壁纸库中，自动匹配中英文标题并支持只读防误删保护，离线即可直接切换、设为工作台背景或加入背景轮播。
+- **2.78 MB 极速增量热升级**：增量包自动跳过不变的内置 4K 大图，体积较旧版缩减约 10 倍，几秒完成更新。
+- **右下角自绘升级提示弹窗**：后台每 6 小时自动检测更新，自绘深色 WPF 弹窗不受 Win11 勿扰模式或系统通知折叠限制。
+- **静默托盘启动与原生输入法优化**：启动后静默驻留右下角托盘（首次安装带任务栏纯图标引导），并修复中文拼音输入法在桌面便签/书签中的候选框焦点问题。
+
+---
+
+## 界面实拍展示
+
+<table>
+  <tr>
+    <td width="50%" align="center">
+      <img src="docs/motiwalls-site/images/v2-workbench-zh.webp" alt="工作台控制面板" width="100%" /><br />
+      <strong>「工作台」控制面板</strong><br />
+      <sub>一键开关 9 大桌面组件、自定义主题强调色、轮播间隔与纯净看图</sub>
+    </td>
+    <td width="50%" align="center">
+      <img src="docs/motiwalls-site/images/v2-gallery-zh.webp" alt="本地与在线 4K 图库" width="100%" /><br />
+      <strong>「本地壁纸库」与「在线 4K 图库」</strong><br />
+      <sub>内置 18 张 ANSV 4K 精选 + Bing 每日 4K / Wallhaven / 360 高清图库</sub>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" align="center">
+      <img src="docs/motiwalls-site/images/v2-settings-zh.webp" alt="系统设置与智能休眠" width="100%" /><br />
+      <strong>系统设置与全屏智能休眠</strong><br />
+      <sub>8 国语言热切换、开机静默启动、全屏/游戏自动暂停与一键检查更新</sub>
+    </td>
+    <td width="50%" align="center">
+      <img src="docs/motiwalls-site/images/showcase-notes.webp" alt="桌面工作台组件" width="100%" /><br />
+      <strong>持久化桌面效率组件</strong><br />
+      <sub>桌面便签、待办清单、番茄钟、月历倒数日与快捷书签栏</sub>
+    </td>
+  </tr>
+</table>
+
+---
+
+## 4 大实时 3D 物理动态场景（LIVE 3D）
+
+内置 WebGL / RK4 物理仿真壁纸，在桌面图标底层丝滑运行；当全屏运行 CAD、仿真求解器或游戏时自动休眠释放 GPU/CPU：
+
+| 3D 地球与磁层 | 深海流体粒子波 | 洛伦兹混沌吸引子 |
+| :---: | :---: | :---: |
+| <img src="docs/motiwalls-site/images/live-earth.webp" alt="3D 地球与磁层" width="260" /> | <img src="docs/motiwalls-site/images/live-wave.webp" alt="深海流体粒子波" width="260" /> | <img src="docs/motiwalls-site/images/live-lorenz.webp" alt="洛伦兹混沌吸引子" width="260" /> |
+
+- **新增「3D 行星轨道共振」**：8 大行星暗夜星系轨道共振实时渲染。
+- **统一桌面画布**：同时支持 MP4 / WebM 视频壁纸、4K 静态壁纸与多选图片定时轮播，无缝切换无需重启。
+
+---
+
+## 9 大可自定义工程师桌面组件
+
+1. **双时区时钟与实时天气** — 支持本地与第二时区同步显示及城市实时天气。
+2. **免管理员硬件遥测** — 无需 UAC 提权即可实时监测 CPU/GPU 温度与负载、内存、磁盘 I/O 及多网卡上传/下载网速。
+3. **ANSV 仿真/编译守望与工程工具箱** — 自动守望 `MATLAB`、`Ansys Maxwell`、`Fluent`、`COMSOL`、`HFSS`、`MAPDL`、`Python` 与 `MSBuild` 进程状态，内置 **29 项电机/电磁工程单位换算** 与 **实时汇率**。
+4. **本地持久化桌面便签与待办清单** — 配置与内容独立保存在本地，跨版本升级不丢失。
+5. **系统音乐控制（SMTC）与 32 频段音频频谱** — 基于 WASAPI Loopback 的实时音频频谱律动。
+6. **专注番茄钟** — 内置 `25m / 5m / 45m` 专注节奏。
+7. **月历与里程碑倒数日** — 关键节点与项目交付倒计时一目了然。
+8. **自定义快捷书签栏** — 支持高频网页/工具直达，带「编辑/完成」锁定开关防误删。
+9. **多语言每日工程格言** — 配合右下角悬停按钮与「一键纯净看图」，随时隐藏全部组件专注壁纸本身。
+
+<table>
+  <tr>
+    <td width="50%" align="center">
+      <img src="docs/motiwalls-site/images/showcase-converter.webp" alt="29 项电磁工程单位换算" width="100%" /><br />
+      <sub>29 项电机与电磁工程单位换算</sub>
+    </td>
+    <td width="50%" align="center">
+      <img src="docs/motiwalls-site/images/showcase-fx.webp" alt="实时汇率与仿真守望" width="100%" /><br />
+      <sub>实时汇率与求解器进程守望</sub>
+    </td>
+  </tr>
+</table>
+
+---
+
+## 8 国语言免重启实时热切换
+
+| 语言 | 代码 | 支持状态 |
+| :--- | :--- | :--- |
+| 简体中文 | `zh-CN` | 完整支持 |
+| 繁體中文 | `zh-TW` | 完整支持 |
+| English | `en` | 完整支持 |
+| 日本語 | `ja` | 完整支持 |
+| 한국어 | `ko` | 完整支持 |
+| Deutsch | `de` | 完整支持 |
+| Français | `fr` | 完整支持 |
+| Español | `es` | 完整支持 |
 
 ---
 
 ## 版权与使用说明
 
-© 2026–2027 ANSV.NET (Tony Chen). 保留所有权利。  
+© 2026–2027 **ANSV.NET** (Tony Chen). 保留所有权利。  
 本软件以免费闭源形式发布，仅供个人与工程桌面使用；未经授权禁止二次打包商用或转售内置素材。

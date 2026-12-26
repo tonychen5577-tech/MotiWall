@@ -1,41 +1,139 @@
-# MotiWall — Native Dynamic Wallpaper & Engineering Desktop Workbench
+<div align="center">
+  <img src="docs/motiwalls-site/images/logo.png" alt="MotiWall Logo" width="88" />
+  <h1>MotiWall</h1>
+  <p><strong>100% Native Single-Process Dynamic Wallpaper Engine &amp; Engineering Desktop Workbench for Windows 10 / 11</strong></p>
 
-**MotiWall v2.0.6** is a free, lightweight, single-process native Windows 10/11 dynamic wallpaper engine and engineering desktop workbench developed by **ANSV.NET**.
+  <p>
+    <a href="https://github.com/tonychen5577-tech/MotiWall/releases/latest"><img src="https://img.shields.io/badge/Version-v2.0.6-0f172a?style=flat-square" alt="Version v2.0.6" /></a>
+    <img src="https://img.shields.io/badge/Platform-Windows%2010%20%2F%2011%20x64-2563eb?style=flat-square" alt="Windows 10/11 x64" />
+    <img src="https://img.shields.io/badge/Languages-8%20Live%20Switch-059669?style=flat-square" alt="8 Languages" />
+    <img src="https://img.shields.io/badge/Runtime-Self--Contained-7c3aed?style=flat-square" alt="Self-Contained" />
+    <a href="https://motiwalls.com/"><img src="https://img.shields.io/badge/Website-motiwalls.com-ea580c?style=flat-square" alt="Website" /></a>
+  </p>
 
-[English](README.md) | [简体中文](README.zh-CN.md) | [Official Website (motiwalls.com)](https://motiwalls.com/)
+  <p>
+    <strong>English</strong> |
+    <a href="README.zh-CN.md">简体中文</a> |
+    <a href="https://motiwalls.com/">Official Website</a> |
+    <a href="https://motiwalls.com/wallpapers/">4K Wallpapers</a> |
+    <a href="https://motiwalls.com/changelog/">Changelog</a>
+  </p>
+
+  <img src="docs/motiwalls-site/images/v2-desktop-en.webp" alt="MotiWall Desktop Hub Panorama" width="100%" />
+</div>
 
 ---
 
 ## Download v2.0.6 (Windows 10 / 11 x64)
 
-- **Standard Installer (Recommended, Self-Contained)**: [`MotiWall-Setup-v2.0.6-x64.exe` (82.4 MB)](https://dl.motiwalls.com/MotiWall-Setup-v2.0.6-x64.exe)
-- **Zero-Install Portable ZIP (Self-Contained)**: [`MotiWall-v2.0.6-win-x64.zip` (104.3 MB)](https://dl.motiwalls.com/MotiWall-v2.0.6-win-x64.zip)
-- **GitHub Releases**: [Latest Release](https://github.com/tonychen5577-tech/MotiWall/releases/latest)
+Self-contained native executable — **no external .NET runtime installation required**.
 
-*(No external .NET runtime installation required.)*
-
----
-
-## Key Features
-
-- **100% Native Single-Process Core**: Built natively for Windows 10 & Windows 11 (including 24H2 / Build 26100+), with fullscreen auto-pause when running CAD, FEA/CFD solvers, or games.
-- **Unified Desktop Canvas**: Seamlessly switch between 3 real-time WebGL/RK4 physics scenes (3D Earth Magnetosphere, Dual-Source Wave, Lorenz Attractor), 35+ cloud 4K wallpapers, local multi-select slideshows, and MP4/WebM video loops.
-- **9 Customizable Desktop Hub Modules**:
-  1. Dual-Timezone Clock & Live Weather
-  2. Non-Admin CPU/GPU Temperature, RAM, Disk I/O & Multi-NIC Telemetry
-  3. ANSV Solver/Build Watcher (MATLAB, Maxwell, Fluent, COMSOL, HFSS, MAPDL, Python, MSBuild) + 29 Motor/EM Unit Conversions & Live FX Rates
-  4. Persistent Sticky Notes & Todo Checklist
-  5. Music Controls (SMTC) & 32-Band WASAPI Audio Spectrum
-  6. Focus Pomodoro Timer (25m / 5m / 45m)
-  7. Monthly Calendar & Milestone Countdown
-  8. Custom Quick Bookmarks Bar
-  9. Multi-Language Daily Engineering Quotes
-- **Distraction-Free Pure View**: Auto-hiding bottom-right quick settings button + 1-click Pure View mode to hide all widgets.
-- **8-Language Live Switching**: Instant hot-switching across `English`, `简体中文`, `繁體中文`, `日本語`, `한국어`, `Deutsch`, `Français`, and `Español`.
+| Edition | Size | Description | Download |
+| :--- | :--- | :--- | :--- |
+| **Standard Installer** *(Recommended)* | `82.4 MB` | Clean Windows installer with Start Menu &amp; auto-update support | [MotiWall-Setup-v2.0.6-x64.exe](https://dl.motiwalls.com/MotiWall-Setup-v2.0.6-x64.exe) |
+| **Portable ZIP** | `104.3 MB` | Zero-install archive, extract and run anywhere | [MotiWall-v2.0.6-win-x64.zip](https://dl.motiwalls.com/MotiWall-v2.0.6-win-x64.zip) |
+| **GitHub Releases** | — | All historical releases &amp; checksums | [Latest Release](https://github.com/tonychen5577-tech/MotiWall/releases/latest) |
 
 ---
 
-## License & Copyright
+## What's New in v2.0.6
 
-© 2026–2027 ANSV.NET (Tony Chen). All Rights Reserved.  
+- **Bundled 4K Wallpapers in Local Library**: All **18 curated ANSV 4K static wallpapers** now appear directly inside the Local Wallpaper Library with localized titles and read-only protection — ready for instant offline switching, Hub background setup, and multi-image slideshows.
+- **Ultra-Fast 2.78 MB Incremental Patches**: Patch updates skip immutable bundled 4K assets, cutting hot-update downloads by ~10×.
+- **Custom Bottom-Right Update Toast**: 6-hour background update checks display a clean dark WPF toast that bypasses Windows Focus Assist.
+- **Silent Tray Startup &amp; IME Fix**: Starts quietly in the system tray (with a one-time dismissible taskbar icon guide), plus native Windows IME composition support in Desktop Hub inputs and Quick Bookmarks edit protection.
+
+---
+
+## Interface Showcase
+
+<table>
+  <tr>
+    <td width="50%" align="center">
+      <img src="docs/motiwalls-site/images/v2-workbench-en.webp" alt="Workbench Control Panel" width="100%" /><br />
+      <strong>Workbench Control Panel</strong><br />
+      <sub>Toggle 9 desktop modules, theme accent colors, slideshow intervals &amp; pure view</sub>
+    </td>
+    <td width="50%" align="center">
+      <img src="docs/motiwalls-site/images/v2-gallery-en.webp" alt="4K Online &amp; Local Gallery" width="100%" /><br />
+      <strong>Local Library &amp; Online 4K Gallery</strong><br />
+      <sub>18 bundled 4K wallpapers + ANSV Lab, Bing 4K, Wallhaven &amp; 360 curated feeds</sub>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" align="center">
+      <img src="docs/motiwalls-site/images/v2-settings-en.webp" alt="Settings &amp; Smart Pause" width="100%" /><br />
+      <strong>System Settings &amp; Auto-Pause</strong><br />
+      <sub>Auto-start, 8-language hot-switch, fullscreen/game auto-pause &amp; one-click updates</sub>
+    </td>
+    <td width="50%" align="center">
+      <img src="docs/motiwalls-site/images/showcase-notes-en.webp" alt="Desktop Hub Widgets" width="100%" /><br />
+      <strong>Persistent Engineering Widgets</strong><br />
+      <sub>Sticky notes, todo checklists, Pomodoro timer, calendar &amp; quick bookmarks</sub>
+    </td>
+  </tr>
+</table>
+
+---
+
+## 4 Real-Time 3D Physics Scenes (LIVE 3D)
+
+Built-in WebGL / RK4 physics scenes rendered smoothly behind your desktop icons and automatically paused when fullscreen CAD, solvers, or games are active:
+
+| 3D Earth Magnetosphere | Deep-Sea Fluid Particle Wave | Lorenz Chaotic Attractor |
+| :---: | :---: | :---: |
+| <img src="docs/motiwalls-site/images/live-earth.webp" alt="3D Earth Magnetosphere" width="260" /> | <img src="docs/motiwalls-site/images/live-wave.webp" alt="Deep-Sea Fluid Particle Wave" width="260" /> | <img src="docs/motiwalls-site/images/live-lorenz.webp" alt="Lorenz Chaotic Attractor" width="260" /> |
+
+- **Plus `3D Orbital Resonance`**: An 8-planet dark-space gravitational resonance simulation with elliptical orbits and subtle parallax.
+- **Unified Canvas**: Also supports MP4/WebM video loops, 4K static images, and customizable multi-image slideshows without restarting the engine.
+
+---
+
+## 9 Engineering Desktop Hub Modules
+
+1. **Dual-Timezone Clock &amp; Live Weather** — Local + secondary timezone clock with real-time city weather.
+2. **Non-Admin Hardware Telemetry** — CPU/GPU temperature &amp; load, RAM usage, disk I/O, and multi-NIC upload/download speed without requiring UAC elevation.
+3. **ANSV Solver/Build Watcher &amp; Engineering Toolkit** — Monitors running `MATLAB`, `Ansys Maxwell`, `Fluent`, `COMSOL`, `HFSS`, `MAPDL`, `Python`, and `MSBuild` processes, plus **29 motor/electromagnetic unit conversions** and **live FX rates**.
+4. **Persistent Sticky Notes &amp; Todo Checklist** — Auto-saved locally across updates and restarts.
+5. **Music Controls (SMTC) &amp; 32-Band Audio Spectrum** — Real-time WASAPI loopback visualizer synced with Windows media playback.
+6. **Focus Pomodoro Timer** — Built-in `25m / 5m / 45m` presets for deep work.
+7. **Monthly Calendar &amp; Milestone Countdown** — Track deadlines and project milestones right on your desktop.
+8. **Custom Quick Bookmarks Bar** — One-click project/web links with Edit/Done lock protection against accidental deletion.
+9. **Daily Engineering Quotes** — Localized daily inspiration with **1-click Pure View** to hide all widgets when you want an unobstructed wallpaper.
+
+<table>
+  <tr>
+    <td width="50%" align="center">
+      <img src="docs/motiwalls-site/images/showcase-converter-en.webp" alt="29 EM Unit Conversions" width="100%" /><br />
+      <sub>29 Motor &amp; Electromagnetic Unit Conversions</sub>
+    </td>
+    <td width="50%" align="center">
+      <img src="docs/motiwalls-site/images/showcase-fx-en.webp" alt="Live FX Rates &amp; Telemetry" width="100%" /><br />
+      <sub>Live FX Rates &amp; Solver Process Watcher</sub>
+    </td>
+  </tr>
+</table>
+
+---
+
+## 8-Language Live Hot-Switching
+
+Switch UI and Desktop Hub languages instantly without restarting:
+
+| Language | Code | Status |
+| :--- | :--- | :--- |
+| English | `en` | Full Support |
+| 简体中文 | `zh-CN` | Full Support |
+| 繁體中文 | `zh-TW` | Full Support |
+| 日本語 | `ja` | Full Support |
+| 한국어 | `ko` | Full Support |
+| Deutsch | `de` | Full Support |
+| Français | `fr` | Full Support |
+| Español | `es` | Full Support |
+
+---
+
+## License &amp; Copyright
+
+© 2026–2027 **ANSV.NET** (Tony Chen). All Rights Reserved.  
 MotiWall is distributed as free closed-source software for personal and engineering desktop use. Commercial redistribution or repackaging of bundled assets is prohibited without permission.
