@@ -1,15 +1,15 @@
 # MotiWall — Native Dynamic Wallpaper & Engineering Desktop Workbench
 
-**MotiWall v2.0.3** is a free, lightweight, single-process native Windows 10/11 dynamic wallpaper engine and engineering desktop workbench developed by **ANSV.NET**.
+**MotiWall v2.0.4** is a free, lightweight, single-process native Windows 10/11 dynamic wallpaper engine and engineering desktop workbench developed by **ANSV.NET**.
 
 [English](README.md) | [简体中文](README.zh-CN.md) | [Official Website (motiwalls.com)](https://motiwalls.com/)
 
 ---
 
-## Download v2.0.3 (Windows 10 / 11 x64)
+## Download v2.0.4 (Windows 10 / 11 x64)
 
-- **Standard Installer (Recommended, Self-Contained)**: [`MotiWall-Setup-v2.0.3-x64.exe` (82.4 MB)](https://dl.motiwalls.com/MotiWall-Setup-v2.0.3-x64.exe)
-- **Zero-Install Portable ZIP (Self-Contained)**: [`MotiWall-v2.0.3-win-x64.zip` (104.3 MB)](https://dl.motiwalls.com/MotiWall-v2.0.3-win-x64.zip)
+- **Standard Installer (Recommended, Self-Contained)**: [`MotiWall-Setup-v2.0.4-x64.exe` (82.4 MB)](https://dl.motiwalls.com/MotiWall-Setup-v2.0.4-x64.exe)
+- **Zero-Install Portable ZIP (Self-Contained)**: [`MotiWall-v2.0.4-win-x64.zip` (104.3 MB)](https://dl.motiwalls.com/MotiWall-v2.0.4-win-x64.zip)
 - **GitHub Releases**: [Latest Release](https://github.com/tonychen5577-tech/MotiWall/releases/latest)
 
 *(No external .NET runtime installation required.)*
