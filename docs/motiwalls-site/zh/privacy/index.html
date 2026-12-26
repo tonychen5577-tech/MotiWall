@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>隐私政策 — MotiWall | ANSV.NET</title>
+  <meta name="description" content="MotiWall 桌面工作台与动态壁纸引擎及 motiwalls.com 官网隐私政策说明。" />
+  <link rel="canonical" href="https://motiwalls.com/zh/privacy/" />
+  <link rel="alternate" hreflang="zh-CN" href="https://motiwalls.com/zh/privacy/" />
+  <link rel="alternate" hreflang="en" href="https://motiwalls.com/privacy/" />
+  <link rel="icon" href="/favicon.ico" sizes="any" />
+  <link rel="icon" type="image/png" sizes="96x96" href="/images/logo.png" />
+  <style>
+    :root { --bg: #f3f4f6; --surface: #ffffff; --ink: #111827; --muted: #4b5563; --line: #d1d5db; --accent: #ea580c; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Microsoft YaHei", sans-serif; background: var(--bg); color: var(--ink); line-height: 1.7; }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; letter-spacing: 0.06em; }
+    .container { max-width: 920px; margin: 0 auto; padding: 0 24px; }
+    header { border-bottom: 1px solid var(--line); background: rgba(243, 244, 246, 0.92); backdrop-filter: blur(10px); position: sticky; top: 0; z-index: 20; }
+    .nav { display: flex; align-items: center; justify-content: space-between; min-height: 60px; padding: 8px 0; gap: 16px; }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 15px; color: var(--ink); text-decoration: none; white-space: nowrap; }
+    .brand img { width: 26px; height: 26px; border-radius: 6px; }
+    .brand-tag { font-size: 11px; padding: 2px 8px; border: 1px solid var(--accent); color: var(--accent); border-radius: 4px; }
+    .nav-links { display: flex; gap: 18px; flex-wrap: wrap; align-items: center; font-size: 14px; }
+    .nav-links a { color: var(--muted); text-decoration: none; }
+    .nav-links a:hover { color: var(--ink); }
+    .lang-switch { display: inline-flex; border: 1px solid var(--line); border-radius: 6px; overflow: hidden; font-size: 12px; font-weight: 600; background: var(--surface); }
+    .lang-switch a { padding: 4px 10px; text-decoration: none; color: var(--muted); }
+    .lang-switch a.active { background: var(--ink); color: #ffffff; }
+    main { padding: 40px 0 56px; }
+    .doc-card { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 32px 34px; }
+    h1 { font-size: 28px; font-weight: 800; margin-bottom: 6px; }
+    .meta { font-size: 13px; color: var(--muted); margin-bottom: 24px; padding-bottom: 16px; border-bottom: 1px solid var(--line); }
+    h2 { font-size: 18px; font-weight: 700; margin: 24px 0 10px; }
+    p, li { font-size: 14.5px; color: var(--muted); margin-bottom: 10px; }
+    ul { padding-left: 20px; margin-bottom: 12px; }
+    b { color: var(--ink); }
+    footer { border-top: 1px solid var(--line); padding: 24px 0 40px; font-size: 13px; color: var(--muted); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
+    footer a { color: var(--ink); text-decoration: none; }
+    @media (max-width: 640px) { .container { padding: 0 16px; } .doc-card { padding: 22px 18px; } }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a class="brand" href="/zh/">
+        <img src="/images/logo.png" alt="MotiWall Logo" />
+        <span>MotiWall</span>
+        <span class="brand-tag mono">v2.0 原生内核</span>
+      </a>
+      <nav class="nav-links">
+        <a href="/zh/">首页</a>
+        <a href="/zh/#modules">9 大组件</a>
+        <a href="/zh/wallpapers/">4K 图库</a>
+        <a href="/zh/changelog/">更新日志</a>
+        <a href="https://ansv.net/?utm_source=motiwalls" target="_blank">ANSV 官网</a>
+        <span class="lang-switch">
+          <a href="/privacy/">EN</a>
+          <a class="active" href="/zh/privacy/">中文</a>
+        </span>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <article class="doc-card">
+      <span class="mono" style="font-size:12px;color:var(--accent);font-weight:700;">PRIVACY POLICY</span>
+      <h1>MotiWall 隐私政策</h1>
+      <div class="meta">生效日期：2026 年 12 月 25 日 · 开发者：ANSV.NET (Tony Chen) · 联系邮箱：support@ansv.net</div>
+
+      <h2>1. 总体原则</h2>
+      <p>MotiWall 是一款面向 Windows 10 / 11 的桌面动态壁纸与工程师桌面工作台软件。我们高度重视您的隐私：MotiWall 桌面客户端<b>无需注册或登录账号</b>，也<b>不会</b>向任何服务器收集、出售或上传您的个人身份信息、本地文件或硬件监控数据。</p>
+
+      <h2>2. 仅在本地设备处理的数据</h2>
+      <ul>
+        <li><b>硬件状态遥测</b>：CPU/GPU 温度与负载（通过 Windows Performance Counter 与 NVIDIA NVML 读取）、内存占用、磁盘 I/O 与网卡速率均仅在本地内存中实时读取与显示，绝不上传。</li>
+        <li><b>全屏休眠与仿真守望</b>：全屏应用检测及后台工程仿真进程（如 MATLAB、Maxwell、Fluent、COMSOL 等）名称匹配仅在本地运行，不记录或发送进程清单。</li>
+        <li><b>音频频谱与媒体控制</b>：32 频段实时频谱（WASAPI 回环）与系统媒体控制（Windows SMTC）仅在本地内存中做实时频域计算，绝不录音、保存或上传任何音频内容。</li>
+        <li><b>便签、待办与软件配置</b>：桌面便签、待办清单、自定义书签、壁纸路径与设置文件（<code>NativeSettings.json</code>）均严格保存在您的本地硬盘目录中。</li>
+      </ul>
+
+      <h2>3. 可选网络请求说明</h2>
+      <p>仅当您主动使用或开启对应联网功能时，客户端才会向以下公开或官方服务发起请求：</p>
+      <ul>
+        <li><b>在线壁纸图库</b>：在您浏览或下载壁纸时连接 <code>motiwalls.com</code>、Bing、Wallhaven 或 360 壁纸接口拉取壁纸列表与图片。</li>
+        <li><b>天气、城市搜索与实时汇率</b>：仅发送您主动选择或搜索的城市/经纬度至天气与地理编码服务（如 Open-Meteo / Nominatim），或拉取公开汇率数据。</li>
+        <li><b>版本更新检查</b>：官网独立版会请求 <code>motiwalls.com/updates/version.json</code>（或 GitHub Releases）检查版本号；Microsoft Store 商店版仅通过微软商店自身完成更新。</li>
+      </ul>
+
+      <h2>4. 官网访问统计（motiwalls.com）</h2>
+      <p><code>motiwalls.com</code> 官网页面使用轻量化匿名访问统计（<code>ansv.net</code> 与 Microsoft Clarity）以了解页面浏览量与下载点击情况，客户端桌面软件本身不上传任何个人隐私信息。</p>
+
+      <h2>5. 数据清理与联系方式</h2>
+      <p>您可随时通过卸载软件或删除 <code>%LocalAppData%\MotiWall</code> 目录彻底清除全部本地数据。如有任何隐私相关疑问，请联系 <a href="mailto:support@ansv.net" style="color:var(--ink);font-weight:600;">support@ansv.net</a>。</p>
+    </article>
+  </main>
+
+  <footer class="container">
+    <div>© 2026–2027 ANSV.NET (Tony Chen) · 保留所有权利</div>
+    <div>
+      <a href="/zh/">首页</a> ·
+      <a href="/zh/wallpapers/">4K 图库</a> ·
+      <a href="/zh/changelog/">更新日志</a> ·
+      <a href="/zh/privacy/">隐私政策</a>
+    </div>
+  </footer>
+</body>
+</html>

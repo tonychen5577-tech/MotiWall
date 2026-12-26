@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Privacy Policy — MotiWall | ANSV.NET</title>
+  <meta name="description" content="Privacy Policy for MotiWall Desktop Workbench &amp; Live Wallpaper Engine and motiwalls.com." />
+  <link rel="canonical" href="https://motiwalls.com/privacy/" />
+  <link rel="alternate" hreflang="zh-CN" href="https://motiwalls.com/zh/privacy/" />
+  <link rel="alternate" hreflang="en" href="https://motiwalls.com/privacy/" />
+  <link rel="icon" href="/favicon.ico" sizes="any" />
+  <link rel="icon" type="image/png" sizes="96x96" href="/images/logo.png" />
+  <style>
+    :root { --bg: #f3f4f6; --surface: #ffffff; --ink: #111827; --muted: #4b5563; --line: #d1d5db; --accent: #ea580c; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--ink); line-height: 1.7; }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; letter-spacing: 0.06em; }
+    .container { max-width: 920px; margin: 0 auto; padding: 0 24px; }
+    header { border-bottom: 1px solid var(--line); background: rgba(243, 244, 246, 0.92); backdrop-filter: blur(10px); position: sticky; top: 0; z-index: 20; }
+    .nav { display: flex; align-items: center; justify-content: space-between; min-height: 60px; padding: 8px 0; gap: 16px; }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 15px; color: var(--ink); text-decoration: none; white-space: nowrap; }
+    .brand img { width: 26px; height: 26px; border-radius: 6px; }
+    .brand-tag { font-size: 11px; padding: 2px 8px; border: 1px solid var(--accent); color: var(--accent); border-radius: 4px; }
+    .nav-links { display: flex; gap: 18px; flex-wrap: wrap; align-items: center; font-size: 14px; }
+    .nav-links a { color: var(--muted); text-decoration: none; }
+    .nav-links a:hover { color: var(--ink); }
+    .lang-switch { display: inline-flex; border: 1px solid var(--line); border-radius: 6px; overflow: hidden; font-size: 12px; font-weight: 600; background: var(--surface); }
+    .lang-switch a { padding: 4px 10px; text-decoration: none; color: var(--muted); }
+    .lang-switch a.active { background: var(--ink); color: #ffffff; }
+    main { padding: 40px 0 56px; }
+    .doc-card { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 32px 34px; }
+    h1 { font-size: 28px; font-weight: 800; margin-bottom: 6px; }
+    .meta { font-size: 13px; color: var(--muted); margin-bottom: 24px; padding-bottom: 16px; border-bottom: 1px solid var(--line); }
+    h2 { font-size: 18px; font-weight: 700; margin: 24px 0 10px; }
+    p, li { font-size: 14.5px; color: var(--muted); margin-bottom: 10px; }
+    ul { padding-left: 20px; margin-bottom: 12px; }
+    b { color: var(--ink); }
+    footer { border-top: 1px solid var(--line); padding: 24px 0 40px; font-size: 13px; color: var(--muted); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
+    footer a { color: var(--ink); text-decoration: none; }
+    @media (max-width: 640px) { .container { padding: 0 16px; } .doc-card { padding: 22px 18px; } }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a class="brand" href="/">
+        <img src="/images/logo.png" alt="MotiWall Logo" />
+        <span>MotiWall</span>
+        <span class="brand-tag mono">v2.0 NATIVE</span>
+      </a>
+      <nav class="nav-links">
+        <a href="/">Home</a>
+        <a href="/#modules">9 Modules</a>
+        <a href="/wallpapers/">4K Gallery</a>
+        <a href="/changelog/">Changelog</a>
+        <a href="https://ansv.net/en/?utm_source=motiwalls" target="_blank">ANSV.NET</a>
+        <span class="lang-switch">
+          <a class="active" href="/privacy/">EN</a>
+          <a href="/zh/privacy/">中文</a>
+        </span>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <article class="doc-card">
+      <span class="mono" style="font-size:12px;color:var(--accent);font-weight:700;">PRIVACY POLICY</span>
+      <h1>MotiWall Privacy Policy</h1>
+      <div class="meta">Effective Date: December 25, 2026 · Publisher: ANSV.NET (Tony Chen) · Contact: support@ansv.net</div>
+
+      <h2>1. Overview</h2>
+      <p>MotiWall is a desktop wallpaper engine and engineering workbench for Windows 10 and Windows 11. We respect your privacy: the MotiWall desktop application requires <b>no account registration</b> and does <b>not</b> collect, sell, or transmit your personal information, files, or hardware telemetry to our servers.</p>
+
+      <h2>2. Data Processed Strictly Locally on Your Device</h2>
+      <ul>
+        <li><b>Hardware Telemetry</b>: CPU/GPU load and temperatures (via Windows Performance Counters and NVIDIA NVML), RAM usage, disk I/O, and network throughput are read and rendered strictly in local memory and are never uploaded.</li>
+        <li><b>Process &amp; Fullscreen Watcher</b>: Detecting fullscreen windows (for smart pause) and active engineering solver process names (e.g., MATLAB, Maxwell, Fluent, COMSOL) runs locally on your PC only.</li>
+        <li><b>Audio &amp; Media Visualization</b>: Real-time 32-band audio spectrum (WASAPI loopback) and media playback controls (Windows SMTC) process audio frames strictly in memory; no audio is recorded, saved, or transmitted.</li>
+        <li><b>User Preferences &amp; Notes</b>: Your sticky notes, todo items, custom bookmarks, wallpaper library paths, and configuration (<code>NativeSettings.json</code>) are stored solely on your local device.</li>
+      </ul>
+
+      <h2>3. Optional Network Requests</h2>
+      <p>When enabled or triggered by you, MotiWall connects directly to public or curated APIs solely to provide those features:</p>
+      <ul>
+        <li><b>Online Wallpaper Gallery</b>: Connects to <code>motiwalls.com</code>, Bing, Wallhaven, or 360 Wallpaper feeds when you browse or download wallpapers.</li>
+        <li><b>Weather, City Search &amp; FX Rates</b>: Sends only the city/coordinates you select to weather/geocoding providers (such as Open-Meteo / Nominatim) or fetches public currency exchange rates.</li>
+        <li><b>App Updates</b>: Standalone builds check <code>motiwalls.com/updates/version.json</code> (and GitHub Releases as fallback). Microsoft Store builds are updated exclusively through the Microsoft Store.</li>
+      </ul>
+
+      <h2>4. Website Analytics (motiwalls.com)</h2>
+      <p>Our website (<code>motiwalls.com</code>) uses lightweight aggregated pageview and download-button analytics (hosted on <code>ansv.net</code> and Microsoft Clarity) strictly to understand traffic and improve site reliability. No personally identifiable information is collected by the desktop software.</p>
+
+      <h2>5. Your Rights &amp; Contact</h2>
+      <p>You may clear all local MotiWall data at any time by deleting <code>%LocalAppData%\MotiWall</code> or uninstalling the application. For any privacy questions, please contact <a href="mailto:support@ansv.net" style="color:var(--ink);font-weight:600;">support@ansv.net</a>.</p>
+    </article>
+  </main>
+
+  <footer class="container">
+    <div>© 2026–2027 ANSV.NET (Tony Chen) · All Rights Reserved</div>
+    <div>
+      <a href="/">Home</a> ·
+      <a href="/wallpapers/">4K Gallery</a> ·
+      <a href="/changelog/">Changelog</a> ·
+      <a href="/privacy/">Privacy Policy</a>
+    </div>
+  </footer>
+</body>
+</html>
