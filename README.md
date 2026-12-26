@@ -6,6 +6,9 @@
   <p>
     <a href="https://github.com/tonychen5577-tech/MotiWall/releases/latest"><img src="https://img.shields.io/badge/Version-v2.0.8-0f172a?style=flat-square" alt="Version v2.0.8" /></a>
     <a href="https://github.com/tonychen5577-tech/MotiWall/releases"><img src="https://img.shields.io/endpoint?url=https%3A%2F%2Fdl.motiwalls.com%2F_badge&style=flat-square" alt="Total Downloads" /></a>
+    <a href="https://github.com/tonychen5577-tech/MotiWall/stargazers"><img src="https://img.shields.io/github/stars/tonychen5577-tech/MotiWall?style=flat-square&label=Stars&color=eab308" alt="GitHub Stars" /></a>
+    <a href="https://github.com/tonychen5577-tech/MotiWall/releases/latest"><img src="https://img.shields.io/github/release-date/tonychen5577-tech/MotiWall?style=flat-square&label=Updated&color=0d9488" alt="Release Date" /></a>
+    <img src="https://img.shields.io/badge/Freeware-No%20Ads-10b981?style=flat-square" alt="Freeware No Ads" />
     <img src="https://img.shields.io/badge/Platform-Windows%2010%20%2F%2011%20x64-2563eb?style=flat-square" alt="Windows 10/11 x64" />
     <img src="https://img.shields.io/badge/Languages-8%20Live%20Switch-059669?style=flat-square" alt="8 Languages" />
     <img src="https://img.shields.io/badge/Runtime-Self--Contained-7c3aed?style=flat-square" alt="Self-Contained" />

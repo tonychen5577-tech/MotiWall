@@ -6,6 +6,9 @@
   <p>
     <a href="https://github.com/tonychen5577-tech/MotiWall/releases/latest"><img src="https://img.shields.io/badge/版本-v2.0.8-0f172a?style=flat-square" alt="Version v2.0.8" /></a>
     <a href="https://github.com/tonychen5577-tech/MotiWall/releases"><img src="https://img.shields.io/endpoint?url=https%3A%2F%2Fdl.motiwalls.com%2F_badge%3Flang%3Dzh&style=flat-square" alt="全渠道下载" /></a>
+    <a href="https://github.com/tonychen5577-tech/MotiWall/stargazers"><img src="https://img.shields.io/github/stars/tonychen5577-tech/MotiWall?style=flat-square&label=Stars&color=eab308" alt="GitHub Stars" /></a>
+    <a href="https://github.com/tonychen5577-tech/MotiWall/releases/latest"><img src="https://img.shields.io/github/release-date/tonychen5577-tech/MotiWall?style=flat-square&label=%E6%9C%80%E8%BF%91%E6%9B%B4%E6%96%B0&color=0d9488" alt="最近更新" /></a>
+    <img src="https://img.shields.io/badge/%E5%85%8D%E8%B4%B9%E7%BA%AF%E5%87%80-%E6%97%A0%E5%B9%BF%E5%91%8A-10b981?style=flat-square" alt="免费纯净 无广告" />
     <img src="https://img.shields.io/badge/系统-Windows%2010%20%2F%2011%20x64-2563eb?style=flat-square" alt="Windows 10/11 x64" />
     <img src="https://img.shields.io/badge/语言-8%20国语言热切换-059669?style=flat-square" alt="8 Languages" />
     <img src="https://img.shields.io/badge/运行环境-免配置自包含-7c3aed?style=flat-square" alt="Self-Contained" />
