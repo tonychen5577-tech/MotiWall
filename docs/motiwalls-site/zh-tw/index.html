@@ -515,7 +515,7 @@
         <h2>4 大即時物理/3D 場景 + 35+ 雲端 4K 圖庫</h2>
         <p>滑鼠懸停下方卡片即可預覽即時動態物理效果，或進入圖庫挑選 4K 高畫質工程桌布。</p>
       </div>
-      <div class="grid-3">
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:16px;">
         <div class="scene-card" data-anim-card>
           <img src="/images/live-earth-poster.webp?v=20261223c" data-poster="/images/live-earth-poster.webp?v=20261223c" data-anim="/images/live-earth.webp?v=20261223c" alt="3D 地球與磁感線" />
           <div class="scene-body">
@@ -534,9 +534,23 @@
           <img src="/images/live-lorenz-poster.webp?v=20261223c" data-poster="/images/live-lorenz-poster.webp?v=20261223c" data-anim="/images/live-lorenz.webp?v=20261223d" alt="羅倫茲吸引子" />
           <div class="scene-body">
             <h3>羅倫茲混沌吸引子</h3>
-            <p>基於 RK4 數值積分即時演算發光混沌相空間軌跡，另有全新 8 大行星 3D 軌道共振場景。</p>
+            <p>基於 RK4 數值積分即時演算發光混沌相空間軌跡。</p>
           </div>
         </div>
+        <div class="scene-card" data-anim-card>
+          <img src="/images/live-orbit-poster.webp?v=20261226" data-poster="/images/live-orbit-poster.webp?v=20261226" data-anim="/images/live-orbit.webp?v=20261226" alt="3D 行星軌道共振" />
+          <div class="scene-body">
+            <h3>3D 行星軌道共振</h3>
+            <p>8 大行星暗夜星系引力共振模擬，含小行星帶與滑鼠視差互動。</p>
+          </div>
+        </div>
+      </div>
+      <div style="margin-top:18px;padding:16px 20px;border-radius:12px;border:1px solid rgba(234,88,12,0.45);background:linear-gradient(135deg,rgba(234,88,12,0.10),rgba(37,99,235,0.06));display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;">
+        <div>
+          <strong style="color:var(--ink);font-size:15px;">✨ 動態 3D 場景與靜態 4K 桌布持續更新中！</strong>
+          <p style="margin:4px 0 0;font-size:13.5px;color:var(--muted);">我們長期更新更多物理模擬動態場景與工程/宇宙 4K 靜態桌布，誠摯歡迎大家提供優質素材或創意 Idea。</p>
+        </div>
+        <a class="btn btn-accent" href="https://github.com/tonychen5577-tech/MotiWall/issues" target="_blank" style="white-space:nowrap;">提供素材 / 創意 Idea →</a>
       </div>
     </section>
 

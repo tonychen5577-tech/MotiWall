@@ -406,7 +406,7 @@
         <h2>Built for Speed, Precision, and Zero Clutter</h2>
         <p>MotiWall v2.0 eliminates legacy multi-process bloat in favor of a direct Win32/WebView2 native layer that stays invisible when you focus on work.</p>
       </div>
-      <div class="grid-3">
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:16px;">
         <div class="card">
           <span class="card-tag mono">SINGLE-PROCESS CORE</span>
           <h3>Win11 24H2 Native Desktop Layer</h3>
@@ -512,7 +512,7 @@
     <section class="section" id="scenes">
       <div class="section-head">
         <span class="mono">REAL-TIME PHYSICS &amp; 4K GALLERY</span>
-        <h2>3 Interactive WebGL Scenes + 35+ Cloud 4K Wallpapers</h2>
+        <h2>4 Interactive 3D Physics Scenes + 35+ Cloud 4K Wallpapers</h2>
         <p>Hover any scene card to preview live motion, or browse our curated 4K engineering &amp; cosmos gallery.</p>
       </div>
       <div class="grid-3">
@@ -537,10 +537,24 @@
             <p>Continuous RK4 numerical integration rendering glowing chaotic phase-space trajectories.</p>
           </div>
         </div>
+        <div class="scene-card" data-anim-card>
+          <img src="/images/live-orbit-poster.webp?v=20261226" data-poster="/images/live-orbit-poster.webp?v=20261226" data-anim="/images/live-orbit.webp?v=20261226" alt="3D Orbital Resonance" />
+          <div class="scene-body">
+            <h3>3D Orbital Resonance</h3>
+            <p>8-planet dark-space gravitational resonance simulation with asteroid belt and subtle parallax.</p>
+          </div>
+        </div>
       </div>
     </section>
 
     <section class="section" id="ansv-gallery">
+      <div style="margin-bottom:20px;padding:16px 20px;border-radius:12px;border:1px solid rgba(234,88,12,0.45);background:linear-gradient(135deg,rgba(234,88,12,0.10),rgba(37,99,235,0.06));display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;">
+        <div>
+          <strong style="color:var(--ink);font-size:15px;">✨ Live 3D Scenes &amp; 4K Static Wallpapers Are Continuously Updated!</strong>
+          <p style="margin:4px 0 0;font-size:13.5px;color:var(--muted);">We regularly add new real-time physics scenes and curated 4K wallpapers. Community asset submissions and creative ideas are always welcome!</p>
+        </div>
+        <a class="btn btn-accent" href="https://github.com/tonychen5577-tech/MotiWall/issues" target="_blank" style="white-space:nowrap;">Submit Assets / Ideas →</a>
+      </div>
       <div class="section-head" style="margin-bottom:16px;">
         <span class="mono">ANSV ORIGINAL 4K COLLECTION · 18 WORKS</span>
         <h2>ANSV Self-Developed 4K Engineering Wallpapers</h2>

@@ -80,11 +80,37 @@
 
 内置 WebGL / RK4 物理仿真壁纸，在桌面图标底层丝滑运行；当全屏运行 CAD、仿真求解器或游戏时自动休眠释放 GPU/CPU：
 
-| 3D 地球与磁层 | 深海流体粒子波 | 洛伦兹混沌吸引子 |
-| :---: | :---: | :---: |
-| <img src="docs/motiwalls-site/images/live-earth.webp" alt="3D 地球与磁层" width="260" /> | <img src="docs/motiwalls-site/images/live-wave.webp" alt="深海流体粒子波" width="260" /> | <img src="docs/motiwalls-site/images/live-lorenz.webp" alt="洛伦兹混沌吸引子" width="260" /> |
+<table>
+  <tr>
+    <td width="50%" align="center">
+      <img src="docs/motiwalls-site/images/live-earth.webp" alt="3D 地球与磁层" width="100%" /><br />
+      <strong>3D 地球与磁层</strong><br />
+      <sub>实时偶极子磁感线与太阳风粒子流仿真</sub>
+    </td>
+    <td width="50%" align="center">
+      <img src="docs/motiwalls-site/images/live-wave.webp" alt="深海流体粒子波" width="100%" /><br />
+      <strong>深海流体粒子波</strong><br />
+      <sub>随桌面鼠标移动产生细腻波纹响应的双源谐波干涉场</sub>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" align="center">
+      <img src="docs/motiwalls-site/images/live-lorenz.webp" alt="洛伦兹混沌吸引子" width="100%" /><br />
+      <strong>洛伦兹混沌吸引子</strong><br />
+      <sub>基于 RK4 数值积分实时演算的发光混沌相空间轨迹</sub>
+    </td>
+    <td width="50%" align="center">
+      <img src="docs/motiwalls-site/images/live-orbit.webp" alt="3D 行星轨道共振" width="100%" /><br />
+      <strong>3D 行星轨道共振</strong><br />
+      <sub>8 大行星暗夜星系引力共振仿真，含小行星带与视差交互</sub>
+    </td>
+  </tr>
+</table>
 
-- **新增「3D 行星轨道共振」**：8 大行星暗夜星系轨道共振实时渲染。
+> [!TIP]
+> **动态场景与静态壁纸持续更新 · 欢迎提供素材与创意 Idea！**  
+> 我们会持续更新更多实时 3D 物理动态场景与 4K 工程/宇宙静态壁纸；也非常欢迎大家在 [GitHub Issues](https://github.com/tonychen5577-tech/MotiWall/issues) 中提供优质壁纸素材、物理仿真主题或创意 Idea！
+
 - **统一桌面画布**：同时支持 MP4 / WebM 视频壁纸、4K 静态壁纸与多选图片定时轮播，无缝切换无需重启。
 
 ---

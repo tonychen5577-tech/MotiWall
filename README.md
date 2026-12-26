@@ -80,11 +80,37 @@ Self-contained native executable — **no external .NET runtime installation req
 
 Built-in WebGL / RK4 physics scenes rendered smoothly behind your desktop icons and automatically paused when fullscreen CAD, solvers, or games are active:
 
-| 3D Earth Magnetosphere | Deep-Sea Fluid Particle Wave | Lorenz Chaotic Attractor |
-| :---: | :---: | :---: |
-| <img src="docs/motiwalls-site/images/live-earth.webp" alt="3D Earth Magnetosphere" width="260" /> | <img src="docs/motiwalls-site/images/live-wave.webp" alt="Deep-Sea Fluid Particle Wave" width="260" /> | <img src="docs/motiwalls-site/images/live-lorenz.webp" alt="Lorenz Chaotic Attractor" width="260" /> |
+<table>
+  <tr>
+    <td width="50%" align="center">
+      <img src="docs/motiwalls-site/images/live-earth.webp" alt="3D Earth Magnetosphere" width="100%" /><br />
+      <strong>3D Earth &amp; Magnetosphere</strong><br />
+      <sub>Real-time dipole magnetic field lines &amp; solar wind particles</sub>
+    </td>
+    <td width="50%" align="center">
+      <img src="docs/motiwalls-site/images/live-wave.webp" alt="Deep-Sea Fluid Particle Wave" width="100%" /><br />
+      <strong>Deep-Sea Fluid Particle Wave</strong><br />
+      <sub>Coherent harmonic wave field responding to cursor motion</sub>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" align="center">
+      <img src="docs/motiwalls-site/images/live-lorenz.webp" alt="Lorenz Chaotic Attractor" width="100%" /><br />
+      <strong>Lorenz Chaotic Attractor</strong><br />
+      <sub>Continuous RK4 integration of glowing phase-space trajectories</sub>
+    </td>
+    <td width="50%" align="center">
+      <img src="docs/motiwalls-site/images/live-orbit.webp" alt="3D Orbital Resonance" width="100%" /><br />
+      <strong>3D Orbital Resonance</strong><br />
+      <sub>8-planet dark-space gravitational resonance with asteroid belt &amp; parallax</sub>
+    </td>
+  </tr>
+</table>
 
-- **Plus `3D Orbital Resonance`**: An 8-planet dark-space gravitational resonance simulation with elliptical orbits and subtle parallax.
+> [!TIP]
+> **Continuously Updated · Assets &amp; Ideas Welcome!**  
+> Both **real-time 3D dynamic scenes** and **4K static wallpapers** are continuously updated. If you have great visual assets, physics/engineering scene concepts, or creative ideas, feel free to share them via [GitHub Issues](https://github.com/tonychen5577-tech/MotiWall/issues)!
+
 - **Unified Canvas**: Also supports MP4/WebM video loops, 4K static images, and customizable multi-image slideshows without restarting the engine.
 
 ---

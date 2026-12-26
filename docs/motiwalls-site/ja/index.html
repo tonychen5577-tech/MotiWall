@@ -515,7 +515,7 @@
         <h2>4つのリアルタイム物理/3Dシーン ＋ 35枚以上の4K図鑑</h2>
         <p>下のカードにマウスを重ねるとライブアニメーションをプレビューできます。</p>
       </div>
-      <div class="grid-3">
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:16px;">
         <div class="scene-card" data-anim-card>
           <img src="/images/live-earth-poster.webp?v=20261223c" data-poster="/images/live-earth-poster.webp?v=20261223c" data-anim="/images/live-earth.webp?v=20261223c" alt="3D 地球と磁気圏" />
           <div class="scene-body">
@@ -534,9 +534,23 @@
           <img src="/images/live-lorenz-poster.webp?v=20261223c" data-poster="/images/live-lorenz-poster.webp?v=20261223c" data-anim="/images/live-lorenz.webp?v=20261223d" alt="ローレンツ・アトラクタ" />
           <div class="scene-body">
             <h3>ローレンツ・アトラクタ</h3>
-            <p>RK4数値積分によるカオス相空間の軌跡。新搭載「8惑星3D軌道共鳴」シーンも収録。</p>
+            <p>RK4数値積分によるカオス相空間の軌跡をリアルタイム描画。</p>
           </div>
         </div>
+        <div class="scene-card" data-anim-card>
+          <img src="/images/live-orbit-poster.webp?v=20261226" data-poster="/images/live-orbit-poster.webp?v=20261226" data-anim="/images/live-orbit.webp?v=20261226" alt="3D 惑星軌道共鳴" />
+          <div class="scene-body">
+            <h3>3D 惑星軌道共鳴</h3>
+            <p>8つの惑星による太陽系軌道共鳴シミュレーション。小惑星帯と視差効果を搭載。</p>
+          </div>
+        </div>
+      </div>
+      <div style="margin-top:18px;padding:16px 20px;border-radius:12px;border:1px solid rgba(234,88,12,0.45);background:linear-gradient(135deg,rgba(234,88,12,0.10),rgba(37,99,235,0.06));display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;">
+        <div>
+          <strong style="color:var(--ink);font-size:15px;">✨ 3D ライブシーン &amp; 4K 静止画壁紙は継続アップデート中！</strong>
+          <p style="margin:4px 0 0;font-size:13.5px;color:var(--muted);">新しい物理シミュレーションや 4K 壁紙を順次追加しています。素材のご提供やアイデアのご提案も大歓迎です。</p>
+        </div>
+        <a class="btn btn-accent" href="https://github.com/tonychen5577-tech/MotiWall/issues" target="_blank" style="white-space:nowrap;">素材・アイデアを投稿 →</a>
       </div>
     </section>
 

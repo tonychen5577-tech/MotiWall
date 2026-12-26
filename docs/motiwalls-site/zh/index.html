@@ -406,7 +406,7 @@
         <h2>极致轻量、稳定直观的原生桌面体验</h2>
         <p>从底层重写的单进程 Win32/WebView2 架构，平时静默贴合在桌面图标之下，全屏工作自动休眠。</p>
       </div>
-      <div class="grid-3">
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:16px;">
         <div class="card">
           <span class="card-tag mono">单进程原生内核</span>
           <h3>全面兼容 Win11 24H2 桌面层</h3>
@@ -512,7 +512,7 @@
     <section class="section" id="scenes">
       <div class="section-head">
         <span class="mono">REAL-TIME PHYSICS &amp; 4K GALLERY</span>
-        <h2>3 大实时物理/WebGL 场景 + 35+ 云端 4K 图库</h2>
+        <h2>4 大实时物理/3D 场景 + 35+ 云端 4K 图库</h2>
         <p>鼠标悬停下方卡片即可预览实时动态物理效果，或进入图库挑选 4K 高清工程壁纸。</p>
       </div>
       <div class="grid-3">
@@ -537,10 +537,24 @@
             <p>基于 RK4 数值积分实时演算发光混沌相空间轨迹。</p>
           </div>
         </div>
+        <div class="scene-card" data-anim-card>
+          <img src="/images/live-orbit-poster.webp?v=20261226" data-poster="/images/live-orbit-poster.webp?v=20261226" data-anim="/images/live-orbit.webp?v=20261226" alt="3D 行星轨道共振" />
+          <div class="scene-body">
+            <h3>3D 行星轨道共振</h3>
+            <p>8 大行星暗夜星系引力共振仿真，含小行星带与鼠标视差交互。</p>
+          </div>
+        </div>
       </div>
     </section>
 
     <section class="section" id="ansv-gallery">
+      <div style="margin-bottom:20px;padding:16px 20px;border-radius:12px;border:1px solid rgba(234,88,12,0.45);background:linear-gradient(135deg,rgba(234,88,12,0.10),rgba(37,99,235,0.06));display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;">
+        <div>
+          <strong style="color:var(--ink);font-size:15px;">✨ 动态 3D 场景与静态 4K 壁纸持续更新中！</strong>
+          <p style="margin:4px 0 0;font-size:13.5px;color:var(--muted);">我们长期更新更多物理仿真动态场景与工程/宇宙 4K 静态壁纸，非常欢迎大家提供优质素材或创意 Idea。</p>
+        </div>
+        <a class="btn btn-accent" href="https://github.com/tonychen5577-tech/MotiWall/issues" target="_blank" style="white-space:nowrap;">提交素材 / 创意 Idea →</a>
+      </div>
       <div class="section-head" style="margin-bottom:16px;">
         <span class="mono">ANSV 原创 4K 工程图库 · 18 张合集</span>
         <h2>ANSV 自制 4K 工程与物理仿真壁纸</h2>
