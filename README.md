@@ -4,7 +4,7 @@
   <p><strong>100% Native Single-Process Dynamic Wallpaper Engine &amp; Engineering Desktop Workbench for Windows 10 / 11</strong></p>
 
   <p>
-    <a href="https://github.com/tonychen5577-tech/MotiWall/releases/latest"><img src="https://img.shields.io/badge/Version-v2.0.7-0f172a?style=flat-square" alt="Version v2.0.7" /></a>
+    <a href="https://github.com/tonychen5577-tech/MotiWall/releases/latest"><img src="https://img.shields.io/badge/Version-v2.0.8-0f172a?style=flat-square" alt="Version v2.0.8" /></a>
     <img src="https://img.shields.io/badge/Platform-Windows%2010%20%2F%2011%20x64-2563eb?style=flat-square" alt="Windows 10/11 x64" />
     <img src="https://img.shields.io/badge/Languages-8%20Live%20Switch-059669?style=flat-square" alt="8 Languages" />
     <img src="https://img.shields.io/badge/Runtime-Self--Contained-7c3aed?style=flat-square" alt="Self-Contained" />
@@ -24,19 +24,19 @@
 
 ---
 
-## Download v2.0.7 (Windows 10 / 11 x64)
+## Download v2.0.8 (Windows 10 / 11 x64)
 
 Self-contained native executable — **no external .NET runtime installation required**.
 
 | Edition | Size | Description | Download |
 | :--- | :--- | :--- | :--- |
-| **Standard Installer** *(Recommended)* | `82.4 MB` | Clean Windows installer with Start Menu &amp; auto-update support | [MotiWall-Setup-v2.0.7-x64.exe](https://dl.motiwalls.com/MotiWall-Setup-v2.0.7-x64.exe) |
-| **Portable ZIP** | `104.3 MB` | Zero-install archive, extract and run anywhere | [MotiWall-v2.0.7-win-x64.zip](https://dl.motiwalls.com/MotiWall-v2.0.7-win-x64.zip) |
+| **Standard Installer** *(Recommended)* | `82.4 MB` | Clean Windows installer with Start Menu &amp; auto-update support | [MotiWall-Setup-v2.0.8-x64.exe](https://dl.motiwalls.com/MotiWall-Setup-v2.0.8-x64.exe) |
+| **Portable ZIP** | `104.3 MB` | Zero-install archive, extract and run anywhere | [MotiWall-v2.0.8-win-x64.zip](https://dl.motiwalls.com/MotiWall-v2.0.8-win-x64.zip) |
 | **GitHub Releases** | — | All historical releases &amp; checksums | [Latest Release](https://github.com/tonychen5577-tech/MotiWall/releases/latest) |
 
 ---
 
-## What's New in v2.0.7
+## What's New in v2.0.8
 
 - **Bundled 4K Wallpapers in Local Library**: All **18 curated ANSV 4K static wallpapers** now appear directly inside the Local Wallpaper Library with localized titles and read-only protection — ready for instant offline switching, Hub background setup, and multi-image slideshows.
 - **Ultra-Fast 2.78 MB Incremental Patches**: Patch updates skip immutable bundled 4K assets, cutting hot-update downloads by ~10×.

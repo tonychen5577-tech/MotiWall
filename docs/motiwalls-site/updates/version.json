@@ -1,14 +1,14 @@
 {
-  "version": "2.0.7",
+  "version": "2.0.8",
   "minPatchVersion": "2.0.2",
-  "fileName": "MotiWall-Setup-v2.0.7-x64.exe",
-  "url": "https://dl.motiwalls.com/MotiWall-Setup-v2.0.7-x64.exe",
-  "fullFileName": "MotiWall-Setup-v2.0.7-x64.exe",
-  "fullUrl": "https://dl.motiwalls.com/MotiWall-Setup-v2.0.7-x64.exe",
-  "portableUrl": "https://dl.motiwalls.com/MotiWall-v2.0.7-win-x64.zip",
-  "patchUrl": "https://dl.motiwalls.com/MotiWall-patch-v2.0.7.zip",
-  "changelog_zh": "## MotiWall v2.0.7 (Native 全自研原生版)\n\n- 本地壁纸库排序优化：始终将 4 个 LIVE 3D 场景与 18 张 ANSV 自制 4K 精选壁纸置顶展示，用户下载与导入壁纸自动排在后方并去重\n- 极速秒级热升级：增量升级包仅 2.78 MB，后台每 6 小时自动检测更新并在右下角弹出自绘升级提示\n- 静默托盘启动、8 大行星 3D 场景、原生输入法聚焦与完整配置持久化",
-  "changelog_en": "## MotiWall v2.0.7 (Native Clean-Room Core)\n\n- Local Library Ordering: Always keeps the 4 LIVE 3D scenes and 18 curated ANSV 4K wallpapers at the top of the Local Library, placing user-downloaded and imported wallpapers after them without duplicates\n- Ultra-Fast Patch Updates: Slim 2.78 MB incremental patch package with 6-hour background checks and custom bottom-right update toast\n- Silent Tray Startup, 8-Planet 3D Orbital Resonance, native Windows IME support & full profile persistence",
-  "changelog": "## MotiWall v2.0.7 (Native 全自研原生版)\n\n- 本地壁纸库排序优化：始终将 4 个 LIVE 3D 场景与 18 张 ANSV 自制 4K 精选壁纸置顶展示，用户下载与导入壁纸自动排在后方并去重\n- 极速秒级热升级：增量升级包仅 2.78 MB，后台每 6 小时自动检测更新并在右下角弹出自绘升级提示\n- 静默托盘启动、8 大行星 3D 场景、原生输入法聚焦与完整配置持久化",
-  "changelogEn": "## MotiWall v2.0.7 (Native Clean-Room Core)\n\n- Local Library Ordering: Always keeps the 4 LIVE 3D scenes and 18 curated ANSV 4K wallpapers at the top of the Local Library, placing user-downloaded and imported wallpapers after them without duplicates\n- Ultra-Fast Patch Updates: Slim 2.78 MB incremental patch package with 6-hour background checks and custom bottom-right update toast\n- Silent Tray Startup, 8-Planet 3D Orbital Resonance, native Windows IME support & full profile persistence"
+  "fileName": "MotiWall-Setup-v2.0.8-x64.exe",
+  "url": "https://dl.motiwalls.com/MotiWall-Setup-v2.0.8-x64.exe",
+  "fullFileName": "MotiWall-Setup-v2.0.8-x64.exe",
+  "fullUrl": "https://dl.motiwalls.com/MotiWall-Setup-v2.0.8-x64.exe",
+  "portableUrl": "https://dl.motiwalls.com/MotiWall-v2.0.8-win-x64.zip",
+  "patchUrl": "https://dl.motiwalls.com/MotiWall-patch-v2.0.8.zip",
+  "changelog_zh": "## MotiWall v2.0.8 (Native 全自研原生版)\n\n- 八大行星 3D 场景视觉升级：新增深空星云微光、多层次闪烁繁星与星芒、外围柯伊伯带尘埃，并放大行星与轨道整体比例\n- 3D 动态场景支持后台自动拉取更新：后续新增或优化 3D 场景将通过 motiwalls.com 远程热同步，无需每次升级客户端\n- 本地壁纸库置顶展示 4 个 LIVE 3D 与 18 张 ANSV 自制 4K 壁纸，增量包仅 2.78 MB",
+  "changelog_en": "## MotiWall v2.0.8 (Native Clean-Room Core)\n\n- 3D Orbital Resonance Visual Upgrade: Added deep-space nebula glow, multi-layered twinkling stars with diffraction glints, outer Kuiper belt dust, and larger planet proportions\n- Remote 3D Scenes Hot-Sync: Future 3D scene additions and visual refinements sync automatically from motiwalls.com without full client upgrades\n- Local Library keeps 4 LIVE 3D + 18 curated ANSV 4K wallpapers at the top, with 2.78 MB slim patch updates",
+  "changelog": "## MotiWall v2.0.8 (Native 全自研原生版)\n\n- 八大行星 3D 场景视觉升级：新增深空星云微光、多层次闪烁繁星与星芒、外围柯伊伯带尘埃，并放大行星与轨道整体比例\n- 3D 动态场景支持后台自动拉取更新：后续新增或优化 3D 场景将通过 motiwalls.com 远程热同步，无需每次升级客户端\n- 本地壁纸库置顶展示 4 个 LIVE 3D 与 18 张 ANSV 自制 4K 壁纸，增量包仅 2.78 MB",
+  "changelogEn": "## MotiWall v2.0.8 (Native Clean-Room Core)\n\n- 3D Orbital Resonance Visual Upgrade: Added deep-space nebula glow, multi-layered twinkling stars with diffraction glints, outer Kuiper belt dust, and larger planet proportions\n- Remote 3D Scenes Hot-Sync: Future 3D scene additions and visual refinements sync automatically from motiwalls.com without full client upgrades\n- Local Library keeps 4 LIVE 3D + 18 curated ANSV 4K wallpapers at the top, with 2.78 MB slim patch updates"
 }
