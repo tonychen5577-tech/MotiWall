@@ -4,7 +4,7 @@
   <p><strong>100% 全自研单进程原生 Windows 10 / 11 动态壁纸引擎与工程师桌面工作台</strong></p>
 
   <p>
-    <a href="https://github.com/tonychen5577-tech/MotiWall/releases/latest"><img src="https://img.shields.io/badge/版本-v2.0.6-0f172a?style=flat-square" alt="Version v2.0.6" /></a>
+    <a href="https://github.com/tonychen5577-tech/MotiWall/releases/latest"><img src="https://img.shields.io/badge/版本-v2.0.7-0f172a?style=flat-square" alt="Version v2.0.7" /></a>
     <img src="https://img.shields.io/badge/系统-Windows%2010%20%2F%2011%20x64-2563eb?style=flat-square" alt="Windows 10/11 x64" />
     <img src="https://img.shields.io/badge/语言-8%20国语言热切换-059669?style=flat-square" alt="8 Languages" />
     <img src="https://img.shields.io/badge/运行环境-免配置自包含-7c3aed?style=flat-square" alt="Self-Contained" />
@@ -24,19 +24,19 @@
 
 ---
 
-## 下载 v2.0.6（Windows 10 / 11 64位）
+## 下载 v2.0.7（Windows 10 / 11 64位）
 
 均已内置自包含运行库，**开箱即用，无需额外安装 .NET 环境**。
 
 | 版本 | 体积 | 说明 | 下载链接 |
 | :--- | :--- | :--- | :--- |
-| **标准安装包** *（推荐）* | `82.4 MB` | 标准安装向导，支持开始菜单、开机自启与自动增量更新 | [MotiWall-Setup-v2.0.6-x64.exe](https://dl.motiwalls.com/MotiWall-Setup-v2.0.6-x64.exe) |
-| **绿色便携免安装版** | `104.3 MB` | 解压即用，不写入系统安装目录 | [MotiWall-v2.0.6-win-x64.zip](https://dl.motiwalls.com/MotiWall-v2.0.6-win-x64.zip) |
+| **标准安装包** *（推荐）* | `82.4 MB` | 标准安装向导，支持开始菜单、开机自启与自动增量更新 | [MotiWall-Setup-v2.0.7-x64.exe](https://dl.motiwalls.com/MotiWall-Setup-v2.0.7-x64.exe) |
+| **绿色便携免安装版** | `104.3 MB` | 解压即用，不写入系统安装目录 | [MotiWall-v2.0.7-win-x64.zip](https://dl.motiwalls.com/MotiWall-v2.0.7-win-x64.zip) |
 | **GitHub 发布页** | — | 历史版本与完整发行说明 | [查看最新版本](https://github.com/tonychen5577-tech/MotiWall/releases/latest) |
 
 ---
 
-## v2.0.6 最新更新亮点
+## v2.0.7 最新更新亮点
 
 - **内置 18 张 4K 静态壁纸直达「本地壁纸库」**：内置 ANSV 精选 4K 壁纸现已直接展示在本地壁纸库中，自动匹配中英文标题并支持只读防误删保护，离线即可直接切换、设为工作台背景或加入背景轮播。
 - **2.78 MB 极速增量热升级**：增量包自动跳过不变的内置 4K 大图，体积较旧版缩减约 10 倍，几秒完成更新。
