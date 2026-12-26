@@ -6,6 +6,9 @@
   "fullFileName": "MotiWall-Setup-v2.0.2-x64.exe",
   "fullUrl": "https://dl.motiwalls.com/MotiWall-Setup-v2.0.2-x64.exe",
   "portableUrl": "https://dl.motiwalls.com/MotiWall-v2.0.2-win-x64.zip",
+  "patchUrl": "https://dl.motiwalls.com/MotiWall-patch-v2.0.2.zip",
+  "changelog_zh": "## MotiWall v2.0.2 (Native 全自研原生版)\n\n- 全新 3D 场景：新增「3D 行星轨道共振（Orbital Resonance）」8 大行星太阳系实时场景\n- 开箱秒开：内置全部 18 张 ANSV 原创 4K 工程壁纸，零网络延迟即点即用\n- 全平台统一：与微软商店版本同步对齐至 v2.0.2，完整支持 8 国语言实时热切换与云端 3D 场景热扩展",
+  "changelog_en": "## MotiWall v2.0.2 (Native Clean-Room Core)\n\n- New 3D Scene: Added 8-planet 3D Orbital Resonance live solar system scene\n- Instant 4K Library: All 18 ANSV original 4K engineering wallpapers bundled locally for zero-wait loading\n- Store-Aligned Release: Synchronized v2.0.2 across GitHub, website, and Microsoft Store with full 8-language support",
   "changelog": "## MotiWall v2.0.2 (Native 全自研原生版)\n\n- 全新 3D 场景：新增「3D 行星轨道共振（Orbital Resonance）」8 大行星太阳系实时场景\n- 开箱秒开：内置全部 18 张 ANSV 原创 4K 工程壁纸，零网络延迟即点即用\n- 全平台统一：与微软商店版本同步对齐至 v2.0.2，完整支持 8 国语言实时热切换与云端 3D 场景热扩展",
   "changelogEn": "## MotiWall v2.0.2 (Native Clean-Room Core)\n\n- New 3D Scene: Added 8-planet 3D Orbital Resonance live solar system scene\n- Instant 4K Library: All 18 ANSV original 4K engineering wallpapers bundled locally for zero-wait loading\n- Store-Aligned Release: Synchronized v2.0.2 across GitHub, website, and Microsoft Store with full 8-language support"
 }
