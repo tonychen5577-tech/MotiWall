@@ -113,6 +113,21 @@
       .hero { padding: 28px 0 22px; }
       .grid { grid-template-columns: 1fr; }
     }
+      .lang-select {
+      appearance: none;
+      -webkit-appearance: none;
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      background: var(--surface) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' stroke='%234b5563' stroke-width='1.5' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat right 9px center;
+      color: var(--ink);
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: 5px 26px 5px 10px;
+      cursor: pointer;
+      line-height: 1.2;
+      font-family: inherit;
+    }
+    .lang-select:hover, .lang-select:focus { border-color: var(--ink); outline: none; }
   </style>
   <script type="text/javascript">
     (function(c,l,a,r,i,t,y){
@@ -136,12 +151,12 @@
         <a href="/zh/wallpapers/" class="active-nav">4K 图库</a>
         <a href="/zh/changelog/">更新日志</a>
         <a href="https://ansv.net/?utm_source=motiwalls" target="_blank">ANSV 官网</a>
-        <span class="lang-switch">
-          <a href="/wallpapers/" hreflang="en">EN</a>
-          <a href="/zh/wallpapers/" class="active">中文</a>
-                  <a href="/zh-tw/">繁中</a>
-          <a href="/ja/">日本語</a>
-        </span>
+        <select class="lang-select" aria-label="Language" onchange="if(this.value)window.location.href=this.value">
+          <option value="/wallpapers/">🌐 English</option>
+          <option value="/zh/wallpapers/" selected>🌐 简体中文</option>
+          <option value="/zh-tw/">🌐 繁體中文</option>
+          <option value="/ja/">🌐 日本語</option>
+        </select>
       </nav>
     </div>
   </header>
