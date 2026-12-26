@@ -84,12 +84,12 @@
 <table>
   <tr>
     <td width="50%" align="center">
-      <img src="docs/github-assets/live-earth.gif" alt="3D 地球与磁层" width="100%" /><br />
+      <img src="docs/github-assets/live-earth.gif?v=20261226" alt="3D 地球与磁层" width="100%" /><br />
       <strong>3D 地球与磁层</strong><br />
       <sub>实时偶极子磁感线与太阳风粒子流仿真</sub>
     </td>
     <td width="50%" align="center">
-      <img src="docs/github-assets/live-wave.gif" alt="深海流体粒子波" width="100%" /><br />
+      <img src="docs/github-assets/live-wave.gif?v=20261226" alt="深海流体粒子波" width="100%" /><br />
       <strong>深海流体粒子波</strong><br />
       <sub>随桌面鼠标移动产生细腻波纹响应的双源谐波干涉场</sub>
     </td>
@@ -101,7 +101,7 @@
       <sub>基于 RK4 数值积分实时演算的发光混沌相空间轨迹</sub>
     </td>
     <td width="50%" align="center">
-      <img src="docs/github-assets/live-orbit.gif" alt="3D 行星轨道共振" width="100%" /><br />
+      <img src="docs/github-assets/live-orbit.gif?v=20261226" alt="3D 行星轨道共振" width="100%" /><br />
       <strong>3D 行星轨道共振</strong><br />
       <sub>8 大行星暗夜星系引力共振仿真，含小行星带与视差交互</sub>
     </td>

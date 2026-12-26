@@ -84,12 +84,12 @@ Built-in WebGL / RK4 physics scenes rendered smoothly behind your desktop icons 
 <table>
   <tr>
     <td width="50%" align="center">
-      <img src="docs/github-assets/live-earth.gif" alt="3D Earth Magnetosphere" width="100%" /><br />
+      <img src="docs/github-assets/live-earth.gif?v=20261226" alt="3D Earth Magnetosphere" width="100%" /><br />
       <strong>3D Earth &amp; Magnetosphere</strong><br />
       <sub>Real-time dipole magnetic field lines &amp; solar wind particles</sub>
     </td>
     <td width="50%" align="center">
-      <img src="docs/github-assets/live-wave.gif" alt="Deep-Sea Fluid Particle Wave" width="100%" /><br />
+      <img src="docs/github-assets/live-wave.gif?v=20261226" alt="Deep-Sea Fluid Particle Wave" width="100%" /><br />
       <strong>Deep-Sea Fluid Particle Wave</strong><br />
       <sub>Coherent harmonic wave field responding to cursor motion</sub>
     </td>
@@ -101,7 +101,7 @@ Built-in WebGL / RK4 physics scenes rendered smoothly behind your desktop icons 
       <sub>Continuous RK4 integration of glowing phase-space trajectories</sub>
     </td>
     <td width="50%" align="center">
-      <img src="docs/github-assets/live-orbit.gif" alt="3D Orbital Resonance" width="100%" /><br />
+      <img src="docs/github-assets/live-orbit.gif?v=20261226" alt="3D Orbital Resonance" width="100%" /><br />
       <strong>3D Orbital Resonance</strong><br />
       <sub>8-planet dark-space gravitational resonance with asteroid belt &amp; parallax</sub>
     </td>
