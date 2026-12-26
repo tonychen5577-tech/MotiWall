@@ -1,15 +1,15 @@
 # MotiWall — 全自研原生 Windows 动态壁纸与工程师桌面工作台
 
-**MotiWall v2.0.0** 是由 **ANSV.NET** 推出的免费、纯净、全自研单进程原生 Windows 10/11 动态壁纸引擎与工程师桌面工作台。
+**MotiWall v2.0.2** 是由 **ANSV.NET** 推出的免费、纯净、全自研单进程原生 Windows 10/11 动态壁纸引擎与工程师桌面工作台。
 
 [简体中文](README.zh-CN.md) | [English](README.md) | [官方网站 (motiwalls.com)](https://motiwalls.com/zh/)
 
 ---
 
-## 下载 v2.0.0（Windows 10 / 11 64位）
+## 下载 v2.0.2（Windows 10 / 11 64位）
 
-- **标准安装包（推荐 · 自包含运行环境）**：[`MotiWall-Setup-v2.0.0-x64.exe` (55.8 MB)](https://dl.motiwalls.com/MotiWall-Setup-v2.0.0-x64.exe)
-- **绿色便携免安装版（自包含运行环境）**：[`MotiWall-v2.0.0-win-x64.zip` (77.2 MB)](https://dl.motiwalls.com/MotiWall-v2.0.0-win-x64.zip)
+- **标准安装包（推荐 · 自包含运行环境）**：[`MotiWall-Setup-v2.0.2-x64.exe` (55.8 MB)](https://dl.motiwalls.com/MotiWall-Setup-v2.0.2-x64.exe)
+- **绿色便携免安装版（自包含运行环境）**：[`MotiWall-v2.0.2-win-x64.zip` (77.2 MB)](https://dl.motiwalls.com/MotiWall-v2.0.2-win-x64.zip)
 - **GitHub 发布页**：[查看最新版本](https://github.com/tonychen5577-tech/MotiWall/releases/latest)
 
 *(均已内置自包含运行库，开箱即用，无需额外安装 .NET 环境。)*
