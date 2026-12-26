@@ -5,6 +5,7 @@
 
   <p>
     <a href="https://github.com/tonychen5577-tech/MotiWall/releases/latest"><img src="https://img.shields.io/badge/Version-v2.0.8-0f172a?style=flat-square" alt="Version v2.0.8" /></a>
+    <a href="https://github.com/tonychen5577-tech/MotiWall/releases"><img src="https://img.shields.io/github/downloads/tonychen5577-tech/MotiWall/total?style=flat-square&label=Downloads&color=0284c7" alt="GitHub Downloads" /></a>
     <img src="https://img.shields.io/badge/Platform-Windows%2010%20%2F%2011%20x64-2563eb?style=flat-square" alt="Windows 10/11 x64" />
     <img src="https://img.shields.io/badge/Languages-8%20Live%20Switch-059669?style=flat-square" alt="8 Languages" />
     <img src="https://img.shields.io/badge/Runtime-Self--Contained-7c3aed?style=flat-square" alt="Self-Contained" />
