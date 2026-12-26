@@ -5,7 +5,7 @@
 
   <p>
     <a href="https://github.com/tonychen5577-tech/MotiWall/releases/latest"><img src="https://img.shields.io/badge/版本-v2.0.8-0f172a?style=flat-square" alt="Version v2.0.8" /></a>
-    <a href="https://github.com/tonychen5577-tech/MotiWall/releases"><img src="https://img.shields.io/github/downloads/tonychen5577-tech/MotiWall/total?style=flat-square&label=%E4%B8%8B%E8%BD%BD%E6%AC%A1%E6%95%B0&color=0284c7" alt="GitHub 下载次数" /></a>
+    <a href="https://github.com/tonychen5577-tech/MotiWall/releases"><img src="https://img.shields.io/endpoint?url=https%3A%2F%2Fdl.motiwalls.com%2F_badge%3Flang%3Dzh&style=flat-square" alt="全渠道下载" /></a>
     <img src="https://img.shields.io/badge/系统-Windows%2010%20%2F%2011%20x64-2563eb?style=flat-square" alt="Windows 10/11 x64" />
     <img src="https://img.shields.io/badge/语言-8%20国语言热切换-059669?style=flat-square" alt="8 Languages" />
     <img src="https://img.shields.io/badge/运行环境-免配置自包含-7c3aed?style=flat-square" alt="Self-Contained" />
