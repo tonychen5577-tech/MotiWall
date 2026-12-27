@@ -1,14 +1,14 @@
 {
-  "version": "2.0.9",
+  "version": "2.0.10",
   "minPatchVersion": "2.0.2",
-  "fileName": "MotiWall-Setup-v2.0.9-x64.exe",
-  "url": "https://dl.motiwalls.com/MotiWall-Setup-v2.0.9-x64.exe",
-  "fullFileName": "MotiWall-Setup-v2.0.9-x64.exe",
-  "fullUrl": "https://dl.motiwalls.com/MotiWall-Setup-v2.0.9-x64.exe",
-  "portableUrl": "https://dl.motiwalls.com/MotiWall-v2.0.9-win-x64.zip",
-  "patchUrl": "https://dl.motiwalls.com/MotiWall-patch-v2.0.9.zip",
-  "changelog_zh": "## MotiWall v2.0.9 (Native 全自研原生版)\n\n- 月历与里程碑倒数日全面升级：新增上月/今天/下月翻页按钮、支持添加/删除多个自定义项目节点、点击日期快速添加里程碑、日历高亮圆点标记，以及临近 3 天/当天交付自动高亮提醒（支持 8 国语言与配置持久化）\n- 八大行星 3D 场景视觉升级（深空星云、多色闪烁繁星、柯伊伯带）与 3D 场景远程热同步\n- 极速增量升级包仅 2.78 MB",
-  "changelog_en": "## MotiWall v2.0.9 (Native Clean-Room Core)\n\n- Upgraded Monthly Calendar & Milestone Countdown: Added Prev/Today/Next month navigation, multi-milestone list management, click-any-date quick add, calendar dot markers, and 3-day/same-day alert highlights (8 languages + profile persistence)\n- Enhanced 3D Orbital Resonance (deep-space nebula, twinkling starfield, Kuiper belt) & Remote 3D Scenes Hot-Sync\n- Slim 2.78 MB incremental patch updates",
-  "changelog": "## MotiWall v2.0.9 (Native 全自研原生版)\n\n- 月历与里程碑倒数日全面升级：新增上月/今天/下月翻页按钮、支持添加/删除多个自定义项目节点、点击日期快速添加里程碑、日历高亮圆点标记，以及临近 3 天/当天交付自动高亮提醒（支持 8 国语言与配置持久化）\n- 八大行星 3D 场景视觉升级（深空星云、多色闪烁繁星、柯伊伯带）与 3D 场景远程热同步\n- 极速增量升级包仅 2.78 MB",
-  "changelogEn": "## MotiWall v2.0.9 (Native Clean-Room Core)\n\n- Upgraded Monthly Calendar & Milestone Countdown: Added Prev/Today/Next month navigation, multi-milestone list management, click-any-date quick add, calendar dot markers, and 3-day/same-day alert highlights (8 languages + profile persistence)\n- Enhanced 3D Orbital Resonance (deep-space nebula, twinkling starfield, Kuiper belt) & Remote 3D Scenes Hot-Sync\n- Slim 2.78 MB incremental patch updates"
+  "fileName": "MotiWall-Setup-v2.0.10-x64.exe",
+  "url": "https://dl.motiwalls.com/MotiWall-Setup-v2.0.10-x64.exe",
+  "fullFileName": "MotiWall-Setup-v2.0.10-x64.exe",
+  "fullUrl": "https://dl.motiwalls.com/MotiWall-Setup-v2.0.10-x64.exe",
+  "portableUrl": "https://dl.motiwalls.com/MotiWall-v2.0.10-win-x64.zip",
+  "patchUrl": "https://dl.motiwalls.com/MotiWall-patch-v2.0.10.zip",
+  "changelog_zh": "## MotiWall v2.0.10 (Native 全自研原生版)\n\n- 修复 ANSV 动态视界重启还原问题：在桌面右下角扩展设置或壁纸库切换 3D 动态场景时，自动同步清空静态背景记录并关闭冲突的背景轮播，重启后稳定保留所选 3D 场景\n- 活跃客户端版本与渠道匿名统计支持\n- 极速增量升级包仅 2.79 MB",
+  "changelog_en": "## MotiWall v2.0.10 (Native Clean-Room Core)\n\n- Fixed ANSV Live Vision Persistence: Switching to any 3D live scene from either the Desktop Hub quick settings or Library now properly clears CustomHubBgUrls and pauses conflicting slideshows so the live scene persists across restarts\n- Anonymous active client version & channel telemetry support\n- Slim 2.79 MB incremental patch updates",
+  "changelog": "## MotiWall v2.0.10 (Native 全自研原生版)\n\n- 修复 ANSV 动态视界重启还原问题：在桌面右下角扩展设置或壁纸库切换 3D 动态场景时，自动同步清空静态背景记录并关闭冲突的背景轮播，重启后稳定保留所选 3D 场景\n- 活跃客户端版本与渠道匿名统计支持\n- 极速增量升级包仅 2.79 MB",
+  "changelogEn": "## MotiWall v2.0.10 (Native Clean-Room Core)\n\n- Fixed ANSV Live Vision Persistence: Switching to any 3D live scene from either the Desktop Hub quick settings or Library now properly clears CustomHubBgUrls and pauses conflicting slideshows so the live scene persists across restarts\n- Anonymous active client version & channel telemetry support\n- Slim 2.79 MB incremental patch updates"
 }
