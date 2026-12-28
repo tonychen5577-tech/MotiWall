@@ -1,6 +1,6 @@
 {
   "source": "NASA Public Domain & ANSV Lab (4K Curated)",
-  "count": 36,
+  "count": 37,
   "items": [
     {
       "id": "ansv_lra_halbach",
@@ -248,6 +248,19 @@
       "category": "emlab",
       "file": "ansv_19.jpg",
       "url": "https://motiwalls.com/wallpapers/ansv_19.jpg?v=20261228"
+    },
+    {
+      "id": "ansv_newyear_2027_sculpture",
+      "title": "2027 · Precision Mechatronic Sculpture",
+      "titleZh": "2027 · 精密机电雕塑",
+      "subtitle": "行星齿轮轴承与微型电磁绕组重构的新年符号",
+      "subtitleEn": "New Year emblem rebuilt with planetary gear bearings and micro electromagnetic windings",
+      "description": "2027 元旦全球通用视觉：摒弃传统文字海报，以深空钛金、哑光阳极氧化铝、缎面碳纤维与拉丝古铜直接锻造立体 2027 机械雕塑。数字 “0” 巧妙解构为内置微型铜线圈的行星齿轮轴承环，青蓝与琥珀金光效沿剖切流道与齿圈微弱呼吸；画面零语种门槛，完美适配多语言桌面界面，寓意新的一年以精密结构与澎湃动力开启新程。",
+      "orig": "1920x1080",
+      "resolution": "3840x2160",
+      "category": "emlab",
+      "file": "ansv_20.jpg",
+      "url": "https://motiwalls.com/wallpapers/ansv_20.jpg?v=20261228"
     },
     {
       "id": "iss071e439624",
