@@ -1,6 +1,6 @@
 {
   "source": "NASA Public Domain & ANSV Lab (4K Curated)",
-  "count": 35,
+  "count": 36,
   "items": [
     {
       "id": "ansv_lra_halbach",
@@ -235,6 +235,19 @@
       "category": "emlab",
       "file": "ansv_18.jpg",
       "url": "https://motiwalls.com/wallpapers/ansv_18.jpg?v=20261221"
+    },
+    {
+      "id": "ansv_newyear_2027_gears",
+      "title": "2027 Time Gears · Precision Linkage",
+      "titleZh": "2027 时间齿轮 · 精密联动",
+      "subtitle": "渐开线齿轮系啮合传动与新纪元时序节拍耦合",
+      "subtitleEn": "Involute gear train meshing coupled with New Era timing cadence",
+      "description": "2027 元旦限定视觉：以深空钛金、哑光碳纤与琥珀金铜打造的对称复合齿轮联动机构，环绕刻有罗马数字表盘与 ANSV 标识的太阳轮核心，外圈青蓝与琥珀金转向矢量箭头呼应 Gear-NVH 传动逻辑。寓意新的一年每一项规划与时间节拍，都能如高精度渐开线齿轮般严丝合缝、平稳运转。",
+      "orig": "1920x1080",
+      "resolution": "3840x2160",
+      "category": "emlab",
+      "file": "ansv_19.jpg",
+      "url": "https://motiwalls.com/wallpapers/ansv_19.jpg?v=20261228"
     },
     {
       "id": "iss071e439624",
