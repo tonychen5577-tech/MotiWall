@@ -128,6 +128,29 @@
       font-family: inherit;
     }
     .lang-select:hover, .lang-select:focus { border-color: var(--ink); outline: none; }
+    .shot-card { position: relative; }
+    .ny27-badge {
+      position: absolute; top: 10px; right: 10px; z-index: 2;
+      padding: 3px 9px; border-radius: 6px;
+      background: linear-gradient(135deg, rgba(15, 23, 42, 0.92), rgba(30, 41, 59, 0.92));
+      border: 1px solid rgba(245, 158, 11, 0.72);
+      color: #fbbf24; font-size: 10.5px; font-weight: 700; letter-spacing: 0.06em;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.28);
+    }
+    .ny27-strip {
+      display: none; margin-top: 12px; padding: 10px 14px; border-radius: 10px;
+      background: linear-gradient(90deg, rgba(15, 23, 42, 0.96), rgba(30, 41, 59, 0.94));
+      border: 1px solid rgba(245, 158, 11, 0.5);
+      color: #f8fafc; font-size: 13px; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+    }
+    .ny27-strip b { color: #fbbf24; }
+    .ny27-strip button {
+      border: 1px solid rgba(245, 158, 11, 0.65); background: rgba(245, 158, 11, 0.14);
+      color: #fde68a; border-radius: 6px; padding: 5px 12px; font-size: 12px; font-weight: 600; cursor: pointer;
+    }
+    .ny27-strip button:hover { background: rgba(245, 158, 11, 0.25); }
+    @keyframes ny27Pulse { 0% { box-shadow: 0 0 0 0 rgba(245,158,11,0.55); } 100% { box-shadow: 0 0 0 10px rgba(245,158,11,0); } }
+    .ny27-focus { border-color: #f59e0b !important; animation: ny27Pulse 1.1s ease-out 2; }
   </style>
   <script type="text/javascript">
     (function(c,l,a,r,i,t,y){
@@ -166,13 +189,17 @@
       <span class="eyebrow mono">ANSV LAB // 4K ENGINEERING &amp; COSMOS GALLERY</span>
       <h1>4K 工程与宇宙壁纸图库</h1>
       <p class="hero-desc">
-        收录 ANSV 原创电磁仿真、精密执行器、声振频谱与 NASA 深空精选共 35 张真 4K（3840×2160）壁纸。本页直接读取云端清单动态渲染，MotiWall 桌面客户端会自动同步并轮播最新图库。
+        收录 ANSV 原创电磁仿真、精密执行器、声振频谱与 NASA 深空精选共 37 张真 4K（3840×2160）壁纸。本页直接读取云端清单动态渲染，MotiWall 桌面客户端会自动同步并轮播最新图库。
       </p>
       <div class="notice-banner">
         <div style="font-size:14px;color:var(--ink);line-height:1.6;">
           <b style="color:var(--accent);">提示：</b>网页预览含 ANSV · MotiWall 徽标；下载安装 MotiWall 客户端即可自动同步无水印纯净 4K 原图。
         </div>
         <a class="btn btn-primary" href="https://dl.motiwalls.com/MotiWall-Setup-v2.0.11-x64.exe" target="_blank">下载 MotiWall v2.0.11</a>
+      </div>
+      <div class="ny27-strip" id="ny27-strip">
+        <span><b class="mono">2027 元旦特辑上线</b> · 新增「2027 时间齿轮」与「2027 精密机电雕塑」两款 4K 壁纸，全渠道客户端免升级直达。</span>
+        <button type="button" id="ny27-jump">直达元旦特辑 ↓</button>
       </div>
     </section>
 
@@ -583,15 +610,21 @@
 
         function renderGrid() {
           const list = activeCat === 'all' ? items : items.filter(x => (x.category || 'cosmos') === activeCat);
+          const nowTs = Date.now();
+          const showNyBadge = nowTs >= Date.parse('2026-12-27T00:00:00Z') && nowTs <= Date.parse('2027-01-06T23:59:59Z');
           gridEl.innerHTML = list.map(it => {
             const isAnsv = (it.category === 'emlab');
-            const imgSrc = isAnsv ? `/wallpapers/preview/${it.file}?v=20261220` : `/wallpapers/${it.file}`;
+            const isNy27 = (it.file === 'ansv_19.jpg' || it.file === 'ansv_20.jpg');
+            const imgSrc = isAnsv ? `/wallpapers/preview/${it.file}?v=20261228` : `/wallpapers/${it.file}`;
             const title = it.titleZh || it.title || it.id;
             const sub = it.subtitle ? `<div class="shot-sub">${it.subtitle}</div>` : '';
             const desc = it.description ? `<div class="shot-desc">${it.description}</div>` : '';
             const badge = isAnsv ? 'ANSV 原创 · 含徽标预览' : 'NASA 公有领域 4K';
+            const nyTag = (showNyBadge && isNy27) ? '<span class="ny27-badge mono">2027 NEW YEAR</span>' : '';
+            const cardId = it.file === 'ansv_19.jpg' ? ' id="ny27-target"' : '';
             return `
-              <a class="shot-card" href="${imgSrc}" target="_blank">
+              <a class="shot-card"${cardId} href="${imgSrc}" target="_blank">
+                ${nyTag}
                 <img src="${imgSrc}" loading="lazy" alt="${title}" />
                 <div class="shot-cap">
                   <div class="shot-title">${title}</div>
@@ -605,6 +638,23 @@
 
         renderTabs();
         renderGrid();
+        const strip = document.getElementById('ny27-strip');
+        const jumpToNy27 = () => {
+          activeCat = 'emlab';
+          renderTabs();
+          renderGrid();
+          const el = document.getElementById('ny27-target');
+          if (el) {
+            el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            el.classList.add('ny27-focus');
+          }
+        };
+        const tNow = Date.now();
+        if (strip && tNow >= Date.parse('2026-12-27T00:00:00Z') && tNow <= Date.parse('2027-01-06T23:59:59Z')) {
+          strip.style.display = 'flex';
+          document.getElementById('ny27-jump')?.addEventListener('click', jumpToNy27);
+          if (location.hash === '#ny27') setTimeout(jumpToNy27, 150);
+        }
       } catch (e) {
         gridEl.textContent = '图库加载失败，请刷新重试。';
       }
