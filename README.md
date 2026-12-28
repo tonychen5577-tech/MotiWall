@@ -4,7 +4,7 @@
   <p><strong>100% Native Single-Process Dynamic Wallpaper Engine &amp; Engineering Desktop Workbench for Windows 10 / 11</strong></p>
 
   <p>
-    <a href="https://github.com/tonychen5577-tech/MotiWall/releases/latest"><img src="https://img.shields.io/badge/Version-v2.0.10-0f172a?style=flat-square" alt="Version v2.0.10" /></a>
+    <a href="https://github.com/tonychen5577-tech/MotiWall/releases/latest"><img src="https://img.shields.io/badge/Version-v2.0.11-0f172a?style=flat-square" alt="Version v2.0.11" /></a>
     <a href="https://github.com/tonychen5577-tech/MotiWall/releases"><img src="https://img.shields.io/endpoint?url=https%3A%2F%2Fdl.motiwalls.com%2F_badge&style=flat-square" alt="Total Downloads" /></a>
     <a href="https://github.com/tonychen5577-tech/MotiWall/stargazers"><img src="https://img.shields.io/github/stars/tonychen5577-tech/MotiWall?style=flat-square&label=Stars&color=eab308" alt="GitHub Stars" /></a>
     <a href="https://github.com/tonychen5577-tech/MotiWall/releases/latest"><img src="https://img.shields.io/github/release-date/tonychen5577-tech/MotiWall?style=flat-square&label=Updated&color=0d9488" alt="Release Date" /></a>
@@ -28,24 +28,24 @@
 
 ---
 
-## Download v2.0.10 (Windows 10 / 11 x64)
+## Download v2.0.11 (Windows 10 / 11 x64)
 
 Self-contained native executable — **no external .NET runtime installation required**.
 
 | Edition | Size | Description | Download |
 | :--- | :--- | :--- | :--- |
-| **Standard Installer** *(Recommended)* | `82.4 MB` | Clean Windows installer with Start Menu &amp; auto-update support | [MotiWall-Setup-v2.0.10-x64.exe](https://dl.motiwalls.com/MotiWall-Setup-v2.0.10-x64.exe) |
-| **Portable ZIP** | `104.3 MB` | Zero-install archive, extract and run anywhere | [MotiWall-v2.0.10-win-x64.zip](https://dl.motiwalls.com/MotiWall-v2.0.10-win-x64.zip) |
+| **Standard Installer** *(Recommended)* | `80.4 MB` | Clean Windows installer with Start Menu &amp; auto-update support | [MotiWall-Setup-v2.0.11-x64.exe](https://dl.motiwalls.com/MotiWall-Setup-v2.0.11-x64.exe) |
+| **Portable ZIP** | `101.2 MB` | Zero-install archive, extract and run anywhere | [MotiWall-v2.0.11-win-x64.zip](https://dl.motiwalls.com/MotiWall-v2.0.11-win-x64.zip) |
 | **GitHub Releases** | — | All historical releases &amp; checksums | [Latest Release](https://github.com/tonychen5577-tech/MotiWall/releases/latest) |
 
 ---
 
-## What's New in v2.0.10
+## What's New in v2.0.11
 
-- **Bundled 4K Wallpapers in Local Library**: All **18 curated ANSV 4K static wallpapers** now appear directly inside the Local Wallpaper Library with localized titles and read-only protection — ready for instant offline switching, Hub background setup, and multi-image slideshows.
-- **Ultra-Fast 2.78 MB Incremental Patches**: Patch updates skip immutable bundled 4K assets, cutting hot-update downloads by ~10×.
-- **Custom Bottom-Right Update Toast**: 6-hour background update checks display a clean dark WPF toast that bypasses Windows Focus Assist.
-- **Silent Tray Startup &amp; IME Fix**: Starts quietly in the system tray (with a one-time dismissible taskbar icon guide), plus native Windows IME composition support in Desktop Hub inputs and Quick Bookmarks edit protection.
+- **Windows 10 Compatibility (`.NET 8` LTS)**: Switched the self-contained runtime to `.NET 8` LTS to fix `0xC0000602` startup crashes on older Windows 10 builds, added pre-WPF startup error guarding, and default-show main window on direct launch.
+- **Win11 24H2+ Desktop Icon &amp; Right-Click Guard**: Waits for Explorer's desktop icon layer on boot, blocks accidental Z-order elevation on desktop clicks via `WndProc`, and keeps a lightweight background guard.
+- **Dead-Proxy Fallback &amp; Gallery Thumbnails**: Automatically falls back to direct connection when a stale local proxy refuses connection, and routes all gallery thumbnails through `NetworkHelper`.
+- **Online Gallery &amp; Workbench Slideshow**: Split `ANSV Original` (`ansv:emlab`) subcategory under `ANSV Curated`, synced all 16 two-level online categories with first-image preview thumbnails to Workbench slideshow, and unified Hub/Workbench intervals.
 
 ---
 

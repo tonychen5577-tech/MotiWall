@@ -1,0 +1,13 @@
+{
+  "routes": [
+    {
+      "routePath": "/updates/:path*",
+      "mountPath": "/updates",
+      "method": "",
+      "module": [
+        "updates/[[path]].js:onRequest"
+      ]
+    }
+  ],
+  "baseURL": "/"
+}

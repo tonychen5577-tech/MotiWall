@@ -4,7 +4,7 @@
   <p><strong>100% 全自研单进程原生 Windows 10 / 11 动态壁纸引擎与工程师桌面工作台</strong></p>
 
   <p>
-    <a href="https://github.com/tonychen5577-tech/MotiWall/releases/latest"><img src="https://img.shields.io/badge/版本-v2.0.10-0f172a?style=flat-square" alt="Version v2.0.10" /></a>
+    <a href="https://github.com/tonychen5577-tech/MotiWall/releases/latest"><img src="https://img.shields.io/badge/版本-v2.0.11-0f172a?style=flat-square" alt="Version v2.0.11" /></a>
     <a href="https://github.com/tonychen5577-tech/MotiWall/releases"><img src="https://img.shields.io/endpoint?url=https%3A%2F%2Fdl.motiwalls.com%2F_badge%3Flang%3Dzh&style=flat-square" alt="全渠道下载" /></a>
     <a href="https://github.com/tonychen5577-tech/MotiWall/stargazers"><img src="https://img.shields.io/github/stars/tonychen5577-tech/MotiWall?style=flat-square&label=Stars&color=eab308" alt="GitHub Stars" /></a>
     <a href="https://github.com/tonychen5577-tech/MotiWall/releases/latest"><img src="https://img.shields.io/github/release-date/tonychen5577-tech/MotiWall?style=flat-square&label=%E6%9C%80%E8%BF%91%E6%9B%B4%E6%96%B0&color=0d9488" alt="最近更新" /></a>
@@ -28,24 +28,24 @@
 
 ---
 
-## 下载 v2.0.10（Windows 10 / 11 64位）
+## 下载 v2.0.11（Windows 10 / 11 64位）
 
 均已内置自包含运行库，**开箱即用，无需额外安装 .NET 环境**。
 
 | 版本 | 体积 | 说明 | 下载链接 |
 | :--- | :--- | :--- | :--- |
-| **标准安装包** *（推荐）* | `82.4 MB` | 标准安装向导，支持开始菜单、开机自启与自动增量更新 | [MotiWall-Setup-v2.0.10-x64.exe](https://dl.motiwalls.com/MotiWall-Setup-v2.0.10-x64.exe) |
-| **绿色便携免安装版** | `104.3 MB` | 解压即用，不写入系统安装目录 | [MotiWall-v2.0.10-win-x64.zip](https://dl.motiwalls.com/MotiWall-v2.0.10-win-x64.zip) |
+| **标准安装包** *（推荐）* | `80.4 MB` | 标准安装向导，支持开始菜单、开机自启与自动增量更新 | [MotiWall-Setup-v2.0.11-x64.exe](https://dl.motiwalls.com/MotiWall-Setup-v2.0.11-x64.exe) |
+| **绿色便携免安装版** | `101.2 MB` | 解压即用，不写入系统安装目录 | [MotiWall-v2.0.11-win-x64.zip](https://dl.motiwalls.com/MotiWall-v2.0.11-win-x64.zip) |
 | **GitHub 发布页** | — | 历史版本与完整发行说明 | [查看最新版本](https://github.com/tonychen5577-tech/MotiWall/releases/latest) |
 
 ---
 
-## v2.0.10 最新更新亮点
+## v2.0.11 最新更新亮点
 
-- **内置 18 张 4K 静态壁纸直达「本地壁纸库」**：内置 ANSV 精选 4K 壁纸现已直接展示在本地壁纸库中，自动匹配中英文标题并支持只读防误删保护，离线即可直接切换、设为工作台背景或加入背景轮播。
-- **2.78 MB 极速增量热升级**：增量包自动跳过不变的内置 4K 大图，体积较旧版缩减约 10 倍，几秒完成更新。
-- **右下角自绘升级提示弹窗**：后台每 6 小时自动检测更新，自绘深色 WPF 弹窗不受 Win11 勿扰模式或系统通知折叠限制。
-- **静默托盘启动与原生输入法优化**：启动后静默驻留右下角托盘（首次安装带任务栏纯图标引导），并修复中文拼音输入法在桌面便签/书签中的候选框焦点问题。
+- **Win10 兼容性修复（切换 .NET 8 LTS）**：将运行时切回 `.NET 8` LTS，彻底解决部分老版本 Win10（如 `19041`）双击闪退 `0xC0000602` 打不开的问题，并补充前置启动异常兜底与直接双击显示主窗口。
+- **Win11 24H2+ 桌面图标与右键防遮挡自愈**：开机等待桌面图标层就绪后再挂载壁纸，通过 `WndProc` 拦截点击桌面引起的 Z 序上浮并保持后台巡检。
+- **网络死代理回退与图库缩略图修复**：残留本地代理端口拒连时自动回退直连，缩略图统一走 `NetworkHelper` 加载并优化全球通用超时提示。
+- **在线图库与工作台轮播升级**：`ANSV 精选` 新增 `ANSV 原创工程` 独立二级分类，工作台背景轮播同步全部 16 个在线二级分类并支持首图预览、统一动静混播与 Hub 频次联动。
 
 ---
 

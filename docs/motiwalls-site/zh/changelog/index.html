@@ -159,16 +159,36 @@
       <span class="eyebrow mono">ANSV LAB // RELEASE HISTORY</span>
       <h1>MotiWall 更新日志与版本历史</h1>
       <p class="hero-desc">
-        官方发布历史与版本演进记录。MotiWall v2.0.10 起全面升级为全自研单进程原生架构，安装包仅 82.4 MB，免外置运行库开箱即用。
+        官方发布历史与版本演进记录。MotiWall v2.0.11 全面切回 .NET 8 LTS，兼顾老版本 Win10 与 Win11 24H2+，安装包仅 80.4 MB，免外置运行库开箱即用。
       </p>
     </section>
 
     <section class="timeline">
-      <article class="release-card latest" id="v2.0.10">
+      <article class="release-card latest" id="v2.0.11">
+        <div class="release-head">
+          <div class="release-ver">
+            <span>v2.0.11 Native</span>
+            <span class="badge mono">最新版 · 2026-12-28</span>
+          </div>
+          <div class="release-links">
+            <a href="https://dl.motiwalls.com/MotiWall-Setup-v2.0.11-x64.exe" target="_blank">标准安装包 (80.4 MB)</a>
+            <a href="https://dl.motiwalls.com/MotiWall-v2.0.11-win-x64.zip" target="_blank">便携免安装版 (101.2 MB)</a>
+            <a href="https://github.com/tonychen5577-tech/MotiWall/releases/tag/v2.0.11" target="_blank">GitHub Release</a>
+          </div>
+        </div>
+        <ul class="release-list">
+          <li><b>Win10 兼容性修复（切换 .NET 8 LTS）</b>：将运行时切回 .NET 8 LTS，彻底解决部分老版本 Win10（如 19041）双击闪退打不开的问题，并补充前置启动异常兜底与直接双击显示主窗口。</li>
+          <li><b>Win11 24H2+ 桌面图标与右键防遮挡自愈</b>：开机等待桌面图标层就绪后再挂载壁纸，通过 <code>WndProc</code> 拦截点击桌面引起的 Z 序上浮并保持后台巡检。</li>
+          <li><b>网络死代理回退与图库缩略图修复</b>：残留本地代理端口拒连时自动回退直连，缩略图统一走 <code>NetworkHelper</code> 加载并优化全球通用超时提示。</li>
+          <li><b>在线图库与工作台轮播升级</b>：ANSV 精选新增「ANSV 原创工程」独立二级分类，工作台背景轮播同步全部 16 个在线二级分类并支持首图预览、统一动静混播与 Hub 频次联动。</li>
+        </ul>
+      </article>
+
+      <article class="release-card" id="v2.0.10">
         <div class="release-head">
           <div class="release-ver">
             <span>v2.0.10 Native</span>
-            <span class="badge mono">最新版 · 2026-12-25</span>
+            <span class="badge mono">2026-12-25</span>
           </div>
           <div class="release-links">
             <a href="https://dl.motiwalls.com/MotiWall-Setup-v2.0.10-x64.exe" target="_blank">标准安装包 (82.4 MB)</a>

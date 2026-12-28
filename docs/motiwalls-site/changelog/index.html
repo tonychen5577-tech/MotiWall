@@ -159,16 +159,36 @@
       <span class="eyebrow mono">ANSV LAB // RELEASE HISTORY</span>
       <h1>MotiWall Changelog &amp; Release Notes</h1>
       <p class="hero-desc">
-        Official release history for MotiWall — featuring the all-new 100% self-developed single-process Native v2.0.10 architecture.
+        Official release history for MotiWall — featuring the all-new 100% self-developed single-process Native v2.0.11 architecture.
       </p>
     </section>
 
     <section class="timeline">
-      <article class="release-card latest" id="v2.0.10">
+      <article class="release-card latest" id="v2.0.11">
+        <div class="release-head">
+          <div class="release-ver">
+            <span>v2.0.11 Native</span>
+            <span class="badge mono">LATEST · 2026-12-28</span>
+          </div>
+          <div class="release-links">
+            <a href="https://dl.motiwalls.com/MotiWall-Setup-v2.0.11-x64.exe" target="_blank">Installer EXE (80.4 MB)</a>
+            <a href="https://dl.motiwalls.com/MotiWall-v2.0.11-win-x64.zip" target="_blank">Portable ZIP (101.2 MB)</a>
+            <a href="https://github.com/tonychen5577-tech/MotiWall/releases/tag/v2.0.11" target="_blank">GitHub Release</a>
+          </div>
+        </div>
+        <ul class="release-list">
+          <li><b>Windows 10 Compatibility (.NET 8 LTS)</b>: Switched self-contained runtime to .NET 8 LTS to fix startup crashes on older Windows 10 builds, added pre-WPF startup error guarding, and default-show main window on direct launch.</li>
+          <li><b>Win11 24H2+ Desktop Icon &amp; Right-Click Guard</b>: Waits for Explorer's desktop icon layer on boot, blocks accidental Z-order elevation on desktop clicks via <code>WndProc</code>, and keeps a lightweight background guard.</li>
+          <li><b>Dead-Proxy Direct Fallback &amp; Gallery Thumbnails</b>: Automatically falls back to direct connection when a stale local proxy refuses connection, and loads all gallery thumbnails via <code>NetworkHelper</code>.</li>
+          <li><b>Online Gallery &amp; Workbench Slideshow</b>: Split <code>ANSV Original</code> subcategory under ANSV Curated, synced all 16 two-level online categories with first-image previews to Workbench slideshow, and unified Hub/Workbench intervals.</li>
+        </ul>
+      </article>
+
+      <article class="release-card" id="v2.0.10">
         <div class="release-head">
           <div class="release-ver">
             <span>v2.0.10 Native</span>
-            <span class="badge mono">LATEST · 2026-12-25</span>
+            <span class="badge mono">2026-12-25</span>
           </div>
           <div class="release-links">
             <a href="https://dl.motiwalls.com/MotiWall-Setup-v2.0.10-x64.exe" target="_blank">Installer EXE (82.4 MB)</a>
