@@ -178,19 +178,16 @@
         <div class="release-head">
           <div class="release-ver">
             <span>v2.0.12 Native</span>
-            <span class="badge mono">LATEST · 2026-12-29</span>
+            <span class="badge mono">最新版 · 2026-12-29</span>
           </div>
           <div class="release-links">
-            <a href="https://dl.motiwalls.com/MotiWall-Setup-v2.0.12-x64.exe" target="_blank">Installer EXE (80.4 MB)</a>
-            <a href="https://dl.motiwalls.com/MotiWall-v2.0.12-win-x64.zip" target="_blank">Portable ZIP (101.2 MB)</a>
+            <a href="https://dl.motiwalls.com/MotiWall-Setup-v2.0.12-x64.exe" target="_blank">インストーラー EXE (80.4 MB)</a>
+            <a href="https://dl.motiwalls.com/MotiWall-v2.0.12-win-x64.zip" target="_blank">ポータブル ZIP (101.2 MB)</a>
             <a href="https://github.com/tonychen5577-tech/MotiWalls/releases/tag/v2.0.12" target="_blank">GitHub Release</a>
           </div>
         </div>
         <ul class="release-list">
-          <li><b>Rebranded to MotiWalls</b>: Unified window titles, tray tooltip, desktop shortcut, 8-language UI strings, and website branding while preserving seamless in-place updates.</li>
-          <li><b>True Zero-GPU Pause</b>: Pausing live wallpapers halts the 3D render loop and freezes frames cleanly while keeping live CPU/GPU telemetry active.</li>
-          <li><b>Hub &amp; Slideshow Polish</b>: Fixed the Hub Next-button position across photo/live modes, defaulted slideshow to 4 Live 3D scenes + ANSV Original with auto cloud scene sync.</li>
-          <li><b>8-Language Wallpaper Titles &amp; Hover Tooltips</b>: Localized all 37 ANSV/NASA 4K wallpaper titles across 8 languages and added 200ms hover tooltips for full titles.</li>
+          <li><b>ブランド名を MotiWalls へ統一</b>：ウィンドウタイトル、トレイ、ショートカット、8 言語 UI、公式サイトを MotiWalls に統一（既存インプレース更新互換を維持）。</li><li><b>一時停止時の完全ゼロ GPU 消費</b>：ライブ壁紙の一時停止時に 3D 描画ループを停止しつつ、CPU/GPU ハードウェア計測はリアルタイム更新を継続します。</li><li><b>Hub ＆ スライドショー改善</b>：「次へ」ボタン位置を固定し、デフォルトで 4 種の Live 3D + ANSV オリジナルを選択（クラウド新着自動追加対応）。</li><li><b>8 言語壁紙タイトル＆ホバーツールチップ</b>：全 37 枚の ANSV/NASA 4K 壁紙タイトルを 8 言語化し、200ms ホバーで全文表示に対応しました。</li>
         </ul>
       </article>
 
@@ -201,45 +198,13 @@
             <span class="badge mono">2026-12-28</span>
           </div>
           <div class="release-links">
-            <a href="https://dl.motiwalls.com/MotiWall-Setup-v2.0.11-x64.exe" target="_blank">Installer EXE (80.4 MB)</a>
-            <a href="https://dl.motiwalls.com/MotiWall-v2.0.11-win-x64.zip" target="_blank">Portable ZIP (101.2 MB)</a>
+            <a href="https://dl.motiwalls.com/MotiWall-Setup-v2.0.11-x64.exe" target="_blank">インストーラー EXE (80.4 MB)</a>
+            <a href="https://dl.motiwalls.com/MotiWall-v2.0.11-win-x64.zip" target="_blank">ポータブル ZIP (101.2 MB)</a>
             <a href="https://github.com/tonychen5577-tech/MotiWalls/releases/tag/v2.0.11" target="_blank">GitHub Release</a>
           </div>
         </div>
         <ul class="release-list">
-          <li><b>Windows 10 Compatibility (.NET 8 LTS)</b>: Switched self-contained runtime to .NET 8 LTS to fix startup crashes on older Windows 10 builds, added pre-WPF startup error guarding, and default-show main window on direct launch.</li>
-          <li><b>Win11 24H2+ Desktop Icon &amp; Right-Click Guard</b>: Waits for Explorer's desktop icon layer on boot, blocks accidental Z-order elevation on desktop clicks via <code>WndProc</code>, and keeps a lightweight background guard.</li>
-          <li><b>Dead-Proxy Direct Fallback &amp; Gallery Thumbnails</b>: Automatically falls back to direct connection when a stale local proxy refuses connection, and loads all gallery thumbnails via <code>NetworkHelper</code>.</li>
-          <li><b>Online Gallery &amp; Workbench Slideshow</b>: Split <code>ANSV Original</code> subcategory under ANSV Curated, synced all 16 two-level online categories with first-image previews to Workbench slideshow, and unified Hub/Workbench intervals.</li>
-        </ul>
-      </article>
-
-      <article class="release-card" id="v2.0.10">
-        <div class="release-head">
-          <div class="release-ver">
-            <span>v2.0.10 Native</span>
-            <span class="badge mono">2026-12-25</span>
-          </div>
-          <div class="release-links">
-            <a href="https://dl.motiwalls.com/MotiWall-Setup-v2.0.10-x64.exe" target="_blank">Installer EXE (82.4 MB)</a>
-            <a href="https://dl.motiwalls.com/MotiWall-v2.0.10-win-x64.zip" target="_blank">Portable ZIP (104.3 MB)</a>
-            <a href="https://github.com/tonychen5577-tech/MotiWalls/releases/tag/v2.0.10" target="_blank">GitHub Release</a>
-          </div>
-        </div>
-        <ul class="release-list">
-          <li><b>100% Self-Developed Single-Process Native Core</b>: Rebuilt from the ground up on .NET 9 + Win32/WebView2 with zero legacy multi-process bloat—shrinking the self-contained installer to <b>82.4 MB</b> and adding full Win11 24H2 (Build 26100/26300) desktop layer support.</li>
-          <li><b>Unified Desktop Canvas &amp; Pure View UX</b>: Desktop Hub seamlessly blends 4K static galleries, local multi-select slideshows, MP4/WebM video loops, and 3 real-time WebGL physics scenes. The bottom-right quick settings button stays hidden until hovered, and 1-Click Pure View hides all widgets.</li>
-          <li><b>9 Modular Hub Widgets &amp; Non-Admin Telemetry</b>: Dual-timezone weather, non-admin CPU/GPU temp &amp; multi-NIC monitoring (NVML + Thermal Zone), ANSV solver watcher + 29 motor/EM unit conversions, sticky notes, audio spectrum, Pomodoro, calendar, bookmarks, and quotes.</li>
-          <li><b>8-Language Live Switching</b>: Instant hot-switching across English, Simplified/Traditional Chinese, Japanese, Korean, German, French, and Spanish without restarting.</li>
-        </ul>
-      </article>
-
-      <article class="release-card" id="v1.0-archive">
-        <div class="release-head">
-          <div class="release-ver"><span>v1.0.x Legacy Series (Retired)</span><span class="badge mono">2026-12-20 ~ 12-23</span></div>
-        </div>
-        <ul class="release-list">
-          <li>Early prototype series establishing ANSV Desktop Hub, 29 motor/EM unit conversions, solver watcher, and 4K cloud gallery sync. Fully superseded by the 100% self-developed single-process <b>v2.0.10 Native</b> engine.</li>
+          <li><b>Windows 10 互換性向上（.NET 8 LTS 切替）</b>：自己完結ランタイムを .NET 8 LTS へ戻し、旧 Win10 ビルドでの起動クラッシュを解消。</li><li><b>Win11 24H2+ デスクトップアイコン保護</b>：起動時にアイコン層を待機し、クリック時の Z 順浮上を防止します。</li><li><b>無効プロキシ自動フォールバック</b>：残留ローカルプロキシが拒否された場合、自動的に直接接続へ切り替えます。</li><li><b>ギャラリー＆スライドショー刷新</b>：ANSV オリジナルサブカテゴリを追加し、16 のオンラインカテゴリをワークベンチに同期。</li>
         </ul>
       </article>
     </section>
@@ -248,10 +213,10 @@
   <footer class="container">
     <div>© 2026–2027 ANSV.NET (Tony Chen) · All Rights Reserved</div>
     <div>
-      <a href="/">Home</a> ·
-      <a href="/wallpapers/">4K Gallery</a> ·
-      <a href="https://ansv.net/en/?utm_source=motiwalls" target="_blank">ANSV Home</a> ·
-      <a href="https://ansv.net/en/simulations/?utm_source=motiwalls" target="_blank">Simulations</a>
+      <a href="/ja/">ホーム</a> ·
+      <a href="/ja/wallpapers/">4K ギャラリー</a> ·
+      <a href="/ja/privacy/">プライバシーポリシー</a> ·
+      <a href="https://ansv.net/en/?utm_source=motiwalls" target="_blank">ANSV ホーム</a>
     </div>
   </footer>
   <script defer src="/js/pv.js"></script>
