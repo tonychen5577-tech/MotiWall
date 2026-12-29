@@ -1,14 +1,14 @@
 {
-  "version": "2.0.11",
+  "version": "2.0.12",
   "minPatchVersion": "2.0.11",
-  "fileName": "MotiWall-Setup-v2.0.11-x64.exe",
-  "url": "https://dl.motiwalls.com/MotiWall-Setup-v2.0.11-x64.exe",
-  "fullFileName": "MotiWall-Setup-v2.0.11-x64.exe",
-  "fullUrl": "https://dl.motiwalls.com/MotiWall-Setup-v2.0.11-x64.exe",
-  "portableUrl": "https://dl.motiwalls.com/MotiWall-v2.0.11-win-x64.zip",
-  "patchUrl": "",
-  "changelog_zh": "## MotiWall v2.0.11 (Native 全自研原生版)\n\n- Win10 兼容性修复：切回 .NET 8 LTS 运行时，彻底解决部分老版本 Win10（如 19041）双击闪退打不开的问题\n- Win11 24H2+ 桌面图标与右键防遮挡自愈：开机等待桌面图标层就绪后再挂载，并锁定 Z 序防止点击桌面后图标消失\n- 网络死代理自动回退与图库缩略图修复：残留本地代理端口拒连时自动回退直连，修复必应/360 超时及不出图问题\n- 在线图库与工作台轮播升级：ANSV 精选新增「ANSV 原创工程」二级分类，工作台背景轮播同步 16 个在线分类与首图预览",
-  "changelog_en": "## MotiWall v2.0.11 (Native Clean-Room Core)\n\n- Windows 10 Compatibility: Switched self-contained runtime to .NET 8 LTS to fix startup crashes on older Windows 10 builds\n- Win11 24H2+ Desktop Icon & Right-Click Guard: Waits for Explorer icon layer at boot and locks Z-order against accidental elevation on click\n- Dead-Proxy Direct Fallback & Gallery Thumbnails: Automatically falls back to direct connection if a stale local proxy refuses connection, and loads all gallery thumbnails via NetworkHelper\n- Online Gallery & Workbench Slideshow: Added ANSV Original (emlab) subcategory, synced 16 2-level online categories with preview thumbnails to Workbench slideshow",
-  "changelog": "## MotiWall v2.0.11 (Native 全自研原生版)\n\n- Win10 兼容性修复：切回 .NET 8 LTS 运行时，彻底解决部分老版本 Win10（如 19041）双击闪退打不开的问题\n- Win11 24H2+ 桌面图标与右键防遮挡自愈：开机等待桌面图标层就绪后再挂载，并锁定 Z 序防止点击桌面后图标消失\n- 网络死代理自动回退与图库缩略图修复：残留本地代理端口拒连时自动回退直连，修复必应/360 超时及不出图问题\n- 在线图库与工作台轮播升级：ANSV 精选新增「ANSV 原创工程」二级分类，工作台背景轮播同步 16 个在线分类与首图预览",
-  "changelogEn": "## MotiWall v2.0.11 (Native Clean-Room Core)\n\n- Windows 10 Compatibility: Switched self-contained runtime to .NET 8 LTS to fix startup crashes on older Windows 10 builds\n- Win11 24H2+ Desktop Icon & Right-Click Guard: Waits for Explorer icon layer at boot and locks Z-order against accidental elevation on click\n- Dead-Proxy Direct Fallback & Gallery Thumbnails: Automatically falls back to direct connection if a stale local proxy refuses connection, and loads all gallery thumbnails via NetworkHelper\n- Online Gallery & Workbench Slideshow: Added ANSV Original (emlab) subcategory, synced 16 2-level online categories with preview thumbnails to Workbench slideshow"
+  "fileName": "MotiWall-Setup-v2.0.12-x64.exe",
+  "url": "https://dl.motiwalls.com/MotiWall-Setup-v2.0.12-x64.exe",
+  "fullFileName": "MotiWall-Setup-v2.0.12-x64.exe",
+  "fullUrl": "https://dl.motiwalls.com/MotiWall-Setup-v2.0.12-x64.exe",
+  "portableUrl": "https://dl.motiwalls.com/MotiWall-v2.0.12-win-x64.zip",
+  "patchUrl": "https://dl.motiwalls.com/MotiWall-patch-v2.0.12.zip",
+  "changelog_zh": "## MotiWalls v2.0.12 (Native 全自研原生版)\n\n- 品牌升级为 MotiWalls：统一窗口标题、系统托盘、桌面快捷方式、8 国语言界面及官网品牌名称（保留无缝热更新兼容）\n- 暂停真正零 GPU 占用：暂停动态壁纸时同步停止渲染循环并定格画面，同时保持 CPU/GPU 硬件监控实时刷新\n- 桌面 Hub 与轮播体验重构：固定「换一张」按钮位置，默认勾选「4 大 LIVE 3D 场景 + ANSV 原创工程」并支持自动纳入云端新动态\n- 8 国语言壁纸名称与悬停提示：37 张 ANSV/NASA 4K 壁纸全面支持 8 国语言名称，鼠标悬停标题 200ms 即显完整名称",
+  "changelog_en": "## MotiWalls v2.0.12 (Native Clean-Room Core)\n\n- Rebranded to MotiWalls: Updated window titles, tray tooltip, desktop shortcut, 8-language UI strings, and website branding with seamless in-place updates\n- True Zero-GPU Pause: Pausing live wallpapers now halts the render loop while keeping live CPU/GPU telemetry active\n- Hub & Slideshow Polish: Fixed Next-button position, smart default slideshow (4 Live 3D scenes + ANSV Original + auto cloud sync)\n- 8-Language Wallpaper Titles & Hover Tooltips: Localized all 37 ANSV/NASA 4K wallpaper titles across 8 languages with full-title hover tooltips",
+  "changelog": "## MotiWalls v2.0.12 (Native 全自研原生版)\n\n- 品牌升级为 MotiWalls：统一窗口标题、系统托盘、桌面快捷方式、8 国语言界面及官网品牌名称（保留无缝热更新兼容）\n- 暂停真正零 GPU 占用：暂停动态壁纸时同步停止渲染循环并定格画面，同时保持 CPU/GPU 硬件监控实时刷新\n- 桌面 Hub 与轮播体验重构：固定「换一张」按钮位置，默认勾选「4 大 LIVE 3D 场景 + ANSV 原创工程」并支持自动纳入云端新动态\n- 8 国语言壁纸名称与悬停提示：37 张 ANSV/NASA 4K 壁纸全面支持 8 国语言名称，鼠标悬停标题 200ms 即显完整名称",
+  "changelogEn": "## MotiWalls v2.0.12 (Native Clean-Room Core)\n\n- Rebranded to MotiWalls: Updated window titles, tray tooltip, desktop shortcut, 8-language UI strings, and website branding with seamless in-place updates\n- True Zero-GPU Pause: Pausing live wallpapers now halts the render loop while keeping live CPU/GPU telemetry active\n- Hub & Slideshow Polish: Fixed Next-button position, smart default slideshow (4 Live 3D scenes + ANSV Original + auto cloud sync)\n- 8-Language Wallpaper Titles & Hover Tooltips: Localized all 37 ANSV/NASA 4K wallpaper titles across 8 languages with full-title hover tooltips"
 }
