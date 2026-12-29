@@ -628,8 +628,8 @@
             const isNy27 = (it.file === 'ansv_19.jpg' || it.file === 'ansv_20.jpg');
             const imgSrc = isAnsv ? `/wallpapers/preview/${it.file}?v=20261228` : `/wallpapers/${it.file}`;
             const title = (it.titles && it.titles['zh-TW']) || it.titleZh || it.title || it.id;
-            const sub = it.subtitle ? `<div class="shot-sub">${it.subtitle}</div>` : '';
-            const desc = it.description ? `<div class="shot-desc">${it.description}</div>` : '';
+            const sub = (it.subtitleTw || it.subtitle) ? `<div class="shot-sub">${it.subtitleTw || it.subtitle}</div>` : '';
+            const desc = (it.descriptionTw || it.description) ? `<div class="shot-desc">${it.descriptionTw || it.description}</div>` : '';
             const badge = isAnsv ? 'ANSV 原創 · 含徽標預覽' : 'NASA 公有領域 4K';
             const nyTag = (showNyBadge && isNy27) ? '<span class="ny27-badge mono">2027 NEW YEAR</span>' : '';
             const cardId = it.file === 'ansv_19.jpg' ? ' id="ny27-target"' : '';
