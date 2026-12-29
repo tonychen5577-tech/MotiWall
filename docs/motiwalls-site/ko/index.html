@@ -1,0 +1,718 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MotiWalls v2.0 — 초경량 네이티브 Windows 라이브 배경화면 & 엔지니어링 워크벤치 | ANSV</title>
+  <meta name="description" content="MotiWalls v2.0은 9개의 Desktop Hub 위젯, 29가지 모터/전자기 단위 변환, 솔버 모니터링, 무권한 CPU/GPU 온도 측정, 3D WebGL 물리 씬, 8개 언어 실시간 전환을 지원하는 무료 단일 프로세스 네이티브 Windows 라이브 배경화면 워크벤치입니다." />
+  <meta name="keywords" content="MotiWalls,motiwalls,ANSV Workbench,engineering desktop tool,solver watcher,Maxwell monitor,motor unit converter,native dynamic wallpaper Windows 11,portable wallpaper engine,free live wallpaper Windows,CPU GPU temperature desktop widget,4K engineering wallpaper" />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://motiwalls.com/ko/" />
+  <link rel="alternate" hreflang="en" href="https://motiwalls.com/" />
+  <link rel="alternate" hreflang="zh-CN" href="https://motiwalls.com/zh/" />
+  <link rel="alternate" hreflang="zh-TW" href="https://motiwalls.com/zh-tw/" />
+  <link rel="alternate" hreflang="ja" href="https://motiwalls.com/ja/" />
+  <link rel="alternate" hreflang="ko" href="https://motiwalls.com/ko/" />
+  <link rel="alternate" hreflang="de" href="https://motiwalls.com/de/" />
+  <link rel="alternate" hreflang="fr" href="https://motiwalls.com/fr/" />
+  <link rel="alternate" hreflang="es" href="https://motiwalls.com/es/" />
+  <link rel="alternate" hreflang="x-default" href="https://motiwalls.com/" />
+  <link rel="icon" href="/favicon.ico" sizes="any" />
+  <link rel="shortcut icon" href="/favicon.ico" />
+  <link rel="icon" type="image/png" sizes="96x96" href="/images/logo.png" />
+  <link rel="apple-touch-icon" sizes="96x96" href="/images/logo.png" />
+  <link rel="preload" as="image" href="/images/live-earth-poster.webp?v=20261223c" fetchpriority="high" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://motiwalls.com/ko/" />
+  <meta property="og:title" content="MotiWalls v2.0 — 초경량 네이티브 Windows 라이브 배경화면 & 엔지니어링 워크벤치 | ANSV" />
+  <meta property="og:description" content="Lightweight single-process native Windows dynamic wallpaper with 9 Desktop Hub widgets, non-admin CPU/GPU temp telemetry, 29 motor unit conversions, and 8-language live switching." />
+  <meta property="og:image" content="https://motiwalls.com/images/v2-desktop-en.webp" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "MotiWalls",
+    "softwareVersion": "2.0.12",
+    "operatingSystem": "Windows 10, Windows 11",
+    "applicationCategory": "UtilitiesApplication",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+    "url": "https://motiwalls.com/",
+    "downloadUrl": "https://dl.motiwalls.com/MotiWall-Setup-v2.0.12-x64.exe",
+    "author": { "@type": "Person", "name": "Tony Chen", "url": "https://ansv.net/en/" }
+  }
+  </script>
+  <style>
+    :root {
+      --bg: #f3f4f6;
+      --surface: #ffffff;
+      --ink: #111827;
+      --muted: #4b5563;
+      --line: #d1d5db;
+      --accent: #ea580c;
+      --accent-soft: rgba(234, 88, 12, 0.08);
+      --blue: #0284c7;
+      --dark-stage: #0b1220;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.65;
+    }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; letter-spacing: 0.06em; }
+    .container { max-width: 1100px; margin: 0 auto; padding: 0 24px; }
+    header {
+      border-bottom: 1px solid var(--line);
+      background: rgba(243, 244, 246, 0.92);
+      backdrop-filter: blur(10px);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 60px;
+      padding: 8px 0;
+      gap: 16px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 15px;
+      color: var(--ink);
+      text-decoration: none;
+      white-space: nowrap;
+    }
+    .brand img { width: 26px; height: 26px; border-radius: 6px; }
+    .brand-tag {
+      font-size: 11px;
+      padding: 2px 8px;
+      border: 1px solid var(--accent);
+      color: var(--accent);
+      border-radius: 4px;
+      white-space: nowrap;
+    }
+    .nav-links {
+      display: flex;
+      gap: 18px;
+      flex-wrap: wrap;
+      align-items: center;
+      font-size: 14px;
+    }
+    .nav-links a { color: var(--muted); text-decoration: none; }
+    .nav-links a:hover, .nav-links a.active-nav { color: var(--ink); font-weight: 600; }
+    .lang-switch {
+      display: inline-flex;
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      overflow: hidden;
+      font-size: 12px;
+      font-weight: 600;
+      background: var(--surface);
+    }
+    .lang-switch a { padding: 4px 10px; text-decoration: none; color: var(--muted); }
+    .lang-switch a.active { background: var(--ink); color: #ffffff; }
+
+    .hero {
+      padding: 52px 0 44px;
+      border-bottom: 1px solid var(--line);
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 36px;
+      align-items: center;
+    }
+    .eyebrow {
+      display: inline-block;
+      font-size: 12px;
+      color: var(--accent);
+      background: var(--accent-soft);
+      border: 1px solid rgba(234, 88, 12, 0.25);
+      padding: 4px 10px;
+      border-radius: 4px;
+      margin-bottom: 14px;
+    }
+    h1 {
+      font-size: clamp(28px, 3.8vw, 44px);
+      line-height: 1.14;
+      letter-spacing: -0.025em;
+      font-weight: 800;
+      margin-bottom: 16px;
+    }
+    .hero-desc { font-size: 16px; color: var(--muted); margin-bottom: 24px; }
+    .cta-row { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 16px; }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 11px 18px;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 600;
+      text-decoration: none;
+      border: 1px solid var(--line);
+      background: var(--surface);
+      color: var(--ink);
+      transition: all 0.16s ease;
+    }
+    .btn:hover { border-color: var(--ink); transform: translateY(-1px); }
+    .btn-primary { background: var(--ink); border-color: var(--ink); color: #ffffff; }
+    .btn-primary:hover { background: #1f2937; }
+    .btn-accent { background: var(--accent); border-color: var(--accent); color: #ffffff; }
+    .btn-accent:hover { background: #c2410c; border-color: #c2410c; }
+    .meta-line { font-size: 12px; color: var(--muted); }
+
+    .stage-card {
+      background: var(--dark-stage);
+      border: 1px solid #1e293b;
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: 0 20px 44px rgba(15, 23, 42, 0.16);
+    }
+    .stage-media { position: relative; aspect-ratio: 16 / 10; background: #050811; overflow: hidden; }
+    .stage-media img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .stage-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 14px;
+      background: #0f172a;
+      color: #cbd5e1;
+      font-size: 11px;
+      border-top: 1px solid #1e293b;
+    }
+    .dots { display: flex; gap: 6px; }
+    .dots button {
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      border: none;
+      background: #475569;
+      cursor: pointer;
+      padding: 0;
+    }
+    .dots button.active { width: 20px; background: var(--accent); }
+
+    .metrics {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+      padding: 28px 0;
+      border-bottom: 1px solid var(--line);
+    }
+    .metric {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 16px 18px;
+    }
+    .metric-val { font-size: 22px; font-weight: 800; color: var(--ink); line-height: 1.2; }
+    .metric-label { font-size: 13px; color: var(--muted); margin-top: 4px; }
+
+    .section { padding: 48px 0; border-bottom: 1px solid var(--line); }
+    .section:last-of-type { border-bottom: none; }
+    .section-head { margin-bottom: 24px; }
+    .section-head .mono { font-size: 12px; color: var(--accent); font-weight: 700; display: block; margin-bottom: 6px; }
+    .section-head h2 { font-size: clamp(22px, 3vw, 30px); font-weight: 800; letter-spacing: -0.02em; }
+    .section-head p { color: var(--muted); font-size: 15px; margin-top: 6px; max-width: 760px; }
+
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 20px;
+    }
+    .card-tag {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--blue);
+      background: rgba(2, 132, 199, 0.08);
+      padding: 2px 8px;
+      border-radius: 4px;
+      margin-bottom: 10px;
+    }
+    .card h3 { font-size: 16px; font-weight: 700; margin-bottom: 8px; }
+    .card p { font-size: 13.5px; color: var(--muted); }
+
+    .scene-card {
+      background: var(--dark-stage);
+      border: 1px solid #1e293b;
+      border-radius: 12px;
+      overflow: hidden;
+      color: #f8fafc;
+    }
+    .scene-card img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; display: block; }
+    .scene-body { padding: 16px 18px; }
+    .scene-body h3 { font-size: 16px; font-weight: 700; margin-bottom: 6px; }
+    .scene-body p { font-size: 13px; color: #94a3b8; }
+
+    .lang-pills { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
+    .lang-pill {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 8px 14px;
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      overflow: hidden;
+      font-size: 14px;
+    }
+    th, td { padding: 14px 18px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+    tr:last-child th, tr:last-child td { border-bottom: none; }
+    th { width: 220px; color: var(--ink); font-weight: 700; background: #f9fafb; }
+    td { color: var(--muted); }
+    td a { color: var(--ink); font-weight: 600; }
+
+    footer {
+      border-top: 1px solid var(--line);
+      padding: 28px 0 44px;
+      font-size: 13px;
+      color: var(--muted);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    footer a { color: var(--ink); text-decoration: none; }
+    footer a:hover { color: var(--accent); }
+
+    @media (max-width: 900px) {
+      .hero { grid-template-columns: 1fr; padding: 36px 0; }
+      .metrics { grid-template-columns: repeat(2, 1fr); }
+      .grid-3 { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 640px) {
+      .container { padding: 0 16px; }
+      .metrics, .grid-3, .grid-2 { grid-template-columns: 1fr; }
+      th { width: 130px; }
+    }
+      .lang-select {
+      appearance: none;
+      -webkit-appearance: none;
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      background: var(--surface) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' stroke='%234b5563' stroke-width='1.5' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat right 9px center;
+      color: var(--ink);
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: 5px 26px 5px 10px;
+      cursor: pointer;
+      line-height: 1.2;
+      font-family: inherit;
+    }
+    .lang-select:hover, .lang-select:focus { border-color: var(--ink); outline: none; }
+  </style>
+  <script type="text/javascript">
+    (function(c,l,a,r,i,t,y){
+        c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+        t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+        y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+    })(window, document, "clarity", "script", "zweu6c9j9x");
+  </script>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a class="brand" href="/ko/">
+        <img src="/images/logo.png" alt="MotiWalls Logo" />
+        <span>MotiWalls</span>
+        <span class="brand-tag mono">v2.0 NATIVE</span>
+      </a>
+      <nav class="nav-links">
+        <a href="/" class="active-nav">Home</a>
+        <a href="/ko/#modules">9개 모듈</a>
+        <a href="/wallpapers/">4K 갤러리</a>
+        <a href="/changelog/">업데이트 기록</a>
+        <a href="https://ansv.net/en/?utm_source=motiwalls" target="_blank">ANSV.NET</a>
+        <select class="lang-select" aria-label="Language" onchange="if(this.value)window.location.href=this.value">
+          <option value="/">🌐 English</option>
+          <option value="/zh/">🌐 简体中文</option>
+          <option value="/zh-tw/">🌐 繁體中文</option>
+          <option value="/ja/">🌐 日本語</option>
+          <option value="/ko/" selected>🌐 한국어</option>
+          <option value="/de/">🌐 Deutsch</option>
+          <option value="/fr/">🌐 Français</option>
+          <option value="/es/">🌐 Español</option>
+        </select>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div>
+                <a id="ny27-home-pill" href="/wallpapers/#ny27" style="display:none;align-items:center;gap:8px;margin-bottom:12px;padding:5px 12px;border-radius:999px;background:rgba(15,23,42,0.92);border:1px solid rgba(245,158,11,0.65);color:#fbbf24;font-size:12px;font-weight:600;text-decoration:none;width:fit-content;">2027 NEW YEAR EDITION · Two 4K Precision Gear &amp; Mechatronic Wallpapers →</a>
+        <script>(function(){var n=Date.now(),el=document.getElementById('ny27-home-pill');if(el&&n>=Date.parse('2026-12-27T00:00:00Z')&&n<=Date.parse('2027-01-06T23:59:59Z'))el.style.display='inline-flex';})();</script>
+        <span class="eyebrow mono">100% 자체 개발 네이티브 코어 · WINDOWS 무료</span>
+        <h1>네이티브 라이브 배경화면 &amp; 엔지니어링 데스크톱 워크벤치</h1>
+        <p class="hero-desc">
+          단일 프로세스 네이티브 Windows 10/11 엔진으로 새롭게 설계되었습니다. 3D WebGL 물리 씬, 4K 정적 갤러리, MP4/WebM 동영상 배경화면을 하나의 깔끔한 캔버스에 통합하고 9개의 엔지니어링 위젯과 8개 언어 실시간 전환을 제공합니다.
+        </p>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="https://dl.motiwalls.com/MotiWall-Setup-v2.0.12-x64.exe" target="_blank">설치 파일 다운로드 (80.4 MB)</a>
+          <a class="btn" href="https://dl.motiwalls.com/MotiWall-v2.0.12-win-x64.zip" target="_blank">포터블 ZIP (101.2 MB)</a>
+          <a class="btn btn-accent" href="/wallpapers/">4K 갤러리 →</a>
+        </div>
+        <div class="meta-line">
+          Windows 10 / 11 (x64) · Freeware &amp; No Ads · Self-Contained (Zero Runtime Setup) ·
+          <a href="https://github.com/tonychen5577-tech/MotiWalls/releases/latest" target="_blank" style="color:var(--ink);">GitHub Releases</a>
+        </div>
+      </div>
+
+      <div class="stage-card" id="hero-stage">
+        <div class="stage-media">
+          <img id="hero-stage-img" src="/images/live-earth-poster.webp?v=20261223c" alt="MotiWalls v2.0 Desktop Hub" />
+        </div>
+        <div class="stage-bar">
+          <span class="mono" id="hero-stage-label">LIVE VISION · 3D EARTH &amp; MAGNETOSPHERE (HOVER)</span>
+          <div class="dots" id="hero-dots">
+            <button class="active" aria-label="Slide 1"></button>
+            <button aria-label="Slide 2"></button>
+            <button aria-label="Slide 3"></button>
+            <button aria-label="Slide 4"></button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="metrics">
+      <div class="metric">
+        <div class="metric-val">80.4 MB</div>
+        <div class="metric-label">Self-Contained Installer (Single-Process Native Core)</div>
+      </div>
+      <div class="metric">
+        <div class="metric-val">9 Modules</div>
+        <div class="metric-label">Toggleable Engineering &amp; Productivity Widgets + Pure View</div>
+      </div>
+      <div class="metric">
+        <div class="metric-val">35+ 4K</div>
+        <div class="metric-label">Cloud-Synced ANSV &amp; Cosmos Wallpapers + MP4/WebM</div>
+      </div>
+      <div class="metric">
+        <div class="metric-val">8 Languages</div>
+        <div class="metric-label">Instant Live UI &amp; Desktop Hub Switching Without Restart</div>
+      </div>
+    </section>
+
+    <section class="section" id="architecture">
+      <div class="section-head">
+        <span class="mono">CLEAN-ROOM NATIVE ARCHITECTURE</span>
+        <h2>Built for Speed, Precision, and Zero Clutter</h2>
+        <p>MotiWalls v2.0 eliminates legacy multi-process bloat in favor of a direct Win32/WebView2 native layer that stays invisible when you focus on work.</p>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:16px;">
+        <div class="card">
+          <span class="card-tag mono">SINGLE-PROCESS CORE</span>
+          <h3>Win11 24H2 Native Desktop Layer</h3>
+          <p>Attaches directly behind desktop icons on Windows 10 &amp; Windows 11 (including Build 26100/26300) with hardware-accelerated rendering and fullscreen auto-pause for CAD, solvers, and games.</p>
+        </div>
+        <div class="card">
+          <span class="card-tag mono">UNIFIED CANVAS</span>
+          <h3>One Canvas for Images, Video &amp; 3D</h3>
+          <p>Switch seamlessly between 4K static images, local multi-select slideshows, MP4/WebM video loops, and 3 real-time WebGL physics scenes without rebuilding your widget layout.</p>
+        </div>
+        <div class="card">
+          <span class="card-tag mono">PURE VIEW UX</span>
+          <h3>Auto-Hiding Corner &amp; 1-Click Pure View</h3>
+          <p>The bottom-right quick settings button stays hidden at 0% opacity until hovered, and 1-Click Pure View hides all 9 widgets immediately when you want a clean 4K desktop.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="ui-showcase">
+      <div class="section-head">
+        <span class="mono">네이티브 UI 쇼케이스 · 실제 스크린샷</span>
+        <h2>MotiWalls v2.0.12 네이티브 미리보기</h2>
+        <p>Fluent Bento UI로 설계되어 가볍고 빠르며 바탕화면 캔버스와 실시간으로 동기화됩니다.</p>
+      </div>
+      <div class="grid-2">
+        <a class="card" href="/images/v2-desktop-en.webp" target="_blank" style="text-decoration:none;color:inherit;padding:0;overflow:hidden;display:block;">
+          <img src="/images/v2-desktop-en.webp" loading="lazy" alt="MotiWalls v2.0 Desktop Workbench Panorama" style="width:100%;aspect-ratio:16/9;object-fit:cover;display:block;border-bottom:1px solid var(--line);" />
+          <div style="padding:16px 18px;">
+            <h3>1. Desktop Hub 전체 화면</h3>
+            <p>듀얼 타임존 날씨, CPU/GPU 온도 모니터링, ANSV 솔버 감시, 단위 변환기 및 데스크톱 메모.</p>
+          </div>
+        </a>
+        <a class="card" href="/images/v2-workbench-ko.webp" target="_blank" style="text-decoration:none;color:inherit;padding:0;overflow:hidden;display:block;">
+          <img src="/images/v2-workbench-ko.webp" loading="lazy" alt="MotiWalls v2.0 Workbench Control Panel" style="width:100%;aspect-ratio:16/9;object-fit:cover;display:block;border-bottom:1px solid var(--line);" />
+          <div style="padding:16px 18px;">
+            <h3>2. 워크벤치 &amp; 10가지 빠른 스위치</h3>
+            <p>9개 허브 위젯과 우측 하단 버튼 제어, 원클릭 순수 보기, 로컬 다중 슬라이드쇼 및 강조 색상 설정.</p>
+          </div>
+        </a>
+        <a class="card" href="/images/v2-gallery-ko.webp" target="_blank" style="text-decoration:none;color:inherit;padding:0;overflow:hidden;display:block;">
+          <img src="/images/v2-gallery-ko.webp" loading="lazy" alt="MotiWalls v2.0 Online 4K Gallery" style="width:100%;aspect-ratio:16/9;object-fit:cover;display:block;border-bottom:1px solid var(--line);" />
+          <div style="padding:16px 18px;">
+            <h3>3. 내장 온라인 4K 갤러리</h3>
+            <p>ANSV Lab 4K 공학 렌더링, NASA 우주, Bing UHD, Wallhaven 및 360 배경화면을 원클릭 적용.</p>
+          </div>
+        </a>
+        <a class="card" href="/images/v2-settings-ko.webp" target="_blank" style="text-decoration:none;color:inherit;padding:0;overflow:hidden;display:block;">
+          <img src="/images/v2-settings-ko.webp" loading="lazy" alt="MotiWalls v2.0 Settings and 8-Language Switch" style="width:100%;aspect-ratio:16/9;object-fit:cover;display:block;border-bottom:1px solid var(--line);" />
+          <div style="padding:16px 18px;">
+            <h3>4. 설정 &amp; 8개 언어 실시간 전환</h3>
+            <p>재시작 없이 테마, 저장 폴더, 전체 화면/절전 일시중지 및 8개 국어를 즉시 전환합니다.</p>
+          </div>
+        </a>
+      </div>
+    </section>
+
+    <section class="section" id="modules">
+      <div class="section-head">
+        <span class="mono">DESKTOP HUB · 9 MODULAR WIDGETS</span>
+        <h2>9개의 맞춤형 엔지니어링 &amp; 생산성 위젯</h2>
+        <p>Toggle any module independently from the Fluent Bento workbench or directly on your desktop corner.</p>
+      </div>
+      <div class="grid-3">
+        <div class="card">
+          <h3>1. Dual-Timezone Clock &amp; Weather</h3>
+          <p>Compare local time against global engineering hubs across 14+ timezones with live local weather conditions.</p>
+        </div>
+        <div class="card">
+          <h3>2. Non-Admin Hardware Telemetry</h3>
+          <p>Monitor CPU &amp; GPU load and temperatures (via NVML &amp; Thermal Zone without admin rights), RAM usage, multi-NIC speeds, and disk I/O.</p>
+        </div>
+        <div class="card">
+          <h3>3. ANSV Solver &amp; Unit Workbench</h3>
+          <p>Watch active MATLAB, Maxwell, Fluent, COMSOL, HFSS, MAPDL, Python, or MSBuild jobs, plus 29 motor/EM unit conversions and live FX rates.</p>
+        </div>
+        <div class="card">
+          <h3>4. Sticky Notes &amp; Todo List</h3>
+          <p>Persistent desktop scratchpad and task checklist stored locally so engineering reminders stay right on your wallpaper.</p>
+        </div>
+        <div class="card">
+          <h3>5. Music &amp; 32-Band Spectrum</h3>
+          <p>Windows SMTC media controls (play, pause, next/prev, album art) paired with real-time WASAPI loopback audio spectrum visualization.</p>
+        </div>
+        <div class="card">
+          <h3>6. Focus Pomodoro Timer</h3>
+          <p>Built-in 25m / 5m / 45m focus and break timer right on your desktop without opening extra apps.</p>
+        </div>
+        <div class="card">
+          <h3>7. Monthly Calendar &amp; Countdown</h3>
+          <p>At-a-glance monthly calendar grid with customizable milestone countdowns for tape-outs, reviews, and releases.</p>
+        </div>
+        <div class="card">
+          <h3>8. Custom Quick Bookmarks Bar</h3>
+          <p>One-click desktop shortcuts to repositories, internal dashboards, datasheets, and ANSV simulation tools.</p>
+        </div>
+        <div class="card">
+          <h3>9. Multi-Language Daily Quote</h3>
+          <p>Curated engineering and focus quotes automatically matched to your active interface language.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="scenes">
+      <div class="section-head">
+        <span class="mono">REAL-TIME PHYSICS &amp; 4K GALLERY</span>
+        <h2>4 Interactive 3D Physics Scenes + 35+ Cloud 4K Wallpapers</h2>
+        <p>Hover any scene card to preview live motion, or browse our curated 4K engineering &amp; cosmos gallery.</p>
+      </div>
+      <div class="grid-3">
+        <div class="scene-card" data-anim-card>
+          <img src="/images/live-earth-poster.webp?v=20261223c" data-poster="/images/live-earth-poster.webp?v=20261223c" data-anim="/images/live-earth.webp?v=20261223c" alt="3D Earth Magnetosphere" />
+          <div class="scene-body">
+            <h3>3D Earth &amp; Magnetosphere</h3>
+            <p>Interactive WebGL Earth with real-time magnetic dipole field lines and solar wind particle flow.</p>
+          </div>
+        </div>
+        <div class="scene-card" data-anim-card>
+          <img src="/images/live-wave-poster.webp?v=20261223c" data-poster="/images/live-wave-poster.webp?v=20261223c" data-anim="/images/live-wave.webp?v=20261223d" alt="Dual-Source Wave Interference" />
+          <div class="scene-body">
+            <h3>Dual-Source Wave Interference</h3>
+            <p>Coherent harmonic wave field simulation responding smoothly to cursor interaction.</p>
+          </div>
+        </div>
+        <div class="scene-card" data-anim-card>
+          <img src="/images/live-lorenz-poster.webp?v=20261223c" data-poster="/images/live-lorenz-poster.webp?v=20261223c" data-anim="/images/live-lorenz.webp?v=20261223d" alt="Lorenz Strange Attractor" />
+          <div class="scene-body">
+            <h3>Lorenz Strange Attractor</h3>
+            <p>Continuous RK4 numerical integration rendering glowing chaotic phase-space trajectories.</p>
+          </div>
+        </div>
+        <div class="scene-card" data-anim-card>
+          <img src="/images/live-orbit-poster.webp?v=20261226b" data-poster="/images/live-orbit-poster.webp?v=20261226b" data-anim="/images/live-orbit-v2.webp" alt="3D Orbital Resonance" />
+          <div class="scene-body">
+            <h3>3D Orbital Resonance</h3>
+            <p>8-planet dark-space gravitational resonance simulation with asteroid belt and subtle parallax.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="ansv-gallery">
+      <div style="margin-bottom:20px;padding:16px 20px;border-radius:12px;border:1px solid rgba(234,88,12,0.45);background:linear-gradient(135deg,rgba(234,88,12,0.10),rgba(37,99,235,0.06));display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;">
+        <div>
+          <strong style="color:var(--ink);font-size:15px;">✨ Live 3D Scenes &amp; 4K Static Wallpapers Are Continuously Updated!</strong>
+          <p style="margin:4px 0 0;font-size:13.5px;color:var(--muted);">We regularly add new real-time physics scenes and curated 4K wallpapers. Community asset submissions and creative ideas are always welcome!</p>
+        </div>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;">
+          <a class="btn btn-accent" href="https://github.com/tonychen5577-tech/MotiWalls/issues" target="_blank" style="white-space:nowrap;">Submit via GitHub →</a>
+          <a class="btn" href="mailto:support@ansv.net?subject=MotiWalls%20Asset%20%2F%20Idea" style="white-space:nowrap;">Email Us (support@ansv.net)</a>
+        </div>
+      </div>
+      <div class="section-head" style="margin-bottom:16px;">
+        <span class="mono">ANSV ORIGINAL 4K COLLECTION · 18 WORKS</span>
+        <h2>ANSV Self-Developed 4K Engineering Wallpapers</h2>
+        <p>Original 3840×2160 technical renders (Halbach actuators, OIS/VCM, planetary gearboxes, Gear-NVH waterfalls, FEMM flux, ANSYS stress &amp; windings). Click any tile to preview, or open the full gallery.</p>
+      </div>
+      <div style="background:var(--dark-stage);border:1px solid #1e293b;border-radius:14px;padding:14px;">
+        <div style="display:grid;grid-template-columns:repeat(6,1fr);gap:8px;">
+          <a href="/wallpapers/preview/ansv_01.jpg?v=20261220" target="_blank" title="Halbach Linear Motor &amp; Transient Wave" style="display:block;border-radius:6px;overflow:hidden;border:1px solid #1e293b;background:#050811;"><img src="/wallpapers/preview/ansv_01.jpg?v=20261220" loading="lazy" alt="Halbach Linear Motor &amp; Transient Wave" style="width:100%;aspect-ratio:16/9;object-fit:cover;display:block;" /></a>
+          <a href="/wallpapers/preview/ansv_02.jpg?v=20261220" target="_blank" title="L-Coil OIS Voice Coil Motor (VCM)" style="display:block;border-radius:6px;overflow:hidden;border:1px solid #1e293b;background:#050811;"><img src="/wallpapers/preview/ansv_02.jpg?v=20261220" loading="lazy" alt="L-Coil OIS Voice Coil Motor (VCM)" style="width:100%;aspect-ratio:16/9;object-fit:cover;display:block;" /></a>
+          <a href="/wallpapers/preview/ansv_03.jpg?v=20261220" target="_blank" title="5-Axis Periscope Sensor-Shift OIS" style="display:block;border-radius:6px;overflow:hidden;border:1px solid #1e293b;background:#050811;"><img src="/wallpapers/preview/ansv_03.jpg?v=20261220" loading="lazy" alt="5-Axis Periscope Sensor-Shift OIS" style="width:100%;aspect-ratio:16/9;object-fit:cover;display:block;" /></a>
+          <a href="/wallpapers/preview/ansv_04.jpg?v=20261220" target="_blank" title="Motorized Pop-Up Camera Actuator" style="display:block;border-radius:6px;overflow:hidden;border:1px solid #1e293b;background:#050811;"><img src="/wallpapers/preview/ansv_04.jpg?v=20261220" loading="lazy" alt="Motorized Pop-Up Camera Actuator" style="width:100%;aspect-ratio:16/9;object-fit:cover;display:block;" /></a>
+          <a href="/wallpapers/preview/ansv_05.jpg?v=20261220" target="_blank" title="Multi-Stage Planetary Gearbox" style="display:block;border-radius:6px;overflow:hidden;border:1px solid #1e293b;background:#050811;"><img src="/wallpapers/preview/ansv_05.jpg?v=20261220" loading="lazy" alt="Multi-Stage Planetary Gearbox" style="width:100%;aspect-ratio:16/9;object-fit:cover;display:block;" /></a>
+          <a href="/wallpapers/preview/ansv_06.jpg?v=20261220" target="_blank" title="3D Order Waterfall Plot (Gear-NVH)" style="display:block;border-radius:6px;overflow:hidden;border:1px solid #1e293b;background:#050811;"><img src="/wallpapers/preview/ansv_06.jpg?v=20261220" loading="lazy" alt="3D Order Waterfall Plot (Gear-NVH)" style="width:100%;aspect-ratio:16/9;object-fit:cover;display:block;" /></a>
+          <a href="/wallpapers/preview/ansv_07.jpg?v=20261220" target="_blank" title="3D Bode FRF &amp; Damping Surface" style="display:block;border-radius:6px;overflow:hidden;border:1px solid #1e293b;background:#050811;"><img src="/wallpapers/preview/ansv_07.jpg?v=20261220" loading="lazy" alt="3D Bode FRF &amp; Damping Surface" style="width:100%;aspect-ratio:16/9;object-fit:cover;display:block;" /></a>
+          <a href="/wallpapers/preview/ansv_08.jpg?v=20261220" target="_blank" title="Electromagnetic Coil &amp; Flux Aesthetics" style="display:block;border-radius:6px;overflow:hidden;border:1px solid #1e293b;background:#050811;"><img src="/wallpapers/preview/ansv_08.jpg?v=20261220" loading="lazy" alt="Electromagnetic Coil &amp; Flux Aesthetics" style="width:100%;aspect-ratio:16/9;object-fit:cover;display:block;" /></a>
+          <a href="/wallpapers/preview/ansv_09.jpg?v=20261220" target="_blank" title="Earth Magnetosphere &amp; Dipole Field" style="display:block;border-radius:6px;overflow:hidden;border:1px solid #1e293b;background:#050811;"><img src="/wallpapers/preview/ansv_09.jpg?v=20261220" loading="lazy" alt="Earth Magnetosphere &amp; Dipole Field" style="width:100%;aspect-ratio:16/9;object-fit:cover;display:block;" /></a>
+          <a href="/wallpapers/preview/ansv_10.jpg?v=20261220" target="_blank" title="FEMM 5-Magnet Halbach Flux Topology" style="display:block;border-radius:6px;overflow:hidden;border:1px solid #1e293b;background:#050811;"><img src="/wallpapers/preview/ansv_10.jpg?v=20261220" loading="lazy" alt="FEMM 5-Magnet Halbach Flux Topology" style="width:100%;aspect-ratio:16/9;object-fit:cover;display:block;" /></a>
+          <a href="/wallpapers/preview/ansv_11.jpg?v=20261220" target="_blank" title="ANSYS C-Spring Von-Mises Stress" style="display:block;border-radius:6px;overflow:hidden;border:1px solid #1e293b;background:#050811;"><img src="/wallpapers/preview/ansv_11.jpg?v=20261220" loading="lazy" alt="ANSYS C-Spring Von-Mises Stress" style="width:100%;aspect-ratio:16/9;object-fit:cover;display:block;" /></a>
+          <a href="/wallpapers/preview/ansv_12.jpg?v=20261220" target="_blank" title="Heavy Tungsten Alloy Microstructure" style="display:block;border-radius:6px;overflow:hidden;border:1px solid #1e293b;background:#050811;"><img src="/wallpapers/preview/ansv_12.jpg?v=20261220" loading="lazy" alt="Heavy Tungsten Alloy Microstructure" style="width:100%;aspect-ratio:16/9;object-fit:cover;display:block;" /></a>
+          <a href="/wallpapers/preview/ansv_13.jpg?v=20261220" target="_blank" title="Electromagnetic FEA Mesh Sphere" style="display:block;border-radius:6px;overflow:hidden;border:1px solid #1e293b;background:#050811;"><img src="/wallpapers/preview/ansv_13.jpg?v=20261220" loading="lazy" alt="Electromagnetic FEA Mesh Sphere" style="width:100%;aspect-ratio:16/9;object-fit:cover;display:block;" /></a>
+          <a href="/wallpapers/preview/ansv_14.jpg?v=20261220" target="_blank" title="Multilayer Precision Winding Section" style="display:block;border-radius:6px;overflow:hidden;border:1px solid #1e293b;background:#050811;"><img src="/wallpapers/preview/ansv_14.jpg?v=20261220" loading="lazy" alt="Multilayer Precision Winding Section" style="width:100%;aspect-ratio:16/9;object-fit:cover;display:block;" /></a>
+          <a href="/wallpapers/preview/ansv_15.jpg?v=20261220" target="_blank" title="Dual-Source Coherent Wave Interference" style="display:block;border-radius:6px;overflow:hidden;border:1px solid #1e293b;background:#050811;"><img src="/wallpapers/preview/ansv_15.jpg?v=20261220" loading="lazy" alt="Dual-Source Coherent Wave Interference" style="width:100%;aspect-ratio:16/9;object-fit:cover;display:block;" /></a>
+          <a href="/wallpapers/preview/ansv_16.jpg?v=20261220" target="_blank" title="Lorenz Attractor Phase-Space Trajectory" style="display:block;border-radius:6px;overflow:hidden;border:1px solid #1e293b;background:#050811;"><img src="/wallpapers/preview/ansv_16.jpg?v=20261220" loading="lazy" alt="Lorenz Attractor Phase-Space Trajectory" style="width:100%;aspect-ratio:16/9;object-fit:cover;display:block;" /></a>
+          <a href="/wallpapers/preview/ansv_17.jpg?v=20261220" target="_blank" title="Voron 2.4 CoreXY Motion Mechanism" style="display:block;border-radius:6px;overflow:hidden;border:1px solid #1e293b;background:#050811;"><img src="/wallpapers/preview/ansv_17.jpg?v=20261220" loading="lazy" alt="Voron 2.4 CoreXY Motion Mechanism" style="width:100%;aspect-ratio:16/9;object-fit:cover;display:block;" /></a>
+          <a href="/wallpapers/preview/ansv_18.jpg?v=20261220" target="_blank" title="5-DOF Robotic Desk Lamp (LeLamp)" style="display:block;border-radius:6px;overflow:hidden;border:1px solid #1e293b;background:#050811;"><img src="/wallpapers/preview/ansv_18.jpg?v=20261220" loading="lazy" alt="5-DOF Robotic Desk Lamp (LeLamp)" style="width:100%;aspect-ratio:16/9;object-fit:cover;display:block;" /></a>
+        </div>
+        <div style="margin-top:14px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
+          <span style="font-size:12px;color:#94a3b8;">18 ANSV Lab 4K renders + 17 NASA Cosmos 4K photos · Synced watermark-free in MotiWalls</span>
+          <a class="btn btn-accent" style="padding:8px 14px;font-size:13px;" href="/wallpapers/">Browse Full 35+ 4K Gallery →</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="languages">
+      <div class="section-head">
+        <span class="mono">GLOBAL WORKBENCH</span>
+        <h2>재시작 없는 8개 언어 실시간 전환</h2>
+        <p>Switch both the Desktop Workbench UI and Desktop Hub widgets instantaneously without restarting.</p>
+      </div>
+      <div class="lang-pills">
+        <span class="lang-pill">English</span>
+        <span class="lang-pill">简体中文</span>
+        <span class="lang-pill">繁體中文</span>
+        <span class="lang-pill">日本語</span>
+        <span class="lang-pill">한국어</span>
+        <span class="lang-pill">Deutsch</span>
+        <span class="lang-pill">Français</span>
+        <span class="lang-pill">Español</span>
+      </div>
+    </section>
+
+    <section class="section" id="specs">
+      <div class="section-head">
+        <span class="mono">SPECIFICATIONS &amp; LICENSING</span>
+        <h2>Technical Details</h2>
+      </div>
+      <table>
+        <tr>
+          <th>Version &amp; Architecture</th>
+          <td>MotiWalls v2.0.12 Native · 64-bit Single-Process Engine for Windows 10 / Windows 11 (x64)</td>
+        </tr>
+        <tr>
+          <th>Packages (Self-Contained)</th>
+          <td>Installer EXE (<b>80.4 MB</b>) &amp; Zero-Install Portable ZIP (<b>101.2 MB</b>) — no external runtime required</td>
+        </tr>
+        <tr>
+          <th>Releases &amp; Support</th>
+          <td>
+            <div><b>Release Page</b>: <a href="https://github.com/tonychen5577-tech/MotiWalls/releases/latest" target="_blank">github.com/tonychen5577-tech/MotiWalls/releases</a></div>
+            <div><b>Support Email</b>: <a href="mailto:support@ansv.net">support@ansv.net</a></div>
+            <div><b>Online Simulators</b>: <a href="https://ansv.net/en/simulations/?utm_source=motiwalls" target="_blank">ansv.net/en/simulations/</a></div>
+          </td>
+        </tr>
+        <tr>
+          <th>Rights &amp; Terms</th>
+          <td>© 2026–2027 ANSV.NET (Tony Chen). All Rights Reserved. Free for personal &amp; engineering desktop use; commercial redistribution or asset repackaging is prohibited without permission.</td>
+        </tr>
+      </table>
+    </section>
+
+    <section class="section" style="padding-bottom:18px;">
+      <div style="background:linear-gradient(135deg, rgba(2,132,199,0.10), rgba(234,88,12,0.08));border:1px solid var(--line);border-radius:16px;padding:34px 24px;text-align:center;">
+        <div class="mono" style="font-size:12px;color:var(--accent);margin-bottom:8px;">READY TO UPGRADE YOUR DESKTOP?</div>
+        <h2 style="font-size:clamp(22px,3vw,30px);margin:0 0 10px;font-weight:800;">Download MotiWalls v2.0.12 Native</h2>
+        <p style="font-size:14px;color:var(--muted);max-width:620px;margin:0 auto 22px;">
+          Free, lightweight, and 100% self-contained. Experience unified 4K/WebGL/Video wallpapers and 9 engineering desktop widgets in seconds.
+        </p>
+        <div style="display:flex;flex-wrap:wrap;justify-content:center;gap:12px;">
+          <a class="btn btn-primary" href="https://dl.motiwalls.com/MotiWall-Setup-v2.0.12-x64.exe" target="_blank">설치 파일 다운로드 (80.4 MB)</a>
+          <a class="btn" href="https://dl.motiwalls.com/MotiWall-v2.0.12-win-x64.zip" target="_blank">포터블 ZIP (101.2 MB)</a>
+          <a class="btn btn-accent" href="/wallpapers/">Browse 4K Gallery →</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="container">
+    <div>© 2026–2027 ANSV.NET (Tony Chen) · All Rights Reserved</div>
+    <div>
+      <a href="/changelog/">업데이트 기록</a> ·
+      <a href="/ko/privacy/">개인정보 처리방침</a> ·
+      <a href="https://ansv.net/en/?utm_source=motiwalls" target="_blank">ANSV Home</a> ·
+      <a href="https://ansv.net/en/simulations/?utm_source=motiwalls" target="_blank">Simulations</a> ·
+      <a href="https://ansv.net/en/knowledge-base/?utm_source=motiwalls" target="_blank">Knowledge Base</a>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var slides = [
+        { src: "/images/live-earth-poster.webp?v=20261223c", anim: "/images/live-earth.webp?v=20261223c", label: "LIVE VISION · 3D EARTH & MAGNETOSPHERE (HOVER)" },
+        { src: "/images/live-wave-poster.webp?v=20261223c", anim: "/images/live-wave.webp?v=20261223d", label: "LIVE VISION · DUAL-SOURCE WAVE (HOVER)" },
+        { src: "/images/live-lorenz-poster.webp?v=20261223c", anim: "/images/live-lorenz.webp?v=20261223d", label: "LIVE VISION · LORENZ ATTRACTOR (HOVER)" },
+        { src: "/images/live-desktop-en-poster.webp?v=20261223c", anim: "/images/live-desktop-en.webp?v=20261223c", label: "DESKTOP HUB · UNIFIED WORKBENCH (HOVER)" }
+      ];
+      var idx = 0, timer = null, hover = false;
+      var stage = document.getElementById("hero-stage");
+      var img = document.getElementById("hero-stage-img");
+      var label = document.getElementById("hero-stage-label");
+      var dots = document.querySelectorAll("#hero-dots button");
+      function show(i) {
+        idx = (i + slides.length) % slides.length;
+        var s = slides[idx];
+        img.src = (hover && s.anim) ? s.anim : s.src;
+        label.textContent = s.label;
+        dots.forEach(function (b, k) { b.classList.toggle("active", k === idx); });
+      }
+      function start() { stop(); timer = setInterval(function () { show(idx + 1); }, 4500); }
+      function stop() { if (timer) { clearInterval(timer); timer = null; } }
+      dots.forEach(function (b, k) { b.addEventListener("click", function () { show(k); start(); }); });
+      if (stage) {
+        stage.addEventListener("mouseenter", function () { hover = true; stop(); show(idx); });
+        stage.addEventListener("mouseleave", function () { hover = false; show(idx); start(); });
+      }
+      window.addEventListener("load", start, { once: true });
+
+      document.querySelectorAll("[data-anim-card]").forEach(function (card) {
+        var cImg = card.querySelector("img[data-anim]");
+        if (!cImg) return;
+        card.addEventListener("mouseenter", function () { cImg.src = cImg.dataset.anim; });
+        card.addEventListener("mouseleave", function () { cImg.src = cImg.dataset.poster; });
+      });
+    })();
+  </script>
+  <script defer src="/js/pv.js"></script>
+  <script defer src="/track.js"></script>
+</body>
+</html>
