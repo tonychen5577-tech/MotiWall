@@ -1,13 +1,13 @@
 <div align="center">
-  <img src="docs/motiwalls-site/images/logo.png" alt="MotiWall Logo" width="88" />
-  <h1>MotiWall</h1>
+  <img src="docs/motiwalls-site/images/logo.png" alt="MotiWalls Logo" width="88" />
+  <h1>MotiWalls</h1>
   <p><strong>100% Native Single-Process Dynamic Wallpaper Engine &amp; Engineering Desktop Workbench for Windows 10 / 11</strong></p>
 
   <p>
     <a href="https://github.com/tonychen5577-tech/MotiWall/releases/latest"><img src="https://img.shields.io/badge/Version-v2.0.11-0f172a?style=flat-square" alt="Version v2.0.11" /></a>
     <a href="https://github.com/tonychen5577-tech/MotiWall/releases"><img src="https://img.shields.io/endpoint?url=https%3A%2F%2Fdl.motiwalls.com%2F_badge&style=flat-square" alt="Total Downloads" /></a>
-    <a href="https://github.com/tonychen5577-tech/MotiWall/stargazers"><img src="https://img.shields.io/github/stars/tonychen5577-tech/MotiWall?style=flat-square&label=Stars&color=eab308" alt="GitHub Stars" /></a>
-    <a href="https://github.com/tonychen5577-tech/MotiWall/releases/latest"><img src="https://img.shields.io/github/release-date/tonychen5577-tech/MotiWall?style=flat-square&label=Updated&color=0d9488" alt="Release Date" /></a>
+    <a href="https://github.com/tonychen5577-tech/MotiWall/stargazers"><img src="https://img.shields.io/github/stars/tonychen5577-tech/MotiWalls?style=flat-square&label=Stars&color=eab308" alt="GitHub Stars" /></a>
+    <a href="https://github.com/tonychen5577-tech/MotiWall/releases/latest"><img src="https://img.shields.io/github/release-date/tonychen5577-tech/MotiWalls?style=flat-square&label=Updated&color=0d9488" alt="Release Date" /></a>
     <img src="https://img.shields.io/badge/Freeware-No%20Ads-10b981?style=flat-square" alt="Freeware No Ads" />
     <img src="https://img.shields.io/badge/Platform-Windows%2010%20%2F%2011%20x64-2563eb?style=flat-square" alt="Windows 10/11 x64" />
     <img src="https://img.shields.io/badge/Languages-8%20Live%20Switch-059669?style=flat-square" alt="8 Languages" />
@@ -23,7 +23,7 @@
     <a href="https://motiwalls.com/changelog/">Changelog</a>
   </p>
 
-  <img src="docs/github-assets/v2-desktop-en.jpg" alt="MotiWall Desktop Hub Panorama" width="100%" />
+  <img src="docs/github-assets/v2-desktop-en.jpg" alt="MotiWalls Desktop Hub Panorama" width="100%" />
 </div>
 
 ---
@@ -166,4 +166,4 @@ Switch UI and Desktop Hub languages instantly without restarting:
 ## License &amp; Copyright
 
 © 2026–2027 **ANSV.NET** (Tony Chen). All Rights Reserved.  
-MotiWall is distributed as free closed-source software for personal and engineering desktop use. Commercial redistribution or repackaging of bundled assets is prohibited without permission.
+MotiWalls is distributed as free closed-source software for personal and engineering desktop use. Commercial redistribution or repackaging of bundled assets is prohibited without permission.

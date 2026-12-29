@@ -37,7 +37,7 @@ async function onRequest(context) {
 }
 __name(onRequest, "onRequest");
 
-// ../.wrangler/tmp/pages-7tiJ8d/functionsRoutes-0.07820732836003463.mjs
+// ../.wrangler/tmp/pages-oFV4fF/functionsRoutes-0.6435731712253763.mjs
 var routes = [
   {
     routePath: "/updates/:path*",

@@ -2,7 +2,7 @@
 <html lang="zh-CN">
 <head>
 <meta charset="UTF-8">
-<title>MotiWall 桌面扩展中心</title>
+<title>MotiWalls 桌面扩展中心</title>
 <style>
   :root {
     --accent: #7cc4fa;
@@ -1258,7 +1258,7 @@
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = url;
-    a.download = `MotiWall-Backup-${new Date().toISOString().slice(0, 10)}.json`;
+    a.download = `MotiWalls-Backup-${new Date().toISOString().slice(0, 10)}.json`;
     a.click();
     setTimeout(() => URL.revokeObjectURL(url), 1000);
   });
