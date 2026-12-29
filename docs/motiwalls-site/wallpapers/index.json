@@ -13,7 +13,15 @@
       "resolution": "3840x2160",
       "category": "emlab",
       "file": "ansv_01.jpg",
-      "url": "https://motiwalls.com/wallpapers/ansv_01.jpg?v=20261220"
+      "url": "https://motiwalls.com/wallpapers/ansv_01.jpg?v=20261220",
+      "titles": {
+        "zh-TW": "Halbach 線性馬達與啟停波",
+        "ja": "Halbach リニアモーターと過渡応答波",
+        "ko": "Halbach 리니어 모터 및 과도 파형",
+        "de": "Halbach-Linearmotor & Transientenwelle",
+        "fr": "Moteur linéaire Halbach & onde transitoire",
+        "es": "Motor lineal Halbach y onda transitoria"
+      }
     },
     {
       "id": "ansv_ois_vcm_lcoil",
@@ -26,7 +34,15 @@
       "resolution": "3840x2160",
       "category": "emlab",
       "file": "ansv_02.jpg",
-      "url": "https://motiwalls.com/wallpapers/ansv_02.jpg?v=20261220"
+      "url": "https://motiwalls.com/wallpapers/ansv_02.jpg?v=20261220",
+      "titles": {
+        "zh-TW": "L 型線圈 OIS 音圈馬達",
+        "ja": "L型コイル OIS ボイスコイルモーター",
+        "ko": "L형 코일 OIS 보이스 코일 모터",
+        "de": "L-Spulen-OIS-Schwingspulenmotor (VCM)",
+        "fr": "Moteur VCM OIS à bobine en L",
+        "es": "Motor VCM OIS de bobina en L"
+      }
     },
     {
       "id": "ansv_sensorshift_5axis",
@@ -39,7 +55,15 @@
       "resolution": "3840x2160",
       "category": "emlab",
       "file": "ansv_03.jpg",
-      "url": "https://motiwalls.com/wallpapers/ansv_03.jpg?v=20261220"
+      "url": "https://motiwalls.com/wallpapers/ansv_03.jpg?v=20261220",
+      "titles": {
+        "zh-TW": "五反潛望 Sensor-Shift 模組",
+        "ja": "5軸ペリスコープ Sensor-Shift モジュール",
+        "ko": "5축 잠망경 Sensor-Shift 모듈",
+        "de": "5-Achsen-Periskop Sensor-Shift-Modul",
+        "fr": "Module périscope Sensor-Shift 5 axes",
+        "es": "Módulo periscopio Sensor-Shift de 5 ejes"
+      }
     },
     {
       "id": "ansv_popup_camera",
@@ -52,7 +76,15 @@
       "resolution": "3840x2160",
       "category": "emlab",
       "file": "ansv_04.jpg",
-      "url": "https://motiwalls.com/wallpapers/ansv_04.jpg?v=20261220b"
+      "url": "https://motiwalls.com/wallpapers/ansv_04.jpg?v=20261220b",
+      "titles": {
+        "zh-TW": "升降攝影機螺桿傳動模組",
+        "ja": "昇降式カメラ リードスクリュー駆動",
+        "ko": "팝업 카메라 리드스크류 구동 모듈",
+        "de": "Motorisierter Pop-Up-Kamera-Aktuator",
+        "fr": "Actionneur à vis de caméra rétractable",
+        "es": "Actuador de cámara retráctil por husillo"
+      }
     },
     {
       "id": "ansv_planetary_gearbox",
@@ -65,7 +97,15 @@
       "resolution": "3840x2160",
       "category": "emlab",
       "file": "ansv_05.jpg",
-      "url": "https://motiwalls.com/wallpapers/ansv_05.jpg?v=20261220"
+      "url": "https://motiwalls.com/wallpapers/ansv_05.jpg?v=20261220",
+      "titles": {
+        "zh-TW": "多級行星齒輪減速機構",
+        "ja": "多段遊星歯車減速機構",
+        "ko": "다단 유성 기어 감속 기구",
+        "de": "Mehrstufiges Planetengetriebe",
+        "fr": "Réducteur planétaire multi-étages",
+        "es": "Reductor planetario multietapa"
+      }
     },
     {
       "id": "ansv_nvh_waterfall",
@@ -78,7 +118,15 @@
       "resolution": "3840x2160",
       "category": "emlab",
       "file": "ansv_06.jpg",
-      "url": "https://motiwalls.com/wallpapers/ansv_06.jpg?v=20261220"
+      "url": "https://motiwalls.com/wallpapers/ansv_06.jpg?v=20261220",
+      "titles": {
+        "zh-TW": "3D 階次瀑布圖",
+        "ja": "3D 次数ウォーターフォール図 (Gear-NVH)",
+        "ko": "3D 차수 워터폴 플롯 (Gear-NVH)",
+        "de": "3D-Ordnungs-Wasserfalldiagramm (NVH)",
+        "fr": "Diagramme cascade d'ordres 3D (NVH)",
+        "es": "Gráfico cascada de órdenes 3D (NVH)"
+      }
     },
     {
       "id": "ansv_3d_bode_damping",
@@ -91,7 +139,15 @@
       "resolution": "3840x2160",
       "category": "emlab",
       "file": "ansv_07.jpg",
-      "url": "https://motiwalls.com/wallpapers/ansv_07.jpg?v=20261220"
+      "url": "https://motiwalls.com/wallpapers/ansv_07.jpg?v=20261220",
+      "titles": {
+        "zh-TW": "3D Bode 頻響與阻尼曲面",
+        "ja": "3D ボード線図 FRF＆減衰曲面",
+        "ko": "3D 보드 선도 FRF 및 감쇠 곡면",
+        "de": "3D-Bode-FRF & Dämpfungsfläche",
+        "fr": "Surface FRF de Bode 3D & amortissement",
+        "es": "Superficie FRF de Bode 3D y amortiguamiento"
+      }
     },
     {
       "id": "ansv_flux_aesthetics",
@@ -104,7 +160,15 @@
       "resolution": "3840x2160",
       "category": "emlab",
       "file": "ansv_08.jpg",
-      "url": "https://motiwalls.com/wallpapers/ansv_08.jpg?v=20261220"
+      "url": "https://motiwalls.com/wallpapers/ansv_08.jpg?v=20261220",
+      "titles": {
+        "zh-TW": "電磁線圈與對稱磁力線",
+        "ja": "電磁コイルと対称磁力線",
+        "ko": "전자기 코일과 대칭 자기력선",
+        "de": "Elektromagnetspule & Feldlinien",
+        "fr": "Bobine électromagnétique & lignes de flux",
+        "es": "Bobina electromagnética y líneas de flujo"
+      }
     },
     {
       "id": "ansv_earth_magnetosphere",
@@ -117,7 +181,15 @@
       "resolution": "3840x2160",
       "category": "emlab",
       "file": "ansv_09.jpg",
-      "url": "https://motiwalls.com/wallpapers/ansv_09.jpg?v=20261220"
+      "url": "https://motiwalls.com/wallpapers/ansv_09.jpg?v=20261220",
+      "titles": {
+        "zh-TW": "地球磁層與地磁偶極場",
+        "ja": "地球磁気圏と地磁気双極子場",
+        "ko": "지구 자기권과 지자기 쌍극자장",
+        "de": "Erdmagnetosphäre & Dipolfeld",
+        "fr": "Magnétosphère terrestre & champ dipolaire",
+        "es": "Magnetosfera terrestre y campo dipolar"
+      }
     },
     {
       "id": "ansv_femm_halbach_flux",
@@ -130,7 +202,15 @@
       "resolution": "3840x2160",
       "category": "emlab",
       "file": "ansv_10.jpg",
-      "url": "https://motiwalls.com/wallpapers/ansv_10.jpg?v=20261220"
+      "url": "https://motiwalls.com/wallpapers/ansv_10.jpg?v=20261220",
+      "titles": {
+        "zh-TW": "FEMM 五磁鐵磁路拓撲",
+        "ja": "FEMM 5磁石 Halbach 磁路トポロジー",
+        "ko": "FEMM 5자석 Halbach 자속 토폴로지",
+        "de": "FEMM 5-Magnet-Halbach-Flusstopologie",
+        "fr": "Topologie de flux Halbach 5 aimants FEMM",
+        "es": "Topología de flujo Halbach 5 imanes FEMM"
+      }
     },
     {
       "id": "ansv_ansys_c_spring",
@@ -143,7 +223,15 @@
       "resolution": "3840x2160",
       "category": "emlab",
       "file": "ansv_11.jpg",
-      "url": "https://motiwalls.com/wallpapers/ansv_11.jpg?v=20261220"
+      "url": "https://motiwalls.com/wallpapers/ansv_11.jpg?v=20261220",
+      "titles": {
+        "zh-TW": "C 型月牙彈簧應力分布",
+        "ja": "ANSYS C型板バネ Von-Mises 応力分布",
+        "ko": "ANSYS C형 판스프링 응력 분포",
+        "de": "ANSYS C-Feder Von-Mises-Spannung",
+        "fr": "Contrainte de Von-Mises ressort en C ANSYS",
+        "es": "Tensión de Von-Mises en resorte C ANSYS"
+      }
     },
     {
       "id": "ansv_tungsten_microstructure",
@@ -156,7 +244,15 @@
       "resolution": "3840x2160",
       "category": "emlab",
       "file": "ansv_12.jpg",
-      "url": "https://motiwalls.com/wallpapers/ansv_12.jpg?v=20261220"
+      "url": "https://motiwalls.com/wallpapers/ansv_12.jpg?v=20261220",
+      "titles": {
+        "zh-TW": "鎢合金兩相網狀金相組織",
+        "ja": "重タングステン合金 二相金属組織",
+        "ko": "고비중 텅스텐 합금 미세조직",
+        "de": "Wolfram-Schwermetall-Mikrostruktur",
+        "fr": "Microstructure d'alliage lourd de tungstène",
+        "es": "Microestructura de aleación pesada de tungsteno"
+      }
     },
     {
       "id": "ansv_em_fea_mesh",
@@ -169,7 +265,15 @@
       "resolution": "3840x2160",
       "category": "emlab",
       "file": "ansv_13.jpg",
-      "url": "https://motiwalls.com/wallpapers/ansv_13.jpg?v=20261220"
+      "url": "https://motiwalls.com/wallpapers/ansv_13.jpg?v=20261220",
+      "titles": {
+        "zh-TW": "電磁場有限元素網格球",
+        "ja": "電磁界有限要素メッシュ球",
+        "ko": "전자기장 유한요소 메쉬 구체",
+        "de": "Elektromagnetische FEM-Netzkugel",
+        "fr": "Sphère de maillage ÉF électromagnétique",
+        "es": "Esfera de malla EF electromagnética"
+      }
     },
     {
       "id": "ansv_multilayer_winding",
@@ -182,7 +286,15 @@
       "resolution": "3840x2160",
       "category": "emlab",
       "file": "ansv_14.jpg",
-      "url": "https://motiwalls.com/wallpapers/ansv_14.jpg?v=20261220"
+      "url": "https://motiwalls.com/wallpapers/ansv_14.jpg?v=20261220",
+      "titles": {
+        "zh-TW": "多層精密繞組截面",
+        "ja": "多層精密巻線断面",
+        "ko": "다층 정밀 권선 단면",
+        "de": "Mehrlagiger Präzisionswicklungsquerschnitt",
+        "fr": "Section d'enroulement multicouche de précision",
+        "es": "Sección de devanado multicapa de precisión"
+      }
     },
     {
       "id": "ansv_standing_wave",
@@ -195,7 +307,15 @@
       "resolution": "3840x2160",
       "category": "emlab",
       "file": "ansv_15.jpg",
-      "url": "https://motiwalls.com/wallpapers/ansv_15.jpg?v=20261220"
+      "url": "https://motiwalls.com/wallpapers/ansv_15.jpg?v=20261220",
+      "titles": {
+        "zh-TW": "雙源相干波動干涉",
+        "ja": "2波源コヒーレント波干渉",
+        "ko": "이중 파원 간섭 파동",
+        "de": "Kohärente Zwei-Quellen-Welleninterferenz",
+        "fr": "Interférence d'ondes cohérentes à deux sources",
+        "es": "Interferencia de ondas coherentes de doble fuente"
+      }
     },
     {
       "id": "ansv_lorenz_attractor",
@@ -208,7 +328,15 @@
       "resolution": "3840x2160",
       "category": "emlab",
       "file": "ansv_16.jpg",
-      "url": "https://motiwalls.com/wallpapers/ansv_16.jpg?v=20261220"
+      "url": "https://motiwalls.com/wallpapers/ansv_16.jpg?v=20261220",
+      "titles": {
+        "zh-TW": "勞倫茲混沌相空間軌跡",
+        "ja": "ローレンツ・アトラクタ位相空間軌道",
+        "ko": "로렌츠 어트랙터 위상 공간 궤적",
+        "de": "Lorenz-Attraktor Phasenraum-Trajektorie",
+        "fr": "Trajectoire d'attracteur de Lorenz",
+        "es": "Trayectoria de atractor de Lorenz"
+      }
     },
     {
       "id": "ansv_voron_corexy",
@@ -221,7 +349,15 @@
       "resolution": "3840x2160",
       "category": "emlab",
       "file": "ansv_17.jpg",
-      "url": "https://motiwalls.com/wallpapers/ansv_17.jpg?v=20261220"
+      "url": "https://motiwalls.com/wallpapers/ansv_17.jpg?v=20261220",
+      "titles": {
+        "zh-TW": "Voron 2.4 CoreXY 機構",
+        "ja": "Voron 2.4 CoreXY 駆動機構",
+        "ko": "Voron 2.4 CoreXY 구동 메커니즘",
+        "de": "Voron 2.4 CoreXY-Kinematik",
+        "fr": "Mécanisme CoreXY Voron 2.4",
+        "es": "Mecanismo CoreXY Voron 2.4"
+      }
     },
     {
       "id": "ansv_lelamp_5dof",
@@ -234,7 +370,15 @@
       "resolution": "3840x2160",
       "category": "emlab",
       "file": "ansv_18.jpg",
-      "url": "https://motiwalls.com/wallpapers/ansv_18.jpg?v=20261221"
+      "url": "https://motiwalls.com/wallpapers/ansv_18.jpg?v=20261221",
+      "titles": {
+        "zh-TW": "5-DOF 機械臂檯燈（LeLamp）",
+        "ja": "5-DOF ロボットアーム・デスクランプ (LeLamp)",
+        "ko": "5-DOF 로봇 암 데스크 램프 (LeLamp)",
+        "de": "5-DOF Roboterarm-Schreibtischlampe (LeLamp)",
+        "fr": "Lampe de bureau bras robotique 5-DOF (LeLamp)",
+        "es": "Lámpara robótica de 5 ejes (LeLamp)"
+      }
     },
     {
       "id": "ansv_newyear_2027_gears",
@@ -247,7 +391,15 @@
       "resolution": "3840x2160",
       "category": "emlab",
       "file": "ansv_19.jpg",
-      "url": "https://motiwalls.com/wallpapers/ansv_19.jpg?v=20261228"
+      "url": "https://motiwalls.com/wallpapers/ansv_19.jpg?v=20261228",
+      "titles": {
+        "zh-TW": "2027 時間齒輪 · 精密聯動",
+        "ja": "2027 タイムギア · 精密連動",
+        "ko": "2027 타임 기어 · 정밀 연동",
+        "de": "2027 Zeitgetriebe · Präzisionskopplung",
+        "fr": "Engrenages temporels 2027 · Liaison de précision",
+        "es": "Engranajes del tiempo 2027 · Enlace de precisión"
+      }
     },
     {
       "id": "ansv_newyear_2027_sculpture",
@@ -260,7 +412,15 @@
       "resolution": "3840x2160",
       "category": "emlab",
       "file": "ansv_20.jpg",
-      "url": "https://motiwalls.com/wallpapers/ansv_20.jpg?v=20261228"
+      "url": "https://motiwalls.com/wallpapers/ansv_20.jpg?v=20261228",
+      "titles": {
+        "zh-TW": "2027 · 精密機電雕塑",
+        "ja": "2027 · 精密メカトロニクス彫刻",
+        "ko": "2027 · 정밀 메카트로닉스 조형",
+        "de": "2027 · Präzisions-Mechatronik-Skulptur",
+        "fr": "2027 · Sculpture mécatronique de précision",
+        "es": "2027 · Escultura mecatrónica de precisión"
+      }
     },
     {
       "id": "iss071e439624",
@@ -273,7 +433,15 @@
       "titleZh": "轨道日出 · 地球大气层光晕",
       "subtitleEn": "Expedition 71 ISS view of sunlight refracting through Earth's limb",
       "subtitle": "轨道日出穿透地球大气层的多彩瑞利散射光晕",
-      "description": "国际空间站第 71 远征队在近地轨道拍摄的日出瞬间：太阳光斜射穿过对流层与平流层，在地球弧形边缘勾勒出橙红到深蓝的渐变大气光带。"
+      "description": "国际空间站第 71 远征队在近地轨道拍摄的日出瞬间：太阳光斜射穿过对流层与平流层，在地球弧形边缘勾勒出橙红到深蓝的渐变大气光带。",
+      "titles": {
+        "zh-TW": "軌道日出 · 地球大氣層光暈",
+        "ja": "軌道上の日の出 · 地球大気光の輪",
+        "ko": "궤도 일출 · 지구 대기권 광륜",
+        "de": "Orbitaler Sonnenaufgang über der Erde",
+        "fr": "Lever de soleil orbital sur l'atmosphère",
+        "es": "Amanecer orbital sobre la atmósfera terrestre"
+      }
     },
     {
       "id": "iss042e146657",
@@ -286,7 +454,15 @@
       "titleZh": "地平线上的新月与空间站",
       "subtitleEn": "Expedition 42 view of a slender crescent Moon above the glowing blue limb",
       "subtitle": "深邃太空背景中悬浮在地球蓝色气辉边缘的纤细新月",
-      "description": "国际空间站第 42 远征队视角：阳光照亮地球弧形大气边缘，上方黑暗天幕中一弯新月清晰可见，呈现天地交界的极简宇宙构图。"
+      "description": "国际空间站第 42 远征队视角：阳光照亮地球弧形大气边缘，上方黑暗天幕中一弯新月清晰可见，呈现天地交界的极简宇宙构图。",
+      "titles": {
+        "zh-TW": "地平線上的新月與太空站",
+        "ja": "地球の地平線に浮かぶ三日月",
+        "ko": "지구 지평선 위의 초승달",
+        "de": "Mondsichel über dem Erdhorizont",
+        "fr": "Croissant de Lune au-dessus de l'horizon",
+        "es": "Luna creciente sobre el horizonte terrestre"
+      }
     },
     {
       "id": "iss059e002710",
@@ -299,7 +475,15 @@
       "titleZh": "宇航员太空行走 · 头盔倒影",
       "subtitleEn": "Expedition 59 EVA astronaut helmet visor reflecting the ISS truss",
       "subtitle": "舱外航天服镀金头盔面罩中清晰映出的空间站桁架结构",
-      "description": "国际空间站第 59 远征队出舱行走（EVA）实拍：宇航员高反射头盔面罩完整倒映出空间站机械臂、太阳翼与蔚蓝地球背景。"
+      "description": "国际空间站第 59 远征队出舱行走（EVA）实拍：宇航员高反射头盔面罩完整倒映出空间站机械臂、太阳翼与蔚蓝地球背景。",
+      "titles": {
+        "zh-TW": "太空人太空漫步 · 頭盔倒影",
+        "ja": "宇宙飛行士の船外活動 · ヘルメット反射",
+        "ko": "우주비행사 우주 유영 · 헬멧 반사",
+        "de": "Astronauten-Außenbordeinsatz · Helmreflexion",
+        "fr": "Sortie extravéhiculaire · Reflet du casque",
+        "es": "Caminata espacial · Reflejo en el casco"
+      }
     },
     {
       "id": "iss044e012986",
@@ -312,7 +496,15 @@
       "titleZh": "国际空间站俯瞰绿色极光",
       "subtitleEn": "Expedition 44 view of glowing green aurora curtains beneath solar arrays",
       "subtitle": "太阳风高能粒子与地球高层大气碰撞激发的绿色极光带",
-      "description": "国际空间站第 44 远征队从轨道俯瞰地球极区：大片翠绿色极光如幕帘般贴着地球弧面铺展，前景可见空间站太阳能电池翼。"
+      "description": "国际空间站第 44 远征队从轨道俯瞰地球极区：大片翠绿色极光如幕帘般贴着地球弧面铺展，前景可见空间站太阳能电池翼。",
+      "titles": {
+        "zh-TW": "國際太空站俯瞰綠色極光",
+        "ja": "ISS から望む緑のオーロラ",
+        "ko": "ISS에서 본 초록빛 오로라",
+        "de": "Grünes Polarlicht von der ISS aus",
+        "fr": "Aurore boréale verte vue de l'ISS",
+        "es": "Aurora boreal verde vista desde la EEI"
+      }
     },
     {
       "id": "iss072e159172",
@@ -325,7 +517,15 @@
       "titleZh": "近地轨道极光与大气气辉",
       "subtitleEn": "Expedition 72 wide orbital panorama of green and crimson aurora",
       "subtitle": "近地轨道广角全景下的翠绿与绯红极光双层气辉",
-      "description": "国际空间站第 72 远征队拍摄的超高清极光全景：高能电子与氧、氮原子碰撞在地球夜侧大气上空编织出绚丽的绿红双色极光带。"
+      "description": "国际空间站第 72 远征队拍摄的超高清极光全景：高能电子与氧、氮原子碰撞在地球夜侧大气上空编织出绚丽的绿红双色极光带。",
+      "titles": {
+        "zh-TW": "近地軌道極光與大氣氣輝",
+        "ja": "地球縁辺を覆うオーロラと大気光",
+        "ko": "지구 궤도 오로라와 대기광",
+        "de": "Polarlicht über dem Erdrand",
+        "fr": "Aurore boréale sur le limbe terrestre",
+        "es": "Aurora boreal sobre el limbo terrestre"
+      }
     },
     {
       "id": "KSC-20191031-PH-GEB01_0003",
@@ -338,7 +538,15 @@
       "titleZh": "肯尼迪航天中心星空夜景",
       "subtitleEn": "Long-exposure night sky over NASA Kennedy Space Center",
       "subtitle": "肯尼迪航天中心发射场区上空的璀璨银河与夜空长曝光",
-      "description": "NASA 肯尼迪航天中心地面创意夜景摄影：深邃繁星与地面发射设施轮廓交相辉映，定格人类奔赴深空前的静谧时刻。"
+      "description": "NASA 肯尼迪航天中心地面创意夜景摄影：深邃繁星与地面发射设施轮廓交相辉映，定格人类奔赴深空前的静谧时刻。",
+      "titles": {
+        "zh-TW": "甘迺迪太空中心星空夜景",
+        "ja": "ケネディ宇宙センターの星空夜景",
+        "ko": "케네디 우주센터 밤하늘",
+        "de": "Nachthimmel über dem Kennedy Space Center",
+        "fr": "Ciel étoilé au Kennedy Space Center",
+        "es": "Cielo nocturno en el Centro Espacial Kennedy"
+      }
     },
     {
       "id": "iss071e611938",
@@ -351,7 +559,15 @@
       "titleZh": "空间站俯瞰地球夜景与城市灯火",
       "subtitleEn": "Expedition 71 orbital nightscape with city lights and green airglow",
       "subtitle": "空间站夜侧视角下的地球城市灯火、绿色气辉与远方银河",
-      "description": "国际空间站第 71 远征队实拍：地球夜半球的城市群灯火与闪电在薄云下闪烁，边缘笼罩着淡绿色大气气辉与深空星海。"
+      "description": "国际空间站第 71 远征队实拍：地球夜半球的城市群灯火与闪电在薄云下闪烁，边缘笼罩着淡绿色大气气辉与深空星海。",
+      "titles": {
+        "zh-TW": "太空站俯瞰地球夜景與城市燈火",
+        "ja": "ISS 夜景 · 都市の灯りと大気光",
+        "ko": "ISS 야경 · 도시의 불빛과 대기광",
+        "de": "ISS-Nachtblick · Stadtlichter & Airglow",
+        "fr": "Vue nocturne ISS · Lumières des villes",
+        "es": "Vista nocturna desde la EEI · Luces urbanas"
+      }
     },
     {
       "id": "PIA06193",
@@ -364,7 +580,15 @@
       "titleZh": "卡西尼号 · 土星环经典全景",
       "subtitleEn": "Cassini spacecraft mosaic of Saturn and its backlit ring system",
       "subtitle": "卡西尼号探测器在土星阴影面回望拍摄的背光土星环全景",
-      "description": "经典太阳背光马赛克拼接影像：土星本体遮挡太阳直射光，使绵延数十万公里的冰晶与尘埃光环散射出柔和而壮丽的层次细节。"
+      "description": "经典太阳背光马赛克拼接影像：土星本体遮挡太阳直射光，使绵延数十万公里的冰晶与尘埃光环散射出柔和而壮丽的层次细节。",
+      "titles": {
+        "zh-TW": "卡西尼號 · 土星環經典全景",
+        "ja": "カッシーニ · 土星と環のパノラマ",
+        "ko": "카시니 · 토성과 고리 파노라마",
+        "de": "Cassini · Saturn & Ringe Panorama",
+        "fr": "Cassini · Portrait de Saturne et ses anneaux",
+        "es": "Cassini · Retrato de Saturno y sus anillos"
+      }
     },
     {
       "id": "KSC-20250115-PH-CSH01_0001",
@@ -377,7 +601,15 @@
       "titleZh": "Firefly Blue Ghost 夜间发射光轨",
       "subtitleEn": "Long-exposure launch arc of NASA CLPS Firefly Blue Ghost Mission 1",
       "subtitle": "Firefly Blue Ghost 月球着陆器夜间发射划破天际的长曝光光轨",
-      "description": "NASA 商业月球有效载荷服务（CLPS）任务夜间发射记录：火箭尾焰在深蓝夜空中拉出一道明亮的抛物线轨迹，直指地月转移轨道。"
+      "description": "NASA 商业月球有效载荷服务（CLPS）任务夜间发射记录：火箭尾焰在深蓝夜空中拉出一道明亮的抛物线轨迹，直指地月转移轨道。",
+      "titles": {
+        "zh-TW": "Firefly Blue Ghost 夜間發射光軌",
+        "ja": "Firefly Blue Ghost 夜間打ち上げ光跡",
+        "ko": "Firefly Blue Ghost 야간 발사 궤적",
+        "de": "Firefly Blue Ghost Nachtstart-Leuchtspur",
+        "fr": "Traînée de lancement nocturne Firefly Blue Ghost",
+        "es": "Estela de lanzamiento nocturno Firefly Blue Ghost"
+      }
     },
     {
       "id": "KSC-20250115-PH-FMX01_0004",
@@ -390,7 +622,15 @@
       "titleZh": "Firefly Blue Ghost 火箭升空",
       "subtitleEn": "Night liftoff of NASA CLPS Firefly Blue Ghost Mission 1",
       "subtitle": "Firefly Blue Ghost 任务火箭夜间点火升空瞬间的强光与羽流",
-      "description": "肯尼迪航天中心夜间发射台实拍：高推力主发动机喷射的耀眼火焰照亮发射架与周边海面，展现重型运载火箭升空的震撼张力。"
+      "description": "肯尼迪航天中心夜间发射台实拍：高推力主发动机喷射的耀眼火焰照亮发射架与周边海面，展现重型运载火箭升空的震撼张力。",
+      "titles": {
+        "zh-TW": "Firefly Blue Ghost 火箭升空",
+        "ja": "Firefly Blue Ghost ロケット打ち上げ",
+        "ko": "Firefly Blue Ghost 로켓 발사",
+        "de": "Firefly Blue Ghost Raketenstart",
+        "fr": "Décollage de la fusée Firefly Blue Ghost",
+        "es": "Despegue del cohete Firefly Blue Ghost"
+      }
     },
     {
       "id": "GSFC_20171208_Archive_e002153",
@@ -403,7 +643,15 @@
       "titleZh": "哈勃望远镜 · 船底座星云深空",
       "subtitleEn": "Hubble Space Telescope view of sculpted pillars and dust in Carina Nebula",
       "subtitle": "哈勃空间望远镜捕捉的船底座星云尘埃柱与恒星诞生区",
-      "description": "哈勃太空望远镜经典深空影像：炽热年轻恒星释放的强紫外辐射与恒星风雕琢出巍峨的星际气体与尘埃柱结构。"
+      "description": "哈勃太空望远镜经典深空影像：炽热年轻恒星释放的强紫外辐射与恒星风雕琢出巍峨的星际气体与尘埃柱结构。",
+      "titles": {
+        "zh-TW": "哈伯望遠鏡 · 船底座星雲深空",
+        "ja": "ハッブル · イータカリーナ星雲の宇宙塵",
+        "ko": "허블 · 용골자리 성운 심우주",
+        "de": "Hubble · Carinanebel kosmischer Staub",
+        "fr": "Hubble · Poussière cosmique nébuleuse Carène",
+        "es": "Hubble · Polvo cósmico nebulosa de Carina"
+      }
     },
     {
       "id": "LRC-2022-H1_P_X-59-3",
@@ -416,7 +664,15 @@
       "titleZh": "X-59 静音超音速验证机风洞试验",
       "subtitleEn": "NASA Langley supersonic wind-tunnel model of the X-59 forebody",
       "subtitle": "X-59 静音超音速验证机缩比模型在兰利风洞中的气动测试",
-      "description": "NASA 兰利研究中心超音速风洞实拍：X-59 细长针状机头通过精细气动修型分散激波压力，旨在将超音速音爆降至温和低沉的敲击声。"
+      "description": "NASA 兰利研究中心超音速风洞实拍：X-59 细长针状机头通过精细气动修型分散激波压力，旨在将超音速音爆降至温和低沉的敲击声。",
+      "titles": {
+        "zh-TW": "X-59 靜音超音速驗證機風洞試驗",
+        "ja": "X-59 静粛超音速機 風洞試験",
+        "ko": "X-59 저소음 초음속기 풍동 시험",
+        "de": "X-59 Überschall-Windkanaltest",
+        "fr": "Essai en soufflerie supersonique X-59",
+        "es": "Prueba en túnel de viento supersónico X-59"
+      }
     },
     {
       "id": "LRC-2022-H1_P_X-59-2",
@@ -429,7 +685,15 @@
       "titleZh": "X-59 超音速机鼻气动测试",
       "subtitleEn": "Schlieren/wind-tunnel optical study of the X-59 low-boom nose",
       "subtitle": "X-59 超音速机鼻与前机身在蓝光流场下的风洞光学测量",
-      "description": "高速风洞流场可视化测试：蓝调激光与阴影轮廓勾勒出 X-59 前缘翼面及长鼻锥表面的气流边界与激波分布特征。"
+      "description": "高速风洞流场可视化测试：蓝调激光与阴影轮廓勾勒出 X-59 前缘翼面及长鼻锥表面的气流边界与激波分布特征。",
+      "titles": {
+        "zh-TW": "X-59 超音速機鼻氣動測試",
+        "ja": "X-59 超音速ノーズ空力テスト",
+        "ko": "X-59 초음속 기수 공력 테스트",
+        "de": "X-59 Überschall-Nasen-Aerodynamik",
+        "fr": "Aérodynamique du nez supersonique X-59",
+        "es": "Aerodinámica del morro supersónico X-59"
+      }
     },
     {
       "id": "MAF_20240711_CS2_MPTSlift_MD_11",
@@ -442,7 +706,15 @@
       "titleZh": "阿耳忒弥斯 SLS 火箭核心级转运",
       "subtitleEn": "NASA Space Launch System core stage moving on heavy-lift transporter",
       "subtitle": "阿耳忒弥斯登月火箭 SLS 核心级在重型专用载具上的转运实景",
-      "description": "NASA 米丘德装配厂夕阳下实拍：高逾 65 米的太空发射系统（SLS）橙色核心级储箱在多轮重型平板车托举下缓缓驶向转运驳船。"
+      "description": "NASA 米丘德装配厂夕阳下实拍：高逾 65 米的太空发射系统（SLS）橙色核心级储箱在多轮重型平板车托举下缓缓驶向转运驳船。",
+      "titles": {
+        "zh-TW": "阿提米絲 SLS 火箭核心級轉運",
+        "ja": "アルテミス SLS コアステージ輸送",
+        "ko": "아르테미스 SLS 코어 스테이지 이송",
+        "de": "Artemis SLS-Kernstufe Rollout",
+        "fr": "Transfert de l'étage central Artemis SLS",
+        "es": "Traslado de la etapa central Artemis SLS"
+      }
     },
     {
       "id": "MAF_20240711_CS2_MPTSlift_MD_08",
@@ -455,7 +727,15 @@
       "titleZh": "SLS 火箭核心级重型载具吊装",
       "subtitleEn": "NASA Michoud Assembly Facility rollout of the SLS core stage",
       "subtitle": "SLS 火箭核心级推进剂储箱与重型工程吊装支架机械特写",
-      "description": "近距离呈现阿耳忒弥斯计划 SLS 核心级尾部推力结构与橙色重型转运工装，展现航天重型制造的精密与尺度。"
+      "description": "近距离呈现阿耳忒弥斯计划 SLS 核心级尾部推力结构与橙色重型转运工装，展现航天重型制造的精密与尺度。",
+      "titles": {
+        "zh-TW": "SLS 火箭核心級重型載具吊裝",
+        "ja": "SLS コアステージ大型トランスポーター",
+        "ko": "SLS 코어 스테이지 대형 트랜스포터",
+        "de": "SLS-Kernstufe Schwertransporter",
+        "fr": "Transporteur lourd étage central SLS",
+        "es": "Transportador pesado de etapa central SLS"
+      }
     },
     {
       "id": "SSC-20261021-s00941H",
@@ -468,7 +748,15 @@
       "titleZh": "RS-25 火箭发动机点火试车",
       "subtitleEn": "NASA Stennis Space Center full-duration hot-fire test for Artemis",
       "subtitle": "阿耳忒弥斯计划 RS-25 液氢液氧主发动机全推力地面热试车",
-      "description": "NASA 斯坦尼斯航天中心试车台实拍：RS-25 发动机喷出高温超音速燃气羽流与庞大水蒸气云团，验证深空载人发射的极端热力可靠性。"
+      "description": "NASA 斯坦尼斯航天中心试车台实拍：RS-25 发动机喷出高温超音速燃气羽流与庞大水蒸气云团，验证深空载人发射的极端热力可靠性。",
+      "titles": {
+        "zh-TW": "RS-25 火箭發動機點火試車",
+        "ja": "アルテミス RS-25 エンジン燃焼試験",
+        "ko": "아르테미스 RS-25 엔진 연소 시험",
+        "de": "Artemis RS-25 Triebwerkstest",
+        "fr": "Essai à feu du moteur RS-25 Artemis",
+        "es": "Prueba de encendido del motor RS-25 Artemis"
+      }
     },
     {
       "id": "PIA23624",
@@ -481,7 +769,15 @@
       "titleZh": "好奇号火星车 · 赫顿钻探点",
       "subtitleEn": "Curiosity rover panoramic mosaic at the Hutton drill site on Mars",
       "subtitle": "好奇号火星车在盖尔陨石坑赫顿钻探点的全机械臂自拍全景",
-      "description": "NASA 喷气推进实验室（JPL）全景拼接：好奇号火星车在富含赤铁矿的火星基岩斜坡上展开钻探机械臂，背景是连绵起伏的夏普山地质层理。"
+      "description": "NASA 喷气推进实验室（JPL）全景拼接：好奇号火星车在富含赤铁矿的火星基岩斜坡上展开钻探机械臂，背景是连绵起伏的夏普山地质层理。",
+      "titles": {
+        "zh-TW": "好奇號火星車 · 赫頓鑽探點",
+        "ja": "キュリオシティ火星探査車 · ハットン掘削地点",
+        "ko": "큐리오시티 화성 탐사선 · 허튼 시추 지점",
+        "de": "Mars-Rover Curiosity am Hutton-Bohrpunkt",
+        "fr": "Rover Curiosity sur le site de forage Hutton",
+        "es": "Rover Curiosity en el sitio Hutton de Marte"
+      }
     }
   ],
   "categories": [
