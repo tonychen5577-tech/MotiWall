@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>개인정보 처리방침 — MotiWalls | ANSV.NET</title>
+  <meta name="description" content="MotiWalls 데스크톱 워크벤치 · 라이브 배경화면 엔진 및 motiwalls.com 개인정보 처리방침 안내." />
+  <link rel="canonical" href="https://motiwalls.com/ko/privacy/" />
+  <link rel="alternate" hreflang="en" href="https://motiwalls.com/privacy/" />
+  <link rel="alternate" hreflang="zh-CN" href="https://motiwalls.com/zh/privacy/" />
+  <link rel="alternate" hreflang="ja" href="https://motiwalls.com/ja/privacy/" />
+  <link rel="alternate" hreflang="ko" href="https://motiwalls.com/ko/privacy/" />
+  <link rel="icon" href="/favicon.ico" sizes="any" />
+  <link rel="icon" type="image/png" sizes="96x96" href="/images/logo.png" />
+  <style>
+    :root { --bg: #f3f4f6; --surface: #ffffff; --ink: #111827; --muted: #4b5563; --line: #d1d5db; --accent: #ea580c; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: "Malgun Gothic", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; background: var(--bg); color: var(--ink); line-height: 1.7; }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; letter-spacing: 0.06em; }
+    .container { max-width: 920px; margin: 0 auto; padding: 0 24px; }
+    header { border-bottom: 1px solid var(--line); background: rgba(243, 244, 246, 0.92); backdrop-filter: blur(10px); position: sticky; top: 0; z-index: 20; }
+    .nav { display: flex; align-items: center; justify-content: space-between; min-height: 60px; padding: 8px 0; gap: 16px; }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 15px; color: var(--ink); text-decoration: none; white-space: nowrap; }
+    .brand img { width: 26px; height: 26px; border-radius: 6px; }
+    .brand-tag { font-size: 11px; padding: 2px 8px; border: 1px solid var(--accent); color: var(--accent); border-radius: 4px; }
+    .nav-links { display: flex; gap: 18px; flex-wrap: wrap; align-items: center; font-size: 14px; }
+    .nav-links a { color: var(--muted); text-decoration: none; }
+    .nav-links a:hover { color: var(--ink); }
+    main { padding: 40px 0 56px; }
+    .doc-card { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 32px 34px; }
+    h1 { font-size: 28px; font-weight: 800; margin-bottom: 6px; }
+    .meta { font-size: 13px; color: var(--muted); margin-bottom: 24px; padding-bottom: 16px; border-bottom: 1px solid var(--line); }
+    h2 { font-size: 18px; font-weight: 700; margin: 24px 0 10px; }
+    p, li { font-size: 14.5px; color: var(--muted); margin-bottom: 10px; }
+    ul { padding-left: 20px; margin-bottom: 12px; }
+    b { color: var(--ink); }
+    footer { border-top: 1px solid var(--line); padding: 24px 0 40px; font-size: 13px; color: var(--muted); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
+    footer a { color: var(--ink); text-decoration: none; }
+    @media (max-width: 640px) { .container { padding: 0 16px; } .doc-card { padding: 22px 18px; } }
+    .lang-select {
+      appearance: none;
+      -webkit-appearance: none;
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      background: var(--surface) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' stroke='%234b5563' stroke-width='1.5' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat right 9px center;
+      color: var(--ink);
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: 5px 26px 5px 10px;
+      cursor: pointer;
+      line-height: 1.2;
+      font-family: inherit;
+    }
+    .lang-select:hover, .lang-select:focus { border-color: var(--ink); outline: none; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a class="brand" href="/">
+        <img src="/images/logo.png" alt="MotiWalls Logo" />
+        <span>MotiWalls</span>
+        <span class="brand-tag mono">v2.0 NATIVE</span>
+      </a>
+      <nav class="nav-links">
+        <a href="/">홈</a>
+        <a href="/#modules">9가지 모듈</a>
+        <a href="/wallpapers/">4K 갤러리</a>
+        <a href="/changelog/">업데이트 기록</a>
+        <a href="https://ansv.net/en/?utm_source=motiwalls" target="_blank">ANSV.NET</a>
+        <select class="lang-select" aria-label="Language" onchange="if(this.value)window.location.href=this.value">
+          <option value="/privacy/">🌐 English</option>
+          <option value="/zh/privacy/">🌐 简体中文</option>
+          <option value="/ja/privacy/">🌐 日本語</option>
+          <option value="/ko/privacy/" selected>🌐 한국어</option>
+        </select>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <article class="doc-card">
+      <span class="mono" style="font-size:12px;color:var(--accent);font-weight:700;">PRIVACY POLICY</span>
+      <h1>MotiWalls 개인정보 처리방침</h1>
+      <div class="meta">시행일: 2026년 12월 25일 · 제공: ANSV.NET (Tony Chen) · 문의: support@ansv.net</div>
+
+      <h2>1. 개요</h2>
+      <p>MotiWalls는 Windows 10 및 Windows 11용 데스크톱 라이브 배경화면 엔진 및 엔지니어링 워크벤치입니다. 당사는 사용자의 개인정보를 존중하며, MotiWalls 데스크톱 앱은 <b>계정 가입 없이</b> 동작하고 개인정보, 로컬 파일 또는 하드웨어 측정 데이터를 당사 서버로 수집·판매·전송하지 <b>않습니다</b>.</p>
+
+      <h2>2. 기기 로컬에서만 처리되는 데이터</h2>
+      <ul>
+        <li><b>하드웨어 모니터링</b>: CPU/GPU 점유율 및 온도(Windows Performance Counters 및 NVIDIA NVML 기반), 메모리 사용량, 디스크 I/O, 네트워크 속도는 로컬 메모리에서만 읽어 렌더링되며 외부로 업로드되지 않습니다.</li>
+        <li><b>프로세스 및 전체 화면 감지</b>: 스마트 일시중지를 위한 전체 화면 창 감지와 실행 중인 공학 솔버 이름(MATLAB, Maxwell, Fluent, COMSOL 등) 감지는 사용자 PC 내부에서만 처리됩니다.</li>
+        <li><b>오디오 및 미디어 제어</b>: 실시간 32밴드 오디오 스펙트럼(WASAPI 루프백)과 미디어 재생 제어(Windows SMTC)는 메모리 상에서만 오디오 프레임을 처리하며 녹음, 저장 또는 전송하지 않습니다.</li>
+        <li><b>사용자 설정 및 메모</b>: 스티커 메모, 할 일 목록, 사용자 지정 북마크, 배경화면 라이브러리 경로 및 설정 파일(<code>NativeSettings.json</code>)은 사용자 기기 내부에만 저장됩니다.</li>
+      </ul>
+
+      <h2>3. 선택적 네트워크 요청</h2>
+      <p>사용자가 해당 기능을 활성화하거나 직접 실행한 경우에 한해, MotiWalls는 기능 제공에 필요한 공개 API 또는 큐레이션 피드에 직접 연결합니다:</p>
+      <ul>
+        <li><b>온라인 배경화면 갤러리</b>: 배경화면을 탐색하거나 다운로드할 때 <code>motiwalls.com</code>, Bing, Wallhaven 또는 360 Wallpaper 피드에 연결합니다.</li>
+        <li><b>날씨, 도시 검색 및 환율</b>: 사용자가 선택한 도시 이름 또는 좌표만 날씨/지오코딩 제공자(Open-Meteo / Nominatim 등)로 전송하거나 공개 환율 정보를 가져옵니다.</li>
+        <li><b>앱 업데이트</b>: 독립 실행형 버전은 <code>motiwalls.com/updates/version.json</code>(및 대체 경로로 GitHub Releases)을 확인합니다. Microsoft Store 버전은 Microsoft Store를 통해서만 업데이트됩니다.</li>
+      </ul>
+
+      <h2>4. 웹사이트 통계 (motiwalls.com)</h2>
+      <p>당사 웹사이트(<code>motiwalls.com</code>)는 방문 트래픽 파악과 서비스 안정성 개선을 위해 경량 집계형 페이지뷰 및 다운로드 버튼 통계(<code>ansv.net</code> 및 Microsoft Clarity 사용)를 운영합니다. 데스크톱 소프트웨어 자체는 개인을 식별할 수 있는 어떠한 정보도 수집하지 않습니다.</p>
+
+      <h2>5. 사용자 권리 및 문의</h2>
+      <p><code>%LocalAppData%\MotiWall</code> 폴더를 삭제하거나 애플리케이션을 제거하면 로컬에 저장된 모든 MotiWalls 데이터를 언제든지 삭제할 수 있습니다. 개인정보 관련 문의는 <a href="mailto:support@ansv.net" style="color:var(--ink);font-weight:600;">support@ansv.net</a>로 연락해 주세요.</p>
+    </article>
+  </main>
+
+  <footer class="container">
+    <div>© 2026–2027 ANSV.NET (Tony Chen) · All Rights Reserved</div>
+    <div>
+      <a href="/">홈</a> ·
+      <a href="/wallpapers/">4K 갤러리</a> ·
+      <a href="/changelog/">업데이트 기록</a> ·
+      <a href="/ko/privacy/">개인정보 처리방침</a>
+    </div>
+  </footer>
+</body>
+</html>
