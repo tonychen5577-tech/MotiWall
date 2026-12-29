@@ -4,10 +4,10 @@
   <p><strong>100% Native Single-Process Dynamic Wallpaper Engine &amp; Engineering Desktop Workbench for Windows 10 / 11</strong></p>
 
   <p>
-    <a href="https://github.com/tonychen5577-tech/MotiWall/releases/latest"><img src="https://img.shields.io/badge/Version-v2.0.11-0f172a?style=flat-square" alt="Version v2.0.11" /></a>
-    <a href="https://github.com/tonychen5577-tech/MotiWall/releases"><img src="https://img.shields.io/endpoint?url=https%3A%2F%2Fdl.motiwalls.com%2F_badge&style=flat-square" alt="Total Downloads" /></a>
-    <a href="https://github.com/tonychen5577-tech/MotiWall/stargazers"><img src="https://img.shields.io/github/stars/tonychen5577-tech/MotiWalls?style=flat-square&label=Stars&color=eab308" alt="GitHub Stars" /></a>
-    <a href="https://github.com/tonychen5577-tech/MotiWall/releases/latest"><img src="https://img.shields.io/github/release-date/tonychen5577-tech/MotiWalls?style=flat-square&label=Updated&color=0d9488" alt="Release Date" /></a>
+    <a href="https://github.com/tonychen5577-tech/MotiWalls/releases/latest"><img src="https://img.shields.io/badge/Version-v2.0.11-0f172a?style=flat-square" alt="Version v2.0.11" /></a>
+    <a href="https://github.com/tonychen5577-tech/MotiWalls/releases"><img src="https://img.shields.io/endpoint?url=https%3A%2F%2Fdl.motiwalls.com%2F_badge&style=flat-square" alt="Total Downloads" /></a>
+    <a href="https://github.com/tonychen5577-tech/MotiWalls/stargazers"><img src="https://img.shields.io/github/stars/tonychen5577-tech/MotiWalls?style=flat-square&label=Stars&color=eab308" alt="GitHub Stars" /></a>
+    <a href="https://github.com/tonychen5577-tech/MotiWalls/releases/latest"><img src="https://img.shields.io/github/release-date/tonychen5577-tech/MotiWalls?style=flat-square&label=Updated&color=0d9488" alt="Release Date" /></a>
     <img src="https://img.shields.io/badge/Freeware-No%20Ads-10b981?style=flat-square" alt="Freeware No Ads" />
     <img src="https://img.shields.io/badge/Platform-Windows%2010%20%2F%2011%20x64-2563eb?style=flat-square" alt="Windows 10/11 x64" />
     <img src="https://img.shields.io/badge/Languages-8%20Live%20Switch-059669?style=flat-square" alt="8 Languages" />
@@ -36,7 +36,7 @@ Self-contained native executable — **no external .NET runtime installation req
 | :--- | :--- | :--- | :--- |
 | **Standard Installer** *(Recommended)* | `80.4 MB` | Clean Windows installer with Start Menu &amp; auto-update support | [MotiWall-Setup-v2.0.11-x64.exe](https://dl.motiwalls.com/MotiWall-Setup-v2.0.11-x64.exe) |
 | **Portable ZIP** | `101.2 MB` | Zero-install archive, extract and run anywhere | [MotiWall-v2.0.11-win-x64.zip](https://dl.motiwalls.com/MotiWall-v2.0.11-win-x64.zip) |
-| **GitHub Releases** | — | All historical releases &amp; checksums | [Latest Release](https://github.com/tonychen5577-tech/MotiWall/releases/latest) |
+| **GitHub Releases** | — | All historical releases &amp; checksums | [Latest Release](https://github.com/tonychen5577-tech/MotiWalls/releases/latest) |
 
 ---
 
@@ -113,7 +113,7 @@ Built-in WebGL / RK4 physics scenes rendered smoothly behind your desktop icons 
 
 > [!TIP]
 > **Continuously Updated · Assets &amp; Ideas Welcome!**  
-> Both **real-time 3D dynamic scenes** and **4K static wallpapers** are continuously updated. If you have great visual assets, physics/engineering scene concepts, or creative ideas, feel free to submit them via [GitHub Issues](https://github.com/tonychen5577-tech/MotiWall/issues) or email us at [`support@ansv.net`](mailto:support@ansv.net)!
+> Both **real-time 3D dynamic scenes** and **4K static wallpapers** are continuously updated. If you have great visual assets, physics/engineering scene concepts, or creative ideas, feel free to submit them via [GitHub Issues](https://github.com/tonychen5577-tech/MotiWalls/issues) or email us at [`support@ansv.net`](mailto:support@ansv.net)!
 
 - **Unified Canvas**: Also supports MP4/WebM video loops, 4K static images, and customizable multi-image slideshows without restarting the engine.
 
