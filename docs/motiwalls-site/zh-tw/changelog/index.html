@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>更新日誌與版本歷史 — MotiWalls | ANSV.NET</title>
+  <meta name="description" content="MotiWalls v2.0.10 原生版最新更新日志：全自研单进程轻量化桌面引擎、9 大工作台组件、统一桌面画布与 8 国语言实时热切换。" />
+  <meta name="keywords" content="MotiWall更新日志,MotiWall最新版本,MotiWall下载,Windows动态壁纸更新" />
+  <link rel="canonical" href="https://motiwalls.com/zh-tw/changelog/" />
+  <link rel="alternate" hreflang="en" href="https://motiwalls.com/changelog/" />
+  <link rel="alternate" hreflang="zh-CN" href="https://motiwalls.com/zh/changelog/" />
+  <link rel="alternate" hreflang="zh-TW" href="https://motiwalls.com/zh-tw/changelog/" />
+  <link rel="alternate" hreflang="ja" href="https://motiwalls.com/ja/changelog/" />
+  <link rel="alternate" hreflang="ko" href="https://motiwalls.com/ko/changelog/" />
+  <link rel="alternate" hreflang="de" href="https://motiwalls.com/de/changelog/" />
+  <link rel="alternate" hreflang="fr" href="https://motiwalls.com/fr/changelog/" />
+  <link rel="alternate" hreflang="es" href="https://motiwalls.com/es/changelog/" />
+  <link rel="alternate" hreflang="x-default" href="https://motiwalls.com/changelog/" />
+  <link rel="icon" href="/favicon.ico" sizes="any" />
+  <link rel="shortcut icon" href="/favicon.ico" />
+  <link rel="icon" type="image/png" sizes="96x96" href="/images/logo.png" />
+  <link rel="apple-touch-icon" sizes="96x96" href="/images/logo.png" />
+  <style>
+    :root {
+      --bg: #f3f4f6;
+      --surface: #ffffff;
+      --ink: #111827;
+      --muted: #4b5563;
+      --line: #d1d5db;
+      --accent: #ea580c;
+      --accent-soft: rgba(234, 88, 12, 0.08);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Microsoft YaHei", sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.65;
+    }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; letter-spacing: 0.06em; }
+    .container { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
+    header {
+      border-bottom: 1px solid var(--line);
+      background: rgba(243, 244, 246, 0.92);
+      backdrop-filter: blur(8px);
+      position: sticky; top: 0; z-index: 20;
+    }
+    .nav { display: flex; align-items: center; justify-content: space-between; min-height: 60px; padding: 8px 0; gap: 16px; }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 15px; color: var(--ink); text-decoration: none; flex-shrink: 0; white-space: nowrap; }
+    .brand img { width: 24px; height: 24px; border-radius: 5px; }
+    .brand-tag { font-size: 11px; padding: 2px 8px; white-space: nowrap; border: 1px solid var(--accent); color: var(--accent); border-radius: 4px; }
+    .nav-links { display: flex; gap: 18px; flex-wrap: wrap; align-items: center; font-size: 14px; }
+    .nav-links a { color: var(--muted); text-decoration: none; }
+    .nav-links a:hover, .nav-links a.active-nav { color: var(--ink); font-weight: 600; }
+    .lang-switch { display: inline-flex; align-items: center; border: 1px solid var(--line); border-radius: 6px; overflow: hidden; font-size: 12px; font-weight: 600; background: var(--surface); flex-shrink: 0; }
+    .lang-switch a { padding: 4px 9px; text-decoration: none; color: var(--muted); }
+    .lang-switch a.active { background: var(--ink); color: #ffffff; }
+
+    .hero { padding: 48px 0 32px; border-bottom: 1px solid var(--line); }
+    .eyebrow {
+      display: inline-block; font-size: 12px; color: var(--accent);
+      background: var(--accent-soft); border: 1px solid rgba(234, 88, 12, 0.25);
+      padding: 4px 10px; border-radius: 4px; margin-bottom: 14px;
+    }
+    h1 { font-size: clamp(26px, 4vw, 40px); line-height: 1.18; letter-spacing: -0.02em; margin-bottom: 12px; font-weight: 800; }
+    .hero-desc { font-size: 16px; color: var(--muted); max-width: 760px; }
+
+    .timeline { display: flex; flex-direction: column; gap: 20px; padding: 36px 0 56px; }
+    .release-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 24px 26px;
+    }
+    .release-card.latest { border-color: rgba(234, 88, 12, 0.55); box-shadow: 0 6px 20px rgba(17, 24, 39, 0.05); }
+    .release-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding-bottom: 14px;
+      margin-bottom: 14px;
+      border-bottom: 1px solid var(--line);
+    }
+    .release-ver { font-size: 20px; font-weight: 800; display: flex; align-items: center; gap: 10px; }
+    .badge {
+      font-size: 11px; padding: 2px 8px; border-radius: 4px; font-weight: 700;
+      background: var(--accent-soft); color: var(--accent); border: 1px solid rgba(234, 88, 12, 0.28);
+    }
+    .release-links { display: flex; gap: 10px; flex-wrap: wrap; font-size: 13px; }
+    .release-links a {
+      color: var(--ink); text-decoration: none; padding: 5px 11px;
+      border: 1px solid var(--line); border-radius: 6px; background: var(--bg); font-weight: 600;
+    }
+    .release-links a:hover { border-color: var(--ink); }
+    .release-list { padding-left: 18px; color: var(--muted); font-size: 14px; display: flex; flex-direction: column; gap: 7px; }
+    .release-list b { color: var(--ink); }
+    code { background: #e5e7eb; padding: 1px 6px; border-radius: 4px; font-size: 13px; color: var(--ink); }
+
+    footer {
+      border-top: 1px solid var(--line); padding: 28px 0 44px; font-size: 13px; color: var(--muted);
+      display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px;
+    }
+    footer a { color: var(--ink); text-decoration: none; }
+    footer a:hover { color: var(--accent); }
+
+    @media (max-width: 768px) {
+      .container { padding: 0 16px; }
+      .nav { height: auto; min-height: 54px; padding: 10px 0; flex-wrap: wrap; gap: 10px 12px; }
+      .nav-links { width: 100%; gap: 8px 14px; font-size: 13px; }
+      .lang-switch { margin-left: auto; }
+      .release-card { padding: 18px 16px; }
+    }
+      .lang-select {
+      appearance: none;
+      -webkit-appearance: none;
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      background: var(--surface) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' stroke='%234b5563' stroke-width='1.5' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat right 9px center;
+      color: var(--ink);
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: 5px 26px 5px 10px;
+      cursor: pointer;
+      line-height: 1.2;
+      font-family: inherit;
+    }
+    .lang-select:hover, .lang-select:focus { border-color: var(--ink); outline: none; }
+  </style>
+  <script type="text/javascript">
+    (function(c,l,a,r,i,t,y){
+        c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+        t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+        y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+    })(window, document, "clarity", "script", "zweu6c9j9x");
+  </script>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a class="brand" href="/zh/">
+        <img src="/images/logo.png" alt="MotiWalls Logo" />
+        <span>MotiWalls</span>
+        <span class="brand-tag mono">v2.0 原生内核</span>
+      </a>
+      <nav class="nav-links">
+        <a href="/zh-tw/">首頁</a>
+        <a href="/zh-tw/#modules">9 大模組</a>
+        <a href="/zh-tw/wallpapers/">4K 圖庫</a>
+        <a href="/zh-tw/changelog/" class="active-nav">更新日誌</a>
+        <a href="https://ansv.net/en/?utm_source=motiwalls" target="_blank">ANSV.NET</a>
+        <select class="lang-select" aria-label="Language" onchange="if(this.value)window.location.href=this.value">
+          <option value="/changelog/">🌐 English</option>
+          <option value="/zh/changelog/">🌐 简体中文</option>
+          <option value="/zh-tw/changelog/" selected>🌐 繁體中文</option>
+          <option value="/ja/changelog/">🌐 日本語</option>
+          <option value="/ko/changelog/">🌐 한국어</option>
+          <option value="/de/changelog/">🌐 Deutsch</option>
+          <option value="/fr/changelog/">🌐 Français</option>
+          <option value="/es/changelog/">🌐 Español</option>
+        </select>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <span class="eyebrow mono">ANSV LAB // RELEASE HISTORY</span>
+      <h1>MotiWalls 更新日誌與版本歷史</h1>
+      <p class="hero-desc">
+        官方發佈歷史與版本演進記錄。MotiWalls v2.0.12 全面升級為 MotiWalls 品牌，帶來暫停零 GPU 佔用、8 國語言桌布標題與懸停完整顯示等改進。
+      </p>
+    </section>
+
+    <section class="timeline">
+      <article class="release-card latest" id="v2.0.12">
+        <div class="release-head">
+          <div class="release-ver">
+            <span>v2.0.12 Native</span>
+            <span class="badge mono">最新版 · 2026-12-29</span>
+          </div>
+          <div class="release-links">
+            <a href="https://dl.motiwalls.com/MotiWall-Setup-v2.0.12-x64.exe" target="_blank">标准安装包 (80.4 MB)</a>
+            <a href="https://dl.motiwalls.com/MotiWall-v2.0.12-win-x64.zip" target="_blank">便携免安装版 (101.2 MB)</a>
+            <a href="https://github.com/tonychen5577-tech/MotiWalls/releases/tag/v2.0.12" target="_blank">GitHub Release</a>
+          </div>
+        </div>
+        <ul class="release-list">
+          <li><b>品牌升级为 MotiWalls</b>：主窗口标题、系统托盘、桌面快捷方式、8 国语言文案与官网全面统一为 MotiWalls，同时保留老版本热更新 100% 无缝兼容。</li>
+          <li><b>暂停真正零 GPU 占用</b>：点击暂停壁纸时同步停止 3D 渲染循环并定格画面，同时保持桌面 CPU/GPU 硬件监控实时刷新。</li>
+          <li><b>桌面 Hub 与轮播体验重构</b>：固定「换一张」按钮坐标，默认勾选「4 大 LIVE 3D 场景 + ANSV 原创工程」并支持自动纳入云端新动态。</li>
+          <li><b>8 国语言壁纸名称与悬停提示</b>：补齐全部 37 张 ANSV/NASA 4K 壁纸的 8 国语言标题（含繁体中文全面校对），鼠标悬停 200ms 即显完整名称。</li>
+        </ul>
+      </article>
+
+      <article class="release-card" id="v2.0.11">
+        <div class="release-head">
+          <div class="release-ver">
+            <span>v2.0.11 Native</span>
+            <span class="badge mono">2026-12-28</span>
+          </div>
+          <div class="release-links">
+            <a href="https://dl.motiwalls.com/MotiWall-Setup-v2.0.11-x64.exe" target="_blank">标准安装包 (80.4 MB)</a>
+            <a href="https://dl.motiwalls.com/MotiWall-v2.0.11-win-x64.zip" target="_blank">便携免安装版 (101.2 MB)</a>
+            <a href="https://github.com/tonychen5577-tech/MotiWalls/releases/tag/v2.0.11" target="_blank">GitHub Release</a>
+          </div>
+        </div>
+        <ul class="release-list">
+          <li><b>Win10 兼容性修复（切换 .NET 8 LTS）</b>：将运行时切回 .NET 8 LTS，彻底解决部分老版本 Win10（如 19041）双击闪退打不开的问题，并补充前置启动异常兜底与直接双击显示主窗口。</li>
+          <li><b>Win11 24H2+ 桌面图标与右键防遮挡自愈</b>：开机等待桌面图标层就绪后再挂载壁纸，通过 <code>WndProc</code> 拦截点击桌面引起的 Z 序上浮并保持后台巡检。</li>
+          <li><b>网络死代理回退与图库缩略图修复</b>：残留本地代理端口拒连时自动回退直连，缩略图统一走 <code>NetworkHelper</code> 加载并优化全球通用超时提示。</li>
+          <li><b>在线图库与工作台轮播升级</b>：ANSV 精选新增「ANSV 原创工程」独立二级分类，工作台背景轮播同步全部 16 个在线二级分类并支持首图预览、统一动静混播与 Hub 频次联动。</li>
+        </ul>
+      </article>
+
+      <article class="release-card" id="v2.0.10">
+        <div class="release-head">
+          <div class="release-ver">
+            <span>v2.0.10 Native</span>
+            <span class="badge mono">2026-12-25</span>
+          </div>
+          <div class="release-links">
+            <a href="https://dl.motiwalls.com/MotiWall-Setup-v2.0.10-x64.exe" target="_blank">标准安装包 (82.4 MB)</a>
+            <a href="https://dl.motiwalls.com/MotiWall-v2.0.10-win-x64.zip" target="_blank">便携免安装版 (104.3 MB)</a>
+            <a href="https://github.com/tonychen5577-tech/MotiWalls/releases/tag/v2.0.10" target="_blank">GitHub Release</a>
+          </div>
+        </div>
+        <ul class="release-list">
+          <li><b>100% 全自研单进程原生内核</b>：基于 .NET 9 与 Win32/WebView2 原生重构，彻底摆脱冗余多进程，自包含安装包瘦身至 <b>82.4 MB</b>，全面适配 Win11 24H2（Build 26100/26300）桌面底层。</li>
+          <li><b>统一桌面画布与纯净看图体验</b>：Desktop Hub 无缝融合 4K 静态壁纸、本地多选定时轮播、MP4/WebM 视频与 3 大实时 3D WebGL 物理场景；右下角扩展设置按钮静默隐身（悬停浮现），支持一键「纯净看图」。</li>
+          <li><b>9 大可自定义桌面组件与免管理员温度监控</b>：集成双时区天气、免管理员 CPU/GPU 温度与网速监控（NVML + Thermal Zone）、ANSV 仿真守望与 29 项电机换算、桌面便签、32 频段频谱、番茄钟、月历倒数日、快捷书签与每日格言。</li>
+          <li><b>8 国语言实时热切换</b>：支持简体中文、繁體中文、English、日本語、한국어、Deutsch、Français、Español 免重启即时切换。</li>
+        </ul>
+      </article>
+
+      <article class="release-card" id="v1.0-archive">
+        <div class="release-head">
+          <div class="release-ver"><span>v1.0.x 早期架构系列（已退役）</span><span class="badge mono">2026-12-20 ~ 12-23</span></div>
+        </div>
+        <ul class="release-list">
+          <li>早期原型系列，完成了 ANSV 桌面工作台、29 项电机换算、仿真守望与 4K 云端图库探索。现已全面升级为 100% 全自研单进程轻量架构的 <b>v2.0.10 Native</b>。</li>
+        </ul>
+      </article>
+    </section>
+  </main>
+
+  <footer class="container">
+    <div>© 2026–2027 ANSV.NET (Tony Chen) · 保留所有权利</div>
+    <div>
+      <a href="/zh/">首页</a> ·
+      <a href="/zh/wallpapers/">4K 图库</a> ·
+      <a href="https://ansv.net/?utm_source=motiwalls" target="_blank">ANSV 官网</a> ·
+      <a href="https://ansv.net/simulations/?utm_source=motiwalls" target="_blank">在线仿真</a>
+    </div>
+  </footer>
+  <script defer src="/js/pv.js"></script>
+  <script defer src="/track.js"></script>
+</body>
+</html>
