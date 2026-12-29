@@ -23,7 +23,14 @@
         "es": "Motor lineal Halbach y onda transitoria"
       },
       "subtitleTw": "五磁鐵聚能陣列耦合雙跑道線圈與主動反相制動",
-      "descriptionTw": "展示海爾貝克（Halbach）五磁鐵陣列、雙跑道型線圈、SUS301 懸臂彈片與金屬質量塊的爆炸結構，上方疊加高壓過驅起振與反向脈衝剎車的典型瞬態響應波形，直觀呈現「噠」感觸覺反饋的機電協同機理。"
+      "descriptionTw": "展示海爾貝克（Halbach）五磁鐵陣列、雙跑道型線圈、SUS301 懸臂彈片與金屬質量塊的爆炸結構，上方疊加高壓過驅起振與反向脈衝剎車的典型瞬態響應波形，直觀呈現「噠」感觸覺反饋的機電協同機理。",
+      "subtitles": {
+        "ja": "双レーストラックコイルと5磁石ハルバッハ配列による過駆動・能動制動波形",
+        "ko": "이중 레이스트랙 코일과 5자석 할바흐 배열의 과구동 및 능동 제동 파형",
+        "de": "Doppel-Rennbahnspulen und 5-Magnet-Halbach-Array mit Übersteuerungs- & Bremswellen",
+        "fr": "Bobines doubles et réseau de Halbach à 5 aimants avec formes d'onde de freinage actif",
+        "es": "Bobinas dobles y matriz Halbach de 5 imanes con ondas de sobreimpulso y frenado activo"
+      }
     },
     {
       "id": "ansv_ois_vcm_lcoil",
@@ -46,7 +53,14 @@
         "es": "Motor VCM OIS de bobina en L"
       },
       "subtitleTw": "懸絲支撐與四向洛倫茲力驅動的光學防抖模組",
-      "descriptionTw": "拆解手機攝像頭中常見的 L 型繞組 OIS/VCM 音圈馬達結構：金屬屏蔽罩、鏡組載體、四根微細懸絲與底部 FPC 四組驅動線圈配合，通過閉環電磁力即時抵消手持抖動，實現微米級平面位移補償。"
+      "descriptionTw": "拆解手機攝像頭中常見的 L 型繞組 OIS/VCM 音圈馬達結構：金屬屏蔽罩、鏡組載體、四根微細懸絲與底部 FPC 四組驅動線圈配合，通過閉環電磁力即時抵消手持抖動，實現微米級平面位移補償。",
+      "subtitles": {
+        "ja": "懸架ワイヤー支持と4軸ローレンツ力閉ループ光学手ぶれ補正アクチュエータ",
+        "ko": "서스펜션 와이어 지지 및 4축 로렌츠 힘 폐루프 광학 손떨림 보정 구동기",
+        "de": "Aufhängungsdraht-OIS/VCM-Aktor mit 4-Achsen-Lorentzkraft-Stabilisierung",
+        "fr": "Actionneur OIS/VCM à fils de suspension avec stabilisation par force de Lorentz à 4 axes",
+        "es": "Actuador OIS/VCM de hilos de suspensión con estabilización óptica por fuerza de Lorentz"
+      }
     },
     {
       "id": "ansv_sensorshift_5axis",
@@ -69,7 +83,14 @@
         "es": "Módulo periscopio Sensor-Shift de 5 ejes"
       },
       "subtitleTw": "多重反射折光路徑與傳感器位移防抖耦合架構",
-      "descriptionTw": "呈現潛望式長焦鏡組的五次折射光路與底部傳感器位移防抖（Sensor-Shift）執行器。光線經多片鏡片與稜鏡摺疊傳輸至 CMOS 靶面，同時由微型電磁驅動陣列帶動晶片平面微動，兼顧機身輕薄與長焦成像穩定。"
+      "descriptionTw": "呈現潛望式長焦鏡組的五次折射光路與底部傳感器位移防抖（Sensor-Shift）執行器。光線經多片鏡片與稜鏡摺疊傳輸至 CMOS 靶面，同時由微型電磁驅動陣列帶動晶片平面微動，兼顧機身輕薄與長焦成像穩定。",
+      "subtitles": {
+        "ja": "5回反射ペリスコープ光路と平面電磁センサーシフト手ぶれ補正の統合設計",
+        "ko": "5중 반사 잠망경 광로와 평면 전자기 센서 시프트 손떨림 보정의 결합 구조",
+        "de": "5-fach gefalteter Periskop-Strahlengang mit elektromagnetischem Sensor-Shift-OIS",
+        "fr": "Trajet périscopique à 5 réflexions couplé à une stabilisation électromagnétique Sensor-Shift",
+        "es": "Trayectoria periscópica de 5 reflexiones acoplada a estabilización electromagnética Sensor-Shift"
+      }
     },
     {
       "id": "ansv_popup_camera",
@@ -92,7 +113,14 @@
         "es": "Actuador de cámara retráctil por husillo"
       },
       "subtitleTw": "步進電機驅動精密絲杆與導杆實現靜音升降",
-      "descriptionTw": "還原經典升降式前置攝像頭模組的機械剖面：透明封裝內嵌 CMOS 與鏡組，右側通過微型步進電機、減速齒輪、精密金屬絲杆與光軸導杆組成直線執行機構，配合柔性 FPC 排線完成可靠往復升降。"
+      "descriptionTw": "還原經典升降式前置攝像頭模組的機械剖面：透明封裝內嵌 CMOS 與鏡組，右側通過微型步進電機、減速齒輪、精密金屬絲杆與光軸導杆組成直線執行機構，配合柔性 FPC 排線完成可靠往復升降。",
+      "subtitles": {
+        "ja": "ステッピングモーター駆動の精密リードスクリューによる静音ポップアップ機構",
+        "ko": "스테핑 모터 구동 정밀 리드스크류와 가이드 로드 기반 전동 팝업 카메라 구동기",
+        "de": "Schrittmotorgetriebener Präzisions-Gewindespindel-Linearaktor für Pop-up-Kameras",
+        "fr": "Actionneur linéaire à vis-mère de précision entraîné par moteur pas-à-pas",
+        "es": "Actuador lineal de husillo de precisión impulsado por motor paso a paso"
+      }
     },
     {
       "id": "ansv_planetary_gearbox",
@@ -115,7 +143,14 @@
         "es": "Reductor planetario multietapa"
       },
       "subtitleTw": "太陽輪、行星輪與齒圈同軸分流實現高扭矩傳動",
-      "descriptionTw": "以剖切金屬視角展示緊湊的多級行星齒輪箱結構。輸入動力經中心太陽輪分配至周向均布的多顆行星輪，與內齒圈嚙合實現同軸大速比減速與載荷分流，兼顧高剛度、低背隙與結構緊湊性。"
+      "descriptionTw": "以剖切金屬視角展示緊湊的多級行星齒輪箱結構。輸入動力經中心太陽輪分配至周向均布的多顆行星輪，與內齒圈嚙合實現同軸大速比減速與載荷分流，兼顧高剛度、低背隙與結構緊湊性。",
+      "subtitles": {
+        "ja": "太陽・遊星・内歯車による同軸多段遊星歯車減速機の高トルク負荷分担",
+        "ko": "선기어·유성기어·링기어의 동축 다단 유성 감속기를 통한 고토크 하중 분배",
+        "de": "Koaxiales mehrstufiges Planetengetriebe mit Sonnen-, Planeten- und Hohlrad",
+        "fr": "Train épicycloïdal coaxial multi-étages pour répartition de charge à couple élevé",
+        "es": "Tren epicicloidal coaxial multietapa con engranajes sol, planeta y corona"
+      }
     },
     {
       "id": "ansv_nvh_waterfall",
@@ -138,7 +173,14 @@
         "es": "Gráfico cascada de órdenes 3D (NVH)"
       },
       "subtitleTw": "轉速-頻率-幅值三維譜陣與共振峰捕捉（Gear-NVH）",
-      "descriptionTw": "呈現旋轉機械在升降速工況下的三維時頻能量分布（Waterfall Plot）。青藍網格刻畫各階次斜線與寬頻噪聲基底，琥珀金尖峰精準高亮特徵諧振與嚙合衝擊位置，呼應 Gear-NVH 2027 的階次跟蹤診斷邏輯。"
+      "descriptionTw": "呈現旋轉機械在升降速工況下的三維時頻能量分布（Waterfall Plot）。青藍網格刻畫各階次斜線與寬頻噪聲基底，琥珀金尖峰精準高亮特徵諧振與嚙合衝擊位置，呼應 Gear-NVH 2027 的階次跟蹤診斷邏輯。",
+      "subtitles": {
+        "ja": "回転数・周波数・振幅の3Dウォーターフォール解析による次数共振ピーク可視化",
+        "ko": "회전수-주파수-진폭 3D 워터폴 스펙트럼을 통한 고조파 차수 및 공진 피크 분석",
+        "de": "3D-Wasserfallspektrum (Drehzahl-Frequenz-Amplitude) zur Analyse von Resonanzordnungen",
+        "fr": "Spectre en cascade 3D (tr/min-fréquence-amplitude) des harmoniques et pics de résonance",
+        "es": "Espectro en cascada 3D (RPM-frecuencia-amplitud) de órdenes armónicos y resonancias"
+      }
     },
     {
       "id": "ansv_3d_bode_damping",
@@ -161,7 +203,14 @@
         "es": "Superficie FRF de Bode 3D y amortiguamiento"
       },
       "subtitleTw": "固有頻率與品質因數 Q 值主導的穩態幅相響應",
-      "descriptionTw": "以三維連續曲面可視化二階機電系統的頻域特性：隨阻尼比與激勵頻率變化，幅值在共振點形成尖銳峰脊並伴隨 -90° 相位躍遷，直觀詮釋 Motor-Insight 中 f0、Q 值與阻尼係數的耦合靈敏度。"
+      "descriptionTw": "以三維連續曲面可視化二階機電系統的頻域特性：隨阻尼比與激勵頻率變化，幅值在共振點形成尖銳峰脊並伴隨 -90° 相位躍遷，直觀詮釋 Motor-Insight 中 f0、Q 值與阻尼係數的耦合靈敏度。",
+      "subtitles": {
+        "ja": "固有振動数 f0 と減衰比による定常周波数応答および -90° 位相遅れ曲面",
+        "ko": "고유진동수 f0 공진 능선과 -90° 위상 지연을 보여주는 정상상태 주파수 응답 곡면",
+        "de": "Stationärer Frequenzgang & Dämpfungsfläche mit f0-Resonanzkamm und -90°-Phasenversatz",
+        "fr": "Surface de réponse en fréquence et d'amortissement montrant la résonance f0 à -90°",
+        "es": "Superficie de respuesta en frecuencia y amortiguamiento con cresta f0 y desfase de -90°"
+      }
     },
     {
       "id": "ansv_flux_aesthetics",
@@ -184,7 +233,14 @@
         "es": "Bobina electromagnética y líneas de flujo"
       },
       "subtitleTw": "載流螺線管激發的閉合空間磁通迴路",
-      "descriptionTw": "以中心精密金屬繞線線圈為磁源，呈現向外發散並閉合回流的對稱三維磁力線。青藍與琥珀金光跡模擬不同磁通密度與路徑梯度，展現經典麥克斯韋靜磁場的幾何秩序之美。"
+      "descriptionTw": "以中心精密金屬繞線線圈為磁源，呈現向外發散並閉合回流的對稱三維磁力線。青藍與琥珀金光跡模擬不同磁通密度與路徑梯度，展現經典麥克斯韋靜磁場的幾何秩序之美。",
+      "subtitles": {
+        "ja": "精密通電ソレノイドコイルが生み出す対称3D閉ループ磁束密度分布",
+        "ko": "정밀 전류 솔레노이드 코일이 생성하는 대칭형 3D 폐루프 자속 분포",
+        "de": "Symmetrische geschlossene 3D-Magnetflussschleifen einer stromdurchflossenen Spule",
+        "fr": "Boucles de flux magnétique 3D symétriques générées par un solénoïde de précision",
+        "es": "Lazos simétricos de flujo magnético 3D generados por un solenoide de precisión"
+      }
     },
     {
       "id": "ansv_earth_magnetosphere",
@@ -207,7 +263,14 @@
         "es": "Magnetosfera terrestre y campo dipolar"
       },
       "subtitleTw": "行星偶極磁場與太陽風壓縮形成的動態保護罩",
-      "descriptionTw": "描繪地球周圍的偶極磁力線分布：極區磁力線匯聚形成極光環帶，迎風側受太陽風擠壓呈琥珀金弓形激波面，背風側則被拉伸成漫長的磁尾，呈現宏觀尺度下宇宙電磁物理的宏偉秩序。"
+      "descriptionTw": "描繪地球周圍的偶極磁力線分布：極區磁力線匯聚形成極光環帶，迎風側受太陽風擠壓呈琥珀金弓形激波面，背風側則被拉伸成漫長的磁尾，呈現宏觀尺度下宇宙電磁物理的宏偉秩序。",
+      "subtitles": {
+        "ja": "太陽風バウショックで圧縮され磁気尾部へ伸びる惑星双極子磁力線",
+        "ko": "태양풍 충격파에 의해 압축되고 자기 꼬리로 뻗어 나가는 행성 쌍극자 자기장",
+        "de": "Durch Sonnenwind komprimierte planetare Dipolfeldlinien und Magnetosphärenschweif",
+        "fr": "Lignes de champ dipolaire planétaire comprimées par l'onde de choc du vent solaire",
+        "es": "Líneas de campo dipolar planetario comprimidas por el viento solar en magnetocola"
+      }
     },
     {
       "id": "ansv_femm_halbach_flux",
@@ -230,7 +293,14 @@
         "es": "Topología de flujo Halbach 5 imanes FEMM"
       },
       "subtitleTw": "基於有限元邊界求解的真實氣隙磁力線閉合分布",
-      "descriptionTw": "依據 LRA 真實 FEMM 靜磁仿真結果重構：5 塊緊貼排布的永磁體陣列下方匹配雙驅動線圈（4 組截斷面），完整還原上方雙拱形閉合磁路、兩側大半徑回流磁通以及穿過線圈有效切割區的青藍→琥珀金高磁密光跡。"
+      "descriptionTw": "依據 LRA 真實 FEMM 靜磁仿真結果重構：5 塊緊貼排布的永磁體陣列下方匹配雙驅動線圈（4 組截斷面），完整還原上方雙拱形閉合磁路、兩側大半徑回流磁通以及穿過線圈有效切割區的青藍→琥珀金高磁密光跡。",
+      "subtitles": {
+        "ja": "デュアルコイル断面上の5磁石ハルバッハ配列による静磁場有限要素磁束トポロジー",
+        "ko": "이중 코일 단면 위 5자석 할바흐 배열의 유한요소 정자기 자속 토폴로지",
+        "de": "Finite-Elemente-Magnetostatik-Topologie eines 5-Magnet-Halbach-Arrays über Doppelspulen",
+        "fr": "Topologie magnétostatique par éléments finis d'un réseau Halbach à 5 aimants",
+        "es": "Topología magnetostática por elementos finitos de matriz Halbach sobre bobinas dobles"
+      }
     },
     {
       "id": "ansv_ansys_c_spring",
@@ -253,7 +323,14 @@
         "es": "Tensión de Von-Mises en resorte C ANSYS"
       },
       "subtitleTw": "極限行程下月牙弧頂與根部圓角的應力集中",
-      "descriptionTw": "還原真實 ANSYS Static Structural 靜力學仿真中的質量塊與雙端 C 型月牙缺口彈片結構。低應力金屬質量塊呈沉穩暗藍灰，而高變形的月牙弧頂與上下根部過渡圓角則以琥珀金高光標示 von-Mises 應力峰值區域。"
+      "descriptionTw": "還原真實 ANSYS Static Structural 靜力學仿真中的質量塊與雙端 C 型月牙缺口彈片結構。低應力金屬質量塊呈沉穩暗藍灰，而高變形的月牙弧頂與上下根部過渡圓角則以琥珀金高光標示 von-Mises 應力峰值區域。",
+      "subtitles": {
+        "ja": "三日月形フィレット部の最大ひずみを可視化した ANSYS 構造解析ミーゼス応力図",
+        "ko": "초승달 필렛부의 최대 변형을 강조한 ANSYS 정적 구조 폰미제스 응력 분포",
+        "de": "ANSYS-Strukturanalyse der Von-Mises-Spannung mit Dehnungsspitzen an Kehlungen",
+        "fr": "Contrainte statique de Von-Mises sous ANSYS mettant en évidence la déformation maximale",
+        "es": "Contorno de tensión estática de Von-Mises en ANSYS destacando la deformación máxima"
+      }
     },
     {
       "id": "ansv_tungsten_microstructure",
@@ -276,7 +353,14 @@
         "es": "Microestructura de aleación pesada de tungsteno"
       },
       "subtitleTw": "18.0 g/cm³ 液相燒結球狀鎢晶粒與連續粘結相晶界",
-      "descriptionTw": "摒棄概念化外殼，呈現高比重鎢合金（95–97 wt.% W）真實的液相燒結微觀組織：大小不一、隨機密堆的近球狀純鎢（BCC）金屬晶粒相互貼合形成燒結頸，四周由極薄的連續鎳鐵銅粘結相（FCC）晶界網膜牢牢鎖固。"
+      "descriptionTw": "摒棄概念化外殼，呈現高比重鎢合金（95–97 wt.% W）真實的液相燒結微觀組織：大小不一、隨機密堆的近球狀純鎢（BCC）金屬晶粒相互貼合形成燒結頸，四周由極薄的連續鎳鐵銅粘結相（FCC）晶界網膜牢牢鎖固。",
+      "subtitles": {
+        "ja": "連続 Ni-Fe-Cu FCC 母相で結合された 18.0 g/cm³ 液相焼結タングステン粒子組織",
+        "ko": "연속 Ni-Fe-Cu FCC 기지로 결합된 18.0 g/cm³ 액상 소결 텅스텐 구상 미세조직",
+        "de": "Flüssigphasengesinterte 18,0 g/cm³-Wolframkügelchen in kontinuierlicher Ni-Fe-Cu-Matrix",
+        "fr": "Sphéroïdes de tungstène 18,0 g/cm³ frittés en phase liquide dans une matrice Ni-Fe-Cu",
+        "es": "Esferoides de tungsteno 18,0 g/cm³ sinterizados en fase líquida en matriz Ni-Fe-Cu"
+      }
     },
     {
       "id": "ansv_em_fea_mesh",
@@ -299,7 +383,14 @@
         "es": "Esfera de malla EF electromagnética"
       },
       "subtitleTw": "離散化四面體網格與金屬鐵芯轉子的多場耦合",
-      "descriptionTw": "左側以半透明青藍三角/四面體網格展現有限元離散化求解域，右側無縫過渡至高質感拉絲金屬轉子鐵芯，局部琥珀金高亮標識氣隙磁密與能量耦合熱點，象徵數值仿真從幾何建模到物理場求解的映射過程。"
+      "descriptionTw": "左側以半透明青藍三角/四面體網格展現有限元離散化求解域，右側無縫過渡至高質感拉絲金屬轉子鐵芯，局部琥珀金高亮標識氣隙磁密與能量耦合熱點，象徵數值仿真從幾何建模到物理場求解的映射過程。",
+      "subtitles": {
+        "ja": "ブラッシュド金属ローターコアにシームレス結合された四面体有限要素メッシュ",
+        "ko": "브러시드 메탈 로터 코어에 매끄럽게 결합된 사면체 유한요소 해석 메쉬",
+        "de": "Diskretisiertes Tetraeder-FE-Netz nahtlos gekoppelt an einen Metall-Rotorkern",
+        "fr": "Maillage tétraédrique par éléments finis couplé à un noyau de rotor en métal brossé",
+        "es": "Malla tetraédrica de elementos finitos acoplada a un núcleo de rotor metálico"
+      }
     },
     {
       "id": "ansv_multilayer_winding",
@@ -322,7 +413,14 @@
         "es": "Sección de devanado multicapa de precisión"
       },
       "subtitleTw": "六邊形密排拓撲下的高槽滿率漆包線排布",
-      "descriptionTw": "聚焦微型跑道型線圈的橫截面微觀排布：採用無黑邊交錯密排結構，展示微米級漆包線在受限氣隙中的層間嵌套與絕緣漆膜邊界，直接呼應 Coil-Architect 對填充率、冷態電阻 R20 與 DFM 空間的精密管控。"
+      "descriptionTw": "聚焦微型跑道型線圈的橫截面微觀排布：採用無黑邊交錯密排結構，展示微米級漆包線在受限氣隙中的層間嵌套與絕緣漆膜邊界，直接呼應 Coil-Architect 對填充率、冷態電阻 R20 與 DFM 空間的精密管控。",
+      "subtitles": {
+        "ja": "高占積率マイクロコイルを実現する六方最密充填エナメル銅線の断面構造",
+        "ko": "고점적률 마이크로 코일을 위한 육방 최밀 충진 에나멜 동선 권선 단면",
+        "de": "Hexagonal dicht gepackter Kupferlackdraht-Querschnitt für Mikrospulen",
+        "fr": "Section hexagonale compacte de fil de cuivre émaillé pour micro-bobines haute densité",
+        "es": "Sección hexagonal compacta de hilo de cobre esmaltado para microbobinas"
+      }
     },
     {
       "id": "ansv_standing_wave",
@@ -345,7 +443,14 @@
         "es": "Interferencia de ondas coherentes de doble fuente"
       },
       "subtitleTw": "兩列相干波疊加形成駐波節線與雙曲幹涉條紋",
-      "descriptionTw": "在暗海藍鏡面上呈現兩個點波源同時激發的同頻相干波紋。波峰與波谷在空間交匯處產生建設性與相消性幹涉，勾勒出清晰的雙曲駐波節線與青藍/琥珀金反射高光，詮釋波動方程的疊加美學。"
+      "descriptionTw": "在暗海藍鏡面上呈現兩個點波源同時激發的同頻相干波紋。波峰與波谷在空間交匯處產生建設性與相消性幹涉，勾勒出清晰的雙曲駐波節線與青藍/琥珀金反射高光，詮釋波動方程的疊加美學。",
+      "subtitles": {
+        "ja": "2つのコヒーレント波源が生み出す双曲線節線と強め合い・弱め合い干渉",
+        "ko": "두 결맞음 파원이 만드는 쌍곡선 마디선과 보강·상쇄 간섭 패턴",
+        "de": "Hyperbolische Knotenlinien und konstruktive/destruktive Zweiquellen-Interferenz",
+        "fr": "Lignes nodales hyperboliques et interférences constructives/destructives à deux sources",
+        "es": "Líneas nodales hiperbólicas e interferencia constructiva/destructiva de dos fuentes"
+      }
     },
     {
       "id": "ansv_lorenz_attractor",
@@ -368,7 +473,14 @@
         "es": "Trayectoria de atractor de Lorenz"
       },
       "subtitleTw": "確定性非線性系統對初始條件極其敏感的經典吸引子",
-      "descriptionTw": "在三維相空間中刻畫經典的蝴蝶雙翼狀洛倫茲吸引子軌跡。無數條纖細連續的光跡永不自交地在兩個不穩定平衡點之間往復盤旋切換，以極簡的青藍外環與琥珀金交匯核呈現混沌理論的數學之美。"
+      "descriptionTw": "在三維相空間中刻畫經典的蝴蝶雙翼狀洛倫茲吸引子軌跡。無數條纖細連續的光跡永不自交地在兩個不穩定平衡點之間往復盤旋切換，以極簡的青藍外環與琥珀金交匯核呈現混沌理論的數學之美。",
+      "subtitles": {
+        "ja": "2つの不安定平衡点の間を螺旋状に描く3Dバタフライ型カオス相空間軌道",
+        "ko": "두 불안정 평형점 사이를 나선형으로 도는 3D 나비 날개형 혼돈 위상 공간 궤적",
+        "de": "3D-Schmetterlingsflügel-Trajektorie im chaotischen Phasenraum zwischen zwei Gleichgewichten",
+        "fr": "Trajectoire chaotique en ailes de papillon 3D entre deux équilibres instables",
+        "es": "Trayectoria caótica 3D en alas de mariposa entre dos equilibrios inestables"
+      }
     },
     {
       "id": "ansv_voron_corexy",
@@ -391,7 +503,14 @@
         "es": "Mecanismo CoreXY Voron 2.4"
       },
       "subtitleTw": "雙步進電機差動耦合皮帶實現高速低慣量平面定位",
-      "descriptionTw": "呈現開源旗艦 3D 印表機 Voron 2.4 的 CoreXY 龍門架機械核心：黑色鋁型材框架、精密直線導軌、雙後置步進電機與交錯 GT2 同步帶聯動拖鏈及列印頭，詮釋現代極客智造的輕量化高速運動美學。"
+      "descriptionTw": "呈現開源旗艦 3D 印表機 Voron 2.4 的 CoreXY 龍門架機械核心：黑色鋁型材框架、精密直線導軌、雙後置步進電機與交錯 GT2 同步帶聯動拖鏈及列印頭，詮釋現代極客智造的輕量化高速運動美學。",
+      "subtitles": {
+        "ja": "高速・低慣性運動を実現するデュアルステッピング差動 GT2 ベルト CoreXY 機構",
+        "ko": "고속 저관성 구동을 위한 이중 스테핑 차동 GT2 벨트 CoreXY 갠트리 메커니즘",
+        "de": "Differenzielles Doppel-Schrittmotor-CoreXY-Portal mit GT2-Zahnriemen",
+        "fr": "Portique CoreXY différentiel à courroies GT2 et double moteur pas-à-pas",
+        "es": "Pórtico CoreXY diferencial con correas GT2 y doble motor paso a paso"
+      }
     },
     {
       "id": "ansv_lelamp_5dof",
@@ -414,7 +533,14 @@
         "es": "Lámpara robótica de 5 ejes (LeLamp)"
       },
       "subtitleTw": "五軸舵機聯動與逆運動學姿態解算",
-      "descriptionTw": "以暗黑拉絲金屬與陽極氧化鋁質感還原開源 5 自由度機器人檯燈（LeLamp）的機械構型：五個精密舵機關節配合內走線連杆實現空間多姿態俯仰與旋轉，燈頭投射出青藍至琥珀金的漸變光錐。"
+      "descriptionTw": "以暗黑拉絲金屬與陽極氧化鋁質感還原開源 5 自由度機器人檯燈（LeLamp）的機械構型：五個精密舵機關節配合內走線連杆實現空間多姿態俯仰與旋轉，燈頭投射出青藍至琥珀金的漸變光錐。",
+      "subtitles": {
+        "ja": "逆運動学姿勢制御とシアン〜アンバー光錐を備えたオープンソース5軸サーボ機構",
+        "ko": "역기구학 자세 제어와 청록-호박색 광원을 갖춘 오픈소스 5축 서보 링크",
+        "de": "Open-Source-5-Achs-Servogelenk mit inverser Kinematik und Cyan-Amber-Lichtkegel",
+        "fr": "Bras servo 5 axes open-source à cinématique inverse et cône lumineux cyan-ambre",
+        "es": "Brazo servo de 5 ejes de código abierto con cinemática inversa y cono de luz"
+      }
     },
     {
       "id": "ansv_newyear_2027_gears",
@@ -437,7 +563,14 @@
         "es": "Engranajes del tiempo 2027 · Enlace de precisión"
       },
       "subtitleTw": "漸開線齒輪系嚙合傳動與新紀元時序節拍耦合",
-      "descriptionTw": "2027 元旦限定視覺：以深空鈦金、啞光碳纖與琥珀金銅打造的對稱複合齒輪聯動機構，環繞刻有羅馬數字錶盤與 ANSV 標識的太陽輪核心，外圈青藍與琥珀金轉向矢量箭頭呼應 Gear-NVH 傳動邏輯。寓意新的一年每一項規劃與時間節拍，都能如高精度漸開線齒輪般嚴絲合縫、平穩運轉。"
+      "descriptionTw": "2027 元旦限定視覺：以深空鈦金、啞光碳纖與琥珀金銅打造的對稱複合齒輪聯動機構，環繞刻有羅馬數字錶盤與 ANSV 標識的太陽輪核心，外圈青藍與琥珀金轉向矢量箭頭呼應 Gear-NVH 傳動邏輯。寓意新的一年每一項規劃與時間節拍，都能如高精度漸開線齒輪般嚴絲合縫、平穩運轉。",
+      "subtitles": {
+        "ja": "高精度インボリュート歯車噛み合いと新時代の時系列リズムの結合",
+        "ko": "고정밀 인벌류트 기어 맞물림과 새 시대 시계열 리듬의 결합",
+        "de": "Präzisions-Evolventenverzahnung gekoppelt an den Zeittakt der neuen Ära",
+        "fr": "Engrenage à développante couplé au rythme temporel de la nouvelle ère",
+        "es": "Engranaje evolvente acoplado al ritmo temporal de la nueva era"
+      }
     },
     {
       "id": "ansv_newyear_2027_sculpture",
@@ -460,7 +593,14 @@
         "es": "2027 · Escultura mecatrónica de precisión"
       },
       "subtitleTw": "行星齒輪軸承與微型電磁繞組重構的新年符號",
-      "descriptionTw": "2027 元旦全球通用視覺：摒棄傳統文字海報，以深空鈦金、啞光陽極氧化鋁、緞面碳纖維與拉絲古銅直接鍛造立體 2027 機械雕塑。數字 「0」 巧妙解構為內置微型銅線圈的行星齒輪軸承環，青藍與琥珀金光效沿剖切流道與齒圈微弱呼吸；畫面零語種門檻，完美適配多語言桌面界面，寓意新的一年以精密結構與澎湃動力開啟新程。"
+      "descriptionTw": "2027 元旦全球通用視覺：摒棄傳統文字海報，以深空鈦金、啞光陽極氧化鋁、緞面碳纖維與拉絲古銅直接鍛造立體 2027 機械雕塑。數字 「0」 巧妙解構為內置微型銅線圈的行星齒輪軸承環，青藍與琥珀金光效沿剖切流道與齒圈微弱呼吸；畫面零語種門檻，完美適配多語言桌面界面，寓意新的一年以精密結構與澎湃動力開啟新程。",
+      "subtitles": {
+        "ja": "遊星歯車軸受とマイクロ電磁巻線で再構築した立体新年シンボル",
+        "ko": "유성 기어 베어링과 마이크로 전자기 권선으로 재구성한 입체 새해 심볼",
+        "de": "Neujahrssymbol aus Planetengetriebelagern und Mikro-Elektromagnetwicklungen",
+        "fr": "Emblème du Nouvel An forgé avec roulements planétaires et micro-bobinages",
+        "es": "Emblema de Año Nuevo reconstruido con rodamientos planetarios y microbobinas"
+      }
     },
     {
       "id": "iss071e439624",
@@ -483,7 +623,14 @@
         "es": "Amanecer orbital sobre la atmósfera terrestre"
       },
       "subtitleTw": "軌道日出穿透地球大氣層的多彩瑞利散射光暈",
-      "descriptionTw": "國際空間站第 71 遠徵隊在近地軌道拍攝的日出瞬間：太陽光斜射穿過對流層與平流層，在地球弧形邊緣勾勒出橙紅到深藍的漸變大氣光帶。"
+      "descriptionTw": "國際空間站第 71 遠徵隊在近地軌道拍攝的日出瞬間：太陽光斜射穿過對流層與平流層，在地球弧形邊緣勾勒出橙紅到深藍的漸變大氣光帶。",
+      "subtitles": {
+        "ja": "第71次長期滞在 ISS から見た地球大気縁を屈折する太陽光の軌道日の出",
+        "ko": "ISS 제71차 원정대에서 포착한 지구 대기 가장자리를 굴절하는 궤도 일출",
+        "de": "Expedition 71 ISS-Blick auf die Lichtbrechung am Erdhorizont bei Sonnenaufgang",
+        "fr": "Vue de l'Expédition 71 (ISS) de la réfraction solaire à travers le limbe terrestre",
+        "es": "Vista de la Expedición 71 (EEI) del amanecer orbital refractado en la atmósfera"
+      }
     },
     {
       "id": "iss042e146657",
@@ -506,7 +653,14 @@
         "es": "Luna creciente sobre el horizonte terrestre"
       },
       "subtitleTw": "深邃太空背景中懸浮在地球藍色氣輝邊緣的纖細新月",
-      "descriptionTw": "國際空間站第 42 遠徵隊視角：陽光照亮地球弧形大氣邊緣，上方黑暗天幕中一彎新月清晰可見，呈現天地交界的極簡宇宙構圖。"
+      "descriptionTw": "國際空間站第 42 遠徵隊視角：陽光照亮地球弧形大氣邊緣，上方黑暗天幕中一彎新月清晰可見，呈現天地交界的極簡宇宙構圖。",
+      "subtitles": {
+        "ja": "第42次長期滞在 ISS から撮影した青い地球縁の上の細い三日月",
+        "ko": "제42차 원정대가 촬영한 푸른 지구 지평선 위의 가느다란 초승달",
+        "de": "Expedition 42 Aufnahme einer schmalen Mondsichel über dem blauen Erdhorizont",
+        "fr": "Vue de l'Expédition 42 d'un fin croissant de Lune au-dessus du limbe bleu",
+        "es": "Vista de la Expedición 42 de una fina luna creciente sobre el horizonte azul"
+      }
     },
     {
       "id": "iss059e002710",
@@ -529,7 +683,14 @@
         "es": "Caminata espacial · Reflejo en el casco"
       },
       "subtitleTw": "艙外航天服鍍金頭盔面罩中清晰映出的空間站桁架結構",
-      "descriptionTw": "國際空間站第 59 遠徵隊出艙行走（EVA）實拍：太空人高反射頭盔面罩完整倒映出空間站機械臂、太陽翼與蔚藍地球背景。"
+      "descriptionTw": "國際空間站第 59 遠徵隊出艙行走（EVA）實拍：太空人高反射頭盔面罩完整倒映出空間站機械臂、太陽翼與蔚藍地球背景。",
+      "subtitles": {
+        "ja": "第59次長期滞在船外活動中の宇宙飛行士ヘルメットに映る ISS トラス構造",
+        "ko": "제59차 선외활동 우주비행사 헬멧 바이저에 비친 ISS 트러스 구조",
+        "de": "Expedition 59 EVA-Astronautenhelmvisier mit Reflexion des ISS-Trägerwerks",
+        "fr": "Visière d'astronaute EVA (Expédition 59) reflétant la poutre de l'ISS",
+        "es": "Visor de astronauta EVA (Expedición 59) reflejando la estructura de la EEI"
+      }
     },
     {
       "id": "iss044e012986",
@@ -552,7 +713,14 @@
         "es": "Aurora boreal verde vista desde la EEI"
       },
       "subtitleTw": "太陽風高能粒子與地球高層大氣碰撞激發的綠色極光帶",
-      "descriptionTw": "國際空間站第 44 遠徵隊從軌道俯瞰地球極區：大片翠綠色極光如幕簾般貼著地球弧面鋪展，前景可見空間站太陽能電池翼。"
+      "descriptionTw": "國際空間站第 44 遠徵隊從軌道俯瞰地球極區：大片翠綠色極光如幕簾般貼著地球弧面鋪展，前景可見空間站太陽能電池翼。",
+      "subtitles": {
+        "ja": "第44次長期滞在太陽電池アレイの下に広がる緑色のオーロラカーテン",
+        "ko": "제44차 원정대 태양전지판 아래로 펼쳐진 에메랄드빛 오로라 커튼",
+        "de": "Expedition 44 Blick auf leuchtend grüne Polarlichter unter Solarmodulen",
+        "fr": "Vue de l'Expédition 44 de rideaux d'aurores vertes sous les panneaux solaires",
+        "es": "Vista de la Expedición 44 de cortinas de aurora verde bajo los paneles solares"
+      }
     },
     {
       "id": "iss072e159172",
@@ -575,7 +743,14 @@
         "es": "Aurora boreal sobre el limbo terrestre"
       },
       "subtitleTw": "近地軌道廣角全景下的翠綠與緋紅極光雙層氣輝",
-      "descriptionTw": "國際空間站第 72 遠徵隊拍攝的超高清極光全景：高能電子與氧、氮原子碰撞在地球夜側大氣上空編織出絢麗的綠紅雙色極光帶。"
+      "descriptionTw": "國際空間站第 72 遠徵隊拍攝的超高清極光全景：高能電子與氧、氮原子碰撞在地球夜側大氣上空編織出絢麗的綠紅雙色極光帶。",
+      "subtitles": {
+        "ja": "第72次長期滞在による緑と深紅のオーロラが広がる広角軌道パノラマ",
+        "ko": "제72차 원정대가 촬영한 초록과 진홍빛 오로라의 광각 궤도 파노라마",
+        "de": "Expedition 72 Weitwinkelpanorama grüner und karminroter Polarlichter",
+        "fr": "Panorama orbital large (Expédition 72) d'aurores boréales vertes et pourpres",
+        "es": "Panorámica orbital amplia (Expedición 72) de auroras verdes y carmesí"
+      }
     },
     {
       "id": "KSC-20191031-PH-GEB01_0003",
@@ -598,7 +773,14 @@
         "es": "Cielo nocturno en el Centro Espacial Kennedy"
       },
       "subtitleTw": "甘迺迪航天中心發射場區上空的璀璨銀河與夜空長曝光",
-      "descriptionTw": "NASA 甘迺迪航天中心地面創意夜景攝影：深邃繁星與地面發射設施輪廓交相輝映，定格人類奔赴深空前的靜謐時刻。"
+      "descriptionTw": "NASA 甘迺迪航天中心地面創意夜景攝影：深邃繁星與地面發射設施輪廓交相輝映，定格人類奔赴深空前的靜謐時刻。",
+      "subtitles": {
+        "ja": "NASA ケネディ宇宙センター上空の長時間露光による満天の夜空",
+        "ko": "NASA 케네디 우주센터 상공의 장노출 밤하늘과 별빛 궤적",
+        "de": "Langzeitbelichtung des Nachthimmels über dem NASA Kennedy Space Center",
+        "fr": "Ciel nocturne en pose longue au-dessus du Centre spatial Kennedy de la NASA",
+        "es": "Cielo nocturno de larga exposición sobre el Centro Espacial Kennedy de la NASA"
+      }
     },
     {
       "id": "iss071e611938",
@@ -621,7 +803,14 @@
         "es": "Vista nocturna desde la EEI · Luces urbanas"
       },
       "subtitleTw": "空間站夜側視角下的地球城市燈火、綠色氣輝與遠方銀河",
-      "descriptionTw": "國際空間站第 71 遠徵隊實拍：地球夜半球的城市群燈火與閃電在薄雲下閃爍，邊緣籠罩著淡綠色大氣氣輝與深空星海。"
+      "descriptionTw": "國際空間站第 71 遠徵隊實拍：地球夜半球的城市群燈火與閃電在薄雲下閃爍，邊緣籠罩著淡綠色大氣氣輝與深空星海。",
+      "subtitles": {
+        "ja": "第71次長期滞在による都市の光と緑の大気光が輝く軌道夜景",
+        "ko": "제71차 원정대의 도시 불빛과 녹색 대기광이 어우러진 궤도 야경",
+        "de": "Expedition 71 Orbital-Nachtaufnahme mit Stadtlichtern und grünem Airglow",
+        "fr": "Paysage nocturne orbital (Expédition 71) : lumières urbaines et lueur verte",
+        "es": "Paisaje nocturno orbital (Expedición 71) con luces urbanas y luminiscencia verde"
+      }
     },
     {
       "id": "PIA06193",
@@ -644,7 +833,14 @@
         "es": "Cassini · Retrato de Saturno y sus anillos"
       },
       "subtitleTw": "卡西尼號探測器在土星陰影面回望拍攝的背光土星環全景",
-      "descriptionTw": "經典太陽背光馬賽克拼接影像：土星本體遮擋太陽直射光，使綿延數十萬公裡的冰晶與塵埃光環散射出柔和而壯麗的層次細節。"
+      "descriptionTw": "經典太陽背光馬賽克拼接影像：土星本體遮擋太陽直射光，使綿延數十萬公裡的冰晶與塵埃光環散射出柔和而壯麗的層次細節。",
+      "subtitles": {
+        "ja": "探査機カッシーニが撮影した逆光の土星と壮大な環のモザイク画像",
+        "ko": "카시니 탐사선이 역광 속에서 촬영한 토성과 고리 시스템 모자이크",
+        "de": "Cassini-Raumsondenmosaik des Saturns und seines Gegenlicht-Ringsystems",
+        "fr": "Mosaïque de la sonde Cassini montrant Saturne et ses anneaux à contre-jour",
+        "es": "Mosaico de la sonda Cassini de Saturno y su sistema de anillos a contraluz"
+      }
     },
     {
       "id": "KSC-20250115-PH-CSH01_0001",
@@ -667,7 +863,14 @@
         "es": "Estela de lanzamiento nocturno Firefly Blue Ghost"
       },
       "subtitleTw": "Firefly Blue Ghost 月球著陸器夜間發射劃破天際的長曝光光軌",
-      "descriptionTw": "NASA 商業月球有效載荷服務（CLPS）任務夜間發射記錄：火箭尾焰在深藍夜空中拉出一道明亮的拋物線軌跡，直指地月轉移軌道。"
+      "descriptionTw": "NASA 商業月球有效載荷服務（CLPS）任務夜間發射記錄：火箭尾焰在深藍夜空中拉出一道明亮的拋物線軌跡，直指地月轉移軌道。",
+      "subtitles": {
+        "ja": "NASA CLPS Firefly Blue Ghost ミッション1の長時間露光打上げ光跡",
+        "ko": "NASA CLPS Firefly Blue Ghost 미션 1의 장노출 발사 궤적",
+        "de": "Langzeitbelichtung des Startbogens der NASA-Mission Firefly Blue Ghost 1",
+        "fr": "Trajectoire de lancement en pose longue de Firefly Blue Ghost Mission 1",
+        "es": "Estela de lanzamiento en larga exposición de Firefly Blue Ghost Misión 1"
+      }
     },
     {
       "id": "KSC-20250115-PH-FMX01_0004",
@@ -690,7 +893,14 @@
         "es": "Despegue del cohete Firefly Blue Ghost"
       },
       "subtitleTw": "Firefly Blue Ghost 任務火箭夜間點火升空瞬間的強光與羽流",
-      "descriptionTw": "甘迺迪航天中心夜間發射臺實拍：高推力主發動機噴射的耀眼火焰照亮發射架與周邊海面，展現重型運載火箭升空的震撼張力。"
+      "descriptionTw": "甘迺迪航天中心夜間發射臺實拍：高推力主發動機噴射的耀眼火焰照亮發射架與周邊海面，展現重型運載火箭升空的震撼張力。",
+      "subtitles": {
+        "ja": "NASA CLPS Firefly Blue Ghost ミッション1の夜間ロケット打上げ瞬間",
+        "ko": "NASA CLPS Firefly Blue Ghost 미션 1의 야간 로켓 이륙 순간",
+        "de": "Nachtstart der NASA-CLPS-Mission Firefly Blue Ghost 1",
+        "fr": "Décollage nocturne de la mission NASA CLPS Firefly Blue Ghost 1",
+        "es": "Despegue nocturno de la misión NASA CLPS Firefly Blue Ghost 1"
+      }
     },
     {
       "id": "GSFC_20171208_Archive_e002153",
@@ -713,7 +923,14 @@
         "es": "Hubble · Polvo cósmico nebulosa de Carina"
       },
       "subtitleTw": "哈勃空間望遠鏡捕捉的船底座星雲塵埃柱與恆星誕生區",
-      "descriptionTw": "哈勃太空望遠鏡經典深空影像：熾熱年輕恆星釋放的強紫外輻射與恆星風雕琢出巍峨的星際氣體與塵埃柱結構。"
+      "descriptionTw": "哈勃太空望遠鏡經典深空影像：熾熱年輕恆星釋放的強紫外輻射與恆星風雕琢出巍峨的星際氣體與塵埃柱結構。",
+      "subtitles": {
+        "ja": "ハッブル宇宙望遠鏡が捉えたカリーナ星雲の星間ガス柱と宇宙塵",
+        "ko": "허블 우주망원경이 포착한 용골자리 성운의 우주기둥과 성간 먼지",
+        "de": "Hubble-Aufnahme der geformten Staub- und Gassäulen im Carinanebel",
+        "fr": "Vue Hubble des piliers sculptés et poussières de la nébuleuse de la Carène",
+        "es": "Vista del Hubble de los pilares de gas y polvo en la nebulosa de Carina"
+      }
     },
     {
       "id": "LRC-2022-H1_P_X-59-3",
@@ -736,7 +953,14 @@
         "es": "Prueba en túnel de viento supersónico X-59"
       },
       "subtitleTw": "X-59 靜音超音速驗證機縮比模型在蘭利風洞中的氣動測試",
-      "descriptionTw": "NASA 蘭利研究中心超音速風洞實拍：X-59 細長針狀機頭通過精細氣動修型分散激波壓力，旨在將超音速音爆降至溫和低沉的敲擊聲。"
+      "descriptionTw": "NASA 蘭利研究中心超音速風洞實拍：X-59 細長針狀機頭通過精細氣動修型分散激波壓力，旨在將超音速音爆降至溫和低沉的敲擊聲。",
+      "subtitles": {
+        "ja": "NASA ラングレー研究所における X-59 静粛超音速機前部胴体の風洞試験",
+        "ko": "NASA 랭글리 연구소의 X-59 저소음 초음속기 전방 동체 풍동 모델",
+        "de": "NASA-Langley-Überschallwindkanalmodell des X-59-Vorderrumpfs",
+        "fr": "Maquette en soufflerie supersonique du fuselage avant du X-59 (NASA Langley)",
+        "es": "Modelo en túnel de viento supersónico del fuselaje delantero del X-59"
+      }
     },
     {
       "id": "LRC-2022-H1_P_X-59-2",
@@ -759,7 +983,14 @@
         "es": "Aerodinámica del morro supersónico X-59"
       },
       "subtitleTw": "X-59 超音速機鼻與前機身在藍光流場下的風洞光學測量",
-      "descriptionTw": "高速風洞流場可視化測試：藍調雷射與陰影輪廓勾勒出 X-59 前緣翼面及長鼻錐表面的氣流邊界與激波分布特徵。"
+      "descriptionTw": "高速風洞流場可視化測試：藍調雷射與陰影輪廓勾勒出 X-59 前緣翼面及長鼻錐表面的氣流邊界與激波分布特徵。",
+      "subtitles": {
+        "ja": "X-59 低ソニックブーム機首のシュリーレン風洞光学流場解析",
+        "ko": "X-59 저소음 기수부의 슐리렌 풍동 광학 유동장 측정",
+        "de": "Schlieren-Windkanalstudie der geräuscharmen X-59-Überschallnase",
+        "fr": "Étude optique Schlieren en soufflerie du nez supersonique du X-59",
+        "es": "Estudio óptico Schlieren en túnel de viento de la proa supersónica del X-59"
+      }
     },
     {
       "id": "MAF_20240711_CS2_MPTSlift_MD_11",
@@ -782,7 +1013,14 @@
         "es": "Traslado de la etapa central Artemis SLS"
       },
       "subtitleTw": "阿耳忒彌斯登月火箭 SLS 核心級在重型專用載具上的轉運實景",
-      "descriptionTw": "NASA 米丘德裝配廠夕陽下實拍：高逾 65 米的太空發射系統（SLS）橙色核心級儲箱在多輪重型平板車託舉下緩緩駛向轉運駁船。"
+      "descriptionTw": "NASA 米丘德裝配廠夕陽下實拍：高逾 65 米的太空發射系統（SLS）橙色核心級儲箱在多輪重型平板車託舉下緩緩駛向轉運駁船。",
+      "subtitles": {
+        "ja": "大型輸送車クローラーで移動中の NASA SLS ロケットコアステージ",
+        "ko": "초대형 운송 차량으로 이동 중인 NASA SLS 발사체 코어 스테이지",
+        "de": "Transport der NASA-SLS-Kernstufe auf dem Schwerlast-Raupentransporter",
+        "fr": "Déplacement de l'étage principal du lanceur SLS sur transporteur lourd",
+        "es": "Traslado de la etapa central del cohete NASA SLS en transportador pesado"
+      }
     },
     {
       "id": "MAF_20240711_CS2_MPTSlift_MD_08",
@@ -805,7 +1043,14 @@
         "es": "Transportador pesado de etapa central SLS"
       },
       "subtitleTw": "SLS 火箭核心級推進劑儲箱與重型工程吊裝支架機械特寫",
-      "descriptionTw": "近距離呈現阿耳忒彌斯計劃 SLS 核心級尾部推力結構與橙色重型轉運工裝，展現航天重型製造的精密與尺度。"
+      "descriptionTw": "近距離呈現阿耳忒彌斯計劃 SLS 核心級尾部推力結構與橙色重型轉運工裝，展現航天重型製造的精密與尺度。",
+      "subtitles": {
+        "ja": "NASA ミシュー組立施設から搬出される SLS コアステージ",
+        "ko": "NASA 미슈 조립 시설에서 반출되는 SLS 코어 스테이지",
+        "de": "Rollout der SLS-Kernstufe aus der NASA Michoud Assembly Facility",
+        "fr": "Sortie de l'étage principal SLS depuis l'usine NASA de Michoud",
+        "es": "Salida de la etapa central del SLS desde la planta Michoud de la NASA"
+      }
     },
     {
       "id": "SSC-20261021-s00941H",
@@ -828,7 +1073,14 @@
         "es": "Prueba de encendido del motor RS-25 Artemis"
       },
       "subtitleTw": "阿耳忒彌斯計劃 RS-25 液氫液氧主發動機全推力地面熱試車",
-      "descriptionTw": "NASA 斯坦尼斯航天中心試車臺實拍：RS-25 發動機噴出高溫超音速燃氣羽流與龐大水蒸氣雲團，驗證深空載人發射的極端熱力可靠性。"
+      "descriptionTw": "NASA 斯坦尼斯航天中心試車臺實拍：RS-25 發動機噴出高溫超音速燃氣羽流與龐大水蒸氣雲團，驗證深空載人發射的極端熱力可靠性。",
+      "subtitles": {
+        "ja": "NASA ジョン・C・ステニス宇宙センターでのアルテミス RS-25 エンジン燃焼試験",
+        "ko": "NASA 스테니스 우주센터의 아르테미스 RS-25 엔진 전추력 연소 시험",
+        "de": "Vollzeit-Heißlauftest des Artemis-RS-25-Triebwerks am Stennis Space Center",
+        "fr": "Essai à feu pleine durée du moteur RS-25 d'Artemis au centre Stennis",
+        "es": "Prueba de encendido en caliente del motor RS-25 de Artemis en Stennis"
+      }
     },
     {
       "id": "PIA23624",
@@ -851,7 +1103,14 @@
         "es": "Rover Curiosity en el sitio Hutton de Marte"
       },
       "subtitleTw": "好奇號火星車在蓋爾隕石坑赫頓鑽探點的全機械臂自拍全景",
-      "descriptionTw": "NASA 噴氣推進實驗室（JPL）全景拼接：好奇號火星車在富含赤鐵礦的火星基巖斜坡上展開鑽探機械臂，背景是連綿起伏的夏普山地質層理。"
+      "descriptionTw": "NASA 噴氣推進實驗室（JPL）全景拼接：好奇號火星車在富含赤鐵礦的火星基巖斜坡上展開鑽探機械臂，背景是連綿起伏的夏普山地質層理。",
+      "subtitles": {
+        "ja": "火星ハットン掘削地点で撮影された探査車キュリオシティのパノラマ自撮り",
+        "ko": "화성 허튼 시추 지점에서 촬영한 큐리오시티 로버 파노라마 모자이크",
+        "de": "Curiosity-Rover-Panorama an der Bohrstelle Hutton auf dem Mars",
+        "fr": "Mosaïque panoramique du rover Curiosity sur le site martien de Hutton",
+        "es": "Mosaico panorámico del rover Curiosity en el punto de perforación Hutton en Marte"
+      }
     }
   ],
   "categories": [

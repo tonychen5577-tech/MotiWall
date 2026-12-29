@@ -627,7 +627,8 @@
             const isNy27 = (it.file === 'ansv_19.jpg' || it.file === 'ansv_20.jpg');
             const imgSrc = isAnsv ? `/wallpapers/preview/${it.file}?v=20261228` : `/wallpapers/${it.file}`;
             const title = (it.titles && it.titles['de']) || it.title || it.id;
-            const desc = it.subtitleEn ? `<div class="shot-desc">${it.subtitleEn}</div>` : '';
+            const descText = (it.subtitles && it.subtitles['de']) || it.subtitleEn || '';
+            const desc = descText ? `<div class="shot-desc">${descText}</div>` : '';
             const badge = isAnsv ? 'ANSV Lab · Vorschau' : 'NASA Public Domain 4K';
             const nyTag = (showNyBadge && isNy27) ? '<span class="ny27-badge mono">2027 NEW YEAR</span>' : '';
             const cardId = it.file === 'ansv_19.jpg' ? ' id="ny27-target"' : '';
