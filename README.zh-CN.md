@@ -4,7 +4,7 @@
   <p><strong>100% 全自研单进程原生 Windows 10 / 11 动态壁纸引擎与工程师桌面工作台</strong></p>
 
   <p>
-    <a href="https://github.com/tonychen5577-tech/MotiWalls/releases/latest"><img src="https://img.shields.io/badge/版本-v2.0.13-0f172a?style=flat-square" alt="Version v2.0.13" /></a>
+    <a href="https://github.com/tonychen5577-tech/MotiWalls/releases/latest"><img src="https://img.shields.io/badge/版本-v2.0.16-0f172a?style=flat-square" alt="Version v2.0.16" /></a>
     <a href="https://apps.microsoft.com/detail/9PPLM3W887WZ?ocid=motiwalls_github"><img src="https://img.shields.io/badge/Microsoft%20Store-9PPLM3W887WZ-0078d4?style=flat-square&logo=windows" alt="Microsoft Store" /></a>
     <a href="https://github.com/tonychen5577-tech/MotiWalls/releases"><img src="https://img.shields.io/endpoint?url=https%3A%2F%2Fdl.motiwalls.com%2F_badge%3Flang%3Dzh&style=flat-square" alt="全渠道下载" /></a>
     <a href="https://github.com/tonychen5577-tech/MotiWalls/stargazers"><img src="https://img.shields.io/github/stars/tonychen5577-tech/MotiWalls?style=flat-square&label=Stars&color=eab308" alt="GitHub Stars" /></a>
@@ -29,20 +29,20 @@
 
 ---
 
-## 下载 v2.0.13（Windows 10 / 11 64位）
+## 下载 v2.0.16（Windows 10 / 11 64位）
 
 均已内置自包含运行库，**开箱即用，无需额外安装 .NET 环境**。
 
 | 版本 | 体积 | 说明 | 下载链接 |
 | :--- | :--- | :--- | :--- |
 | **Microsoft Store 商店版** *（官方）* | `103.2 MB` | 微软商店一键安装，支持自动托管更新 | [前往 Microsoft Store 获取](https://apps.microsoft.com/detail/9PPLM3W887WZ?ocid=motiwalls_github) |
-| **标准安装包** *（推荐）* | `80.4 MB` | 标准安装向导，支持开始菜单、开机自启与自动增量更新 | [MotiWall-Setup-v2.0.13-x64.exe](https://dl.motiwalls.com/MotiWall-Setup-v2.0.13-x64.exe) |
-| **绿色便携免安装版** | `101.2 MB` | 解压即用，不写入系统安装目录 | [MotiWall-v2.0.13-win-x64.zip](https://dl.motiwalls.com/MotiWall-v2.0.13-win-x64.zip) |
+| **标准安装包** *（推荐）* | `80.4 MB` | 标准安装向导，支持开始菜单、开机自启与自动增量更新 | [MotiWall-Setup-v2.0.16-x64.exe](https://dl.motiwalls.com/MotiWall-Setup-v2.0.16-x64.exe) |
+| **绿色便携免安装版** | `101.2 MB` | 解压即用，不写入系统安装目录 | [MotiWall-v2.0.16-win-x64.zip](https://dl.motiwalls.com/MotiWall-v2.0.16-win-x64.zip) |
 | **GitHub 发布页** | — | 历史版本与完整发行说明 | [查看最新版本](https://github.com/tonychen5577-tech/MotiWalls/releases/latest) |
 
 ---
 
-## v2.0.13 最新更新亮点
+## v2.0.16 最新更新亮点
 
 - **Win11 原生亚克力磨砂与透明度滑块**：新增 Win11 实时亚克力毛玻璃与 `0%–100%` 实时透明度调节滑块（默认 `45%`），支持随时切回纯净实色主题，全面统一 `14px` 卡片间距。
 - **桌面 Hub 稳定性与双向实时联动**：排除自身窗口误触发全屏暂停、消除挂起黑屏隐患并新增 `ProcessFailed` 渲染进程自愈；工作台与桌面 Hub 组件开关双向实时同步，修复 5 张以上卡片压缩时间卡片高度问题。

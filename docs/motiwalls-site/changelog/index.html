@@ -169,16 +169,36 @@
       <span class="eyebrow mono">ANSV LAB // RELEASE HISTORY</span>
       <h1>MotiWalls Changelog &amp; Release Notes</h1>
       <p class="hero-desc">
-        Official release history for MotiWalls — featuring the all-new 100% self-developed single-process Native v2.0.13 architecture.
+        Official release history for MotiWalls — featuring the all-new 100% self-developed single-process Native v2.0.16 architecture (synced with Microsoft Store).
       </p>
     </section>
 
     <section class="timeline">
-      <article class="release-card latest" id="v2.0.13">
+      <article class="release-card latest" id="v2.0.16">
+        <div class="release-head">
+          <div class="release-ver">
+            <span>v2.0.16 Native</span>
+            <span class="badge mono">LATEST · 2027-01-01</span>
+          </div>
+          <div class="release-links">
+            <a href="https://dl.motiwalls.com/MotiWall-Setup-v2.0.16-x64.exe" target="_blank">Installer EXE (80.4 MB)</a>
+            <a href="https://dl.motiwalls.com/MotiWall-v2.0.16-win-x64.zip" target="_blank">Portable ZIP (101.2 MB)</a>
+            <a href="https://github.com/tonychen5577-tech/MotiWalls/releases/tag/v2.0.16" target="_blank">GitHub Release</a>
+          </div>
+        </div>
+        <ul class="release-list">
+          <li><b>Instant Zero-Blackout Startup</b>: Renders your last cached wallpaper immediately via native GDI <code>CoverSplashPanel</code> while WebView2 cold-boots, prioritizing background URL push on load.</li>
+          <li><b>Deterministic Cache &amp; Offline Fallback</b>: Uses stable FNV-1a short hashes in <code>OnlineGalleryService</code> to eliminate duplicate downloads across restarts, and merges cached, bundled 4K, and local wallpapers offline with automatic <code>LIVE 3D</code> fallback.</li>
+          <li><b>Silent Background Pre-Download &amp; Dynamic Notes</b>: Pre-downloads delta patches silently before prompting <b>Restart &amp; Install</b>, auto-fetches live release notes on UpdatePage, and binds About version dynamically.</li>
+          <li><b>Microsoft Store Parity</b>: Aligned version <code>v2.0.16</code> with Microsoft Store (<code>9PPLM3W887WZ</code>), declared all 8 languages in <code>AppxManifest.xml</code>, and added a Store-only rating button in About.</li>
+        </ul>
+      </article>
+
+      <article class="release-card" id="v2.0.13">
         <div class="release-head">
           <div class="release-ver">
             <span>v2.0.13 Native</span>
-            <span class="badge mono">LATEST · 2026-12-29</span>
+            <span class="badge mono">2026-12-29</span>
           </div>
           <div class="release-links">
             <a href="https://dl.motiwalls.com/MotiWall-Setup-v2.0.13-x64.exe" target="_blank">Installer EXE (80.4 MB)</a>

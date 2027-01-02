@@ -169,16 +169,36 @@
       <span class="eyebrow mono">ANSV LAB // RELEASE HISTORY</span>
       <h1>MotiWalls 更新履歴・リリースノート</h1>
       <p class="hero-desc">
-        MotiWalls 公式リリース履歴（100% 自社開発シングルプロセス Native v2.0.13 アーキテクチャ）。
+        MotiWalls 公式リリース履歴（100% 自社開発シングルプロセス Native v2.0.16 アーキテクチャ）。
       </p>
     </section>
 
     <section class="timeline">
-      <article class="release-card latest" id="v2.0.13">
+      <article class="release-card latest" id="v2.0.16">
+        <div class="release-head">
+          <div class="release-ver">
+            <span>v2.0.16 Native</span>
+            <span class="badge mono">最新版 · 2027-01-01</span>
+          </div>
+          <div class="release-links">
+            <a href="https://dl.motiwalls.com/MotiWall-Setup-v2.0.16-x64.exe" target="_blank">インストーラー (80.4 MB)</a>
+            <a href="https://dl.motiwalls.com/MotiWall-v2.0.16-win-x64.zip" target="_blank">ポータブル ZIP (101.2 MB)</a>
+            <a href="https://github.com/tonychen5577-tech/MotiWalls/releases/tag/v2.0.16" target="_blank">GitHub Release</a>
+          </div>
+        </div>
+        <ul class="release-list">
+          <li><b>起動時ゼロブラックアウト最適化</b>：WebView2 のコールドブート中にネイティブ GDI <code>CoverSplashPanel</code> で前回のキャッシュ壁紙を即時描画し、背景 URL を最優先で反映します。</li>
+          <li><b>キャッシュ再利用＆オフライン対応</b>：FNV-1a 安定ハッシュにより再起動ごとの重複ダウンロードを解消し、オフライン時はキャッシュ・内蔵 4K・ローカル壁紙を統合して <code>LIVE 3D</code> フォールバックと併用します。</li>
+          <li><b>バックグラウンド事前ダウンロード＆動的更新履歴</b>：新バージョン検出時にパッチを静かに事前取得してから「再起動して更新」を確認し、更新画面のリリースノートとバージョン表記を動的に取得します。</li>
+          <li><b>Microsoft Store v2.0.16.0 と同期</b>：8 言語マニフェスト宣言を完備し、ストア版の設定→概要に評価リンクを追加しました。</li>
+        </ul>
+      </article>
+
+      <article class="release-card" id="v2.0.13">
         <div class="release-head">
           <div class="release-ver">
             <span>v2.0.13 Native</span>
-            <span class="badge mono">最新版 · 2026-12-29</span>
+            <span class="badge mono">2026-12-29</span>
           </div>
           <div class="release-links">
             <a href="https://dl.motiwalls.com/MotiWall-Setup-v2.0.13-x64.exe" target="_blank">インストーラー (80.4 MB)</a>

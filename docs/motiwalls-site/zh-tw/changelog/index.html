@@ -169,16 +169,36 @@
       <span class="eyebrow mono">ANSV LAB // RELEASE HISTORY</span>
       <h1>MotiWalls 更新日誌與版本歷史</h1>
       <p class="hero-desc">
-        官方發佈歷史與版本演進記錄。MotiWalls v2.0.13 全面升級為 MotiWalls 品牌，帶來暫停零 GPU 佔用、8 國語言桌布標題與懸停完整顯示等改進。
+        官方發佈歷史與版本演進記錄。MotiWalls v2.0.16 全面升級為 MotiWalls 品牌，帶來暫停零 GPU 佔用、8 國語言桌布標題與懸停完整顯示等改進。
       </p>
     </section>
 
     <section class="timeline">
-      <article class="release-card latest" id="v2.0.13">
+      <article class="release-card latest" id="v2.0.16">
+        <div class="release-head">
+          <div class="release-ver">
+            <span>v2.0.16 Native</span>
+            <span class="badge mono">最新版 · 2027-01-01</span>
+          </div>
+          <div class="release-links">
+            <a href="https://dl.motiwalls.com/MotiWall-Setup-v2.0.16-x64.exe" target="_blank">標準安裝檔 (80.4 MB)</a>
+            <a href="https://dl.motiwalls.com/MotiWall-v2.0.16-win-x64.zip" target="_blank">可攜免安裝版 (101.2 MB)</a>
+            <a href="https://github.com/tonychen5577-tech/MotiWalls/releases/tag/v2.0.16" target="_blank">GitHub Release</a>
+          </div>
+        </div>
+        <ul class="release-list">
+          <li><b>啟動瞬時零黑屏優化</b>：在 WebView2 冷啟動期間先以原生 GDI <code>CoverSplashPanel</code> 繪製上次快取桌布（或 3D 封面），待 Hub 首幀就緒後無縫切換，並優先推送背景 URL。</li>
+          <li><b>線上桌布快取復用與斷網離線備援</b>：改用穩定 FNV-1a 短雜湊命名消除跨重啟重複下載；斷網時自動合併調取快取、內建 4K 桌布與本地目錄，路徑缺失自動回退 <code>LIVE 3D</code>。</li>
+          <li><b>背景靜默預下載與動態更新說明</b>：偵測到新版後先背景靜默下載補丁再彈窗詢問「是否立即重啟軟體安裝」，開啟更新頁自動拉取最新說明並動態綁定版本號。</li>
+          <li><b>與微軟商店 v2.0.16.0 全面對齊</b>：補全 8 國語言套件清單聲明，並在商店版「關於」新增「前往微軟商店評分回饋」入口。</li>
+        </ul>
+      </article>
+
+      <article class="release-card" id="v2.0.13">
         <div class="release-head">
           <div class="release-ver">
             <span>v2.0.13 Native</span>
-            <span class="badge mono">最新版 · 2026-12-29</span>
+            <span class="badge mono">2026-12-29</span>
           </div>
           <div class="release-links">
             <a href="https://dl.motiwalls.com/MotiWall-Setup-v2.0.13-x64.exe" target="_blank">標準安裝檔 (80.4 MB)</a>

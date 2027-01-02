@@ -4,7 +4,7 @@
   <p><strong>100% Native Single-Process Dynamic Wallpaper Engine &amp; Engineering Desktop Workbench for Windows 10 / 11</strong></p>
 
   <p>
-    <a href="https://github.com/tonychen5577-tech/MotiWalls/releases/latest"><img src="https://img.shields.io/badge/Version-v2.0.13-0f172a?style=flat-square" alt="Version v2.0.13" /></a>
+    <a href="https://github.com/tonychen5577-tech/MotiWalls/releases/latest"><img src="https://img.shields.io/badge/Version-v2.0.16-0f172a?style=flat-square" alt="Version v2.0.16" /></a>
     <a href="https://apps.microsoft.com/detail/9PPLM3W887WZ?ocid=motiwalls_github"><img src="https://img.shields.io/badge/Microsoft%20Store-9PPLM3W887WZ-0078d4?style=flat-square&logo=windows" alt="Microsoft Store" /></a>
     <a href="https://github.com/tonychen5577-tech/MotiWalls/releases"><img src="https://img.shields.io/endpoint?url=https%3A%2F%2Fdl.motiwalls.com%2F_badge&style=flat-square" alt="Total Downloads" /></a>
     <a href="https://github.com/tonychen5577-tech/MotiWalls/stargazers"><img src="https://img.shields.io/github/stars/tonychen5577-tech/MotiWalls?style=flat-square&label=Stars&color=eab308" alt="GitHub Stars" /></a>
@@ -29,20 +29,20 @@
 
 ---
 
-## Download v2.0.13 (Windows 10 / 11 x64)
+## Download v2.0.16 (Windows 10 / 11 x64)
 
 Self-contained native executable — **no external .NET runtime installation required**.
 
 | Edition | Size | Description | Download |
 | :--- | :--- | :--- | :--- |
 | **Microsoft Store** *(Official)* | `103.2 MB` | Automatic Store updates &amp; one-click install | [Get on Microsoft Store](https://apps.microsoft.com/detail/9PPLM3W887WZ?ocid=motiwalls_github) |
-| **Standard Installer** *(Recommended)* | `80.4 MB` | Clean Windows installer with Start Menu &amp; auto-update support | [MotiWall-Setup-v2.0.13-x64.exe](https://dl.motiwalls.com/MotiWall-Setup-v2.0.13-x64.exe) |
-| **Portable ZIP** | `101.2 MB` | Zero-install archive, extract and run anywhere | [MotiWall-v2.0.13-win-x64.zip](https://dl.motiwalls.com/MotiWall-v2.0.13-win-x64.zip) |
+| **Standard Installer** *(Recommended)* | `80.4 MB` | Clean Windows installer with Start Menu &amp; auto-update support | [MotiWall-Setup-v2.0.16-x64.exe](https://dl.motiwalls.com/MotiWall-Setup-v2.0.16-x64.exe) |
+| **Portable ZIP** | `101.2 MB` | Zero-install archive, extract and run anywhere | [MotiWall-v2.0.16-win-x64.zip](https://dl.motiwalls.com/MotiWall-v2.0.16-win-x64.zip) |
 | **GitHub Releases** | — | All historical releases &amp; checksums | [Latest Release](https://github.com/tonychen5577-tech/MotiWalls/releases/latest) |
 
 ---
 
-## What's New in v2.0.13
+## What's New in v2.0.16
 
 - **Win11 Acrylic Frosted Glass &amp; Opacity Slider**: Real-time Acrylic frosted glass (`22621+`) with an adjustable `0%–100%` opacity slider (default `45%`), toggleable solid theme fallback, and unified `14px` Bento card spacing.
 - **Desktop Hub Stability &amp; 2-Way Sync**: Prevented self-window fullscreen pause and WebView2 suspend blackouts, added `ProcessFailed` auto-recovery, live 2-way widget sync, and fixed 5+ card clock compression.

@@ -169,16 +169,36 @@
       <span class="eyebrow mono">ANSV LAB // RELEASE HISTORY</span>
       <h1>MotiWalls 업데이트 기록 &amp; 릴리스 노트</h1>
       <p class="hero-desc">
-        MotiWalls 공식 릴리스 기록 (100% 자체 개발 단일 프로세스 Native v2.0.13 아키텍처).
+        MotiWalls 공식 릴리스 기록 (100% 자체 개발 단일 프로세스 Native v2.0.16 아키텍처).
       </p>
     </section>
 
     <section class="timeline">
-      <article class="release-card latest" id="v2.0.13">
+      <article class="release-card latest" id="v2.0.16">
+        <div class="release-head">
+          <div class="release-ver">
+            <span>v2.0.16 Native</span>
+            <span class="badge mono">최신 버전 · 2027-01-01</span>
+          </div>
+          <div class="release-links">
+            <a href="https://dl.motiwalls.com/MotiWall-Setup-v2.0.16-x64.exe" target="_blank">설치 파일 EXE (80.4 MB)</a>
+            <a href="https://dl.motiwalls.com/MotiWall-v2.0.16-win-x64.zip" target="_blank">포터블 ZIP (101.2 MB)</a>
+            <a href="https://github.com/tonychen5577-tech/MotiWalls/releases/tag/v2.0.16" target="_blank">GitHub Release</a>
+          </div>
+        </div>
+        <ul class="release-list">
+          <li><b>시작 즉시 무블랙아웃 최적화</b>: WebView2 초기화 중 네이티브 GDI <code>CoverSplashPanel</code>로 마지막 캐시 배경화면을 즉시 렌더링하고 배경 URL을 우선 푸시합니다.</li>
+          <li><b>결정적 캐시 재사용 및 오프라인 백업</b>: 안정적인 FNV-1a 해시로 재시작 시 중복 다운로드를 제거하고, 오프라인 시 캐시·내장 4K·로컬 배경화면을 통합 순환하며 <code>LIVE 3D</code> 폴백을 지원합니다.</li>
+          <li><b>백그라운드 사전 다운로드 및 동적 업데이트 노트</b>: 새 버전 패치를 백그라운드에서 먼저 다운로드한 뒤 '앱 재시작 설치'를 안내하며, 업데이트 페이지의 릴리스 노트와 버전을 동적으로 표시합니다.</li>
+          <li><b>Microsoft Store v2.0.16.0 버전 일치</b>: 8개국어 패키지 매니페스트를 완비하고 스토어 전용 리뷰 버튼을 추가했습니다.</li>
+        </ul>
+      </article>
+
+      <article class="release-card" id="v2.0.13">
         <div class="release-head">
           <div class="release-ver">
             <span>v2.0.13 Native</span>
-            <span class="badge mono">최신 버전 · 2026-12-29</span>
+            <span class="badge mono">2026-12-29</span>
           </div>
           <div class="release-links">
             <a href="https://dl.motiwalls.com/MotiWall-Setup-v2.0.13-x64.exe" target="_blank">설치 파일 EXE (80.4 MB)</a>

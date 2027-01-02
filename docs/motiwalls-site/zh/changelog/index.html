@@ -169,16 +169,36 @@
       <span class="eyebrow mono">ANSV LAB // RELEASE HISTORY</span>
       <h1>MotiWalls 更新日志与版本历史</h1>
       <p class="hero-desc">
-        官方发布历史与版本演进记录。MotiWalls v2.0.13 新增 Win11 原生亚克力毛玻璃实时透明度调节、Hub 渲染自愈与双向联动、以及按比例均匀插播与断点续播的智能轮播。
+        官方发布历史与版本演进记录。MotiWalls v2.0.16 与微软商店版正式同步版本号，重点带来启动瞬时零黑屏封面预渲染、离线缓存复用与内置 4K 兜底、后台静默预下载升级以及动态更新日志。
       </p>
     </section>
 
     <section class="timeline">
-      <article class="release-card latest" id="v2.0.13">
+      <article class="release-card latest" id="v2.0.16">
+        <div class="release-head">
+          <div class="release-ver">
+            <span>v2.0.16 Native</span>
+            <span class="badge mono">最新版 · 2027-01-01</span>
+          </div>
+          <div class="release-links">
+            <a href="https://dl.motiwalls.com/MotiWall-Setup-v2.0.16-x64.exe" target="_blank">标准安装包 (80.4 MB)</a>
+            <a href="https://dl.motiwalls.com/MotiWall-v2.0.16-win-x64.zip" target="_blank">便携免安装版 (101.2 MB)</a>
+            <a href="https://github.com/tonychen5577-tech/MotiWalls/releases/tag/v2.0.16" target="_blank">GitHub Release</a>
+          </div>
+        </div>
+        <ul class="release-list">
+          <li><b>启动瞬时零黑屏优化</b>：在 WebView2 冷启动期间先用原生 GDI <code>CoverSplashPanel</code> 立即绘制上次关闭时的缓存壁纸（或 3D 场景封面），待 Hub 首帧就绪后无缝切换，并优先推送背景 URL。</li>
+          <li><b>在线壁纸真缓存与断网离线兜底</b>：改用确定性 FNV-1a 短哈希命名并优先复用本地缓存，消除跨重启重复下载；断网启动或轮播时自动合并调取 <code>OnlineSlideCache</code>、内置 18 张 4K 壁纸与本地目录，路径缺失自动回退 <code>LIVE 3D</code>。</li>
+          <li><b>后台静默预下载与动态更新说明</b>：检测到新版本后后台静默下好补丁再弹窗询问「是否立即重启软件安装」，打开更新页自动拉取最新说明，「关于」版本号改为动态读取。</li>
+          <li><b>与微软商店 v2.0.16.0 全面对齐</b>：补全 8 国语言包清单声明，并在商店版「关于」底部新增「去微软商店评分反馈」入口。</li>
+        </ul>
+      </article>
+
+      <article class="release-card" id="v2.0.13">
         <div class="release-head">
           <div class="release-ver">
             <span>v2.0.13 Native</span>
-            <span class="badge mono">最新版 · 2026-12-29</span>
+            <span class="badge mono">2026-12-29</span>
           </div>
           <div class="release-links">
             <a href="https://dl.motiwalls.com/MotiWall-Setup-v2.0.13-x64.exe" target="_blank">标准安装包 (80.4 MB)</a>
